@@ -1,0 +1,19 @@
+Iconos de formatos (activos/iconos-formatos/)
+
+Proceden del conjunto vscode-icons (https://github.com/vscode-icons/vscode-icons),
+versión 13.0.0, commit 6c69689fd18494c9a4e8003534e7855ec3c83929, sin modificar.
+El detalle de cada archivo y su huella SHA-256 está en
+MANIFIESTO-ICONOS-FORMATOS.json.
+
+Licencia de los iconos: Creative Commons Atribución-CompartirIgual 4.0
+Internacional (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/deed.es
+Se permite copiarlos y redistribuirlos en cualquier medio o formato, incluso
+con fines comerciales, y remezclarlos o transformarlos, siempre que se dé el
+crédito adecuado (vscode-icons y sus contribuidores), se enlace la licencia y
+se indique si se hicieron cambios; si se remezclan o transforman, las
+contribuciones deben distribuirse bajo la misma licencia. Aquí no se han
+modificado.
+
+Los iconos que representan marcas (p. ej. Excel, LibreOffice Calc o PDF) se
+usan únicamente para identificar el formato de archivo que el usuario carga o
+descarga; las marcas pertenecen a sus titulares.

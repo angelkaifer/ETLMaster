@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="llegada">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <section class="etapa" id="etapa-llegada">
+    <p class="pastilla-etapa">2 · Llegada de datos — Mesa de carga</p>
+    <div class="titulo-con-ayuda"><h1 id="titulo-llegada">Importa tus datos</h1><button type="button" class="ayuda-info" data-ayuda-titulo="Llegada de datos" data-ayuda-texto="Trae tus datos tal cual vienen; aquí no se limpia nada. Suelta archivos en la mesa de carga o trae datos desde el panel de la derecha: base de datos, API web, dirección web o Google Sheets. «Ver datos» enseña las filas tal cual." aria-label="Ayuda: Llegada de datos">ⓘ Ayuda</button></div>
+    <p class="subtitulo-llegada">Elige de dónde vienen. Leemos una copia:
+      tu original no se toca.</p>
+    <div class="tarjeta" id="guia-plantilla" hidden><h2>Tu plantilla, en tres pasos</h2><ol id="guia-plantilla-pasos"></ol></div>
+        <div class="mesa-llegada">
+      <form id="formulario-subida" class="zona-carga"
+        aria-label="Cargar archivos soltándolos o eligiéndolos">
+        <span class="icono-subida" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <h2 id="titulo-zona-carga"><span class="texto-pc">Suelta aquí uno o
+          varios archivos</span><span class="texto-movil">Toca para elegir
+          archivos</span></h2>
+        <p class="tal-cual"><span class="texto-pc">tal cual vienen, sin
+          limpiar nada antes</span><span class="texto-movil">Puedes elegir
+          varios a la vez</span></p>
+        <button type="button" class="boton" id="boton-seleccionar-archivo"
+          aria-describedby="frase-zona-carga"><svg viewBox="0 0 24 24"
+          width="22" height="22" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true" focusable="false"><path
+          d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Elegir archivos</button>
+        <input type="file" id="archivo-subida" class="input-oculto" multiple
+          accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.xml,.xlsx,.xls,.xlsm,.ods,.yaml,.yml,.html,.htm,.gz,.zip,.avro,.dat,.sqlite,.db,.sqlite3,.sql,.parquet,.feather,.arrow,.orc,.bc3,.eiac,.sepa" tabindex="-1"
+          aria-label="Elegir archivos para cargar">
+        <p class="formatos-zona-movil">Excel, CSV, JSON y 17 más · 20 formatos admitidos</p>
+        <p class="frase-carga" id="frase-zona-carga">También varios a la vez.
+          Aquí no se limpia nada.</p>
+        <div class="estado-carga" id="estado-carga" hidden>
+          <div class="fila-estado">
+            <span class="chip-formato" id="estado-carga-formato"></span>
+            <span class="nombre-archivo" id="estado-carga-nombre"></span>
+          </div>
+          <p class="detalle-archivo" id="estado-carga-detalle"></p>
+          <div class="barra-progreso" role="progressbar"
+            aria-label="Cargando el archivo"><span></span></div>
+        </div>
+        <div class="mensaje" id="mensaje-subida" role="status" tabindex="-1"></div>
+        <p class="original-intacto"><span>✓ Tu original no se toca: copia
+          en bruto</span></p>
+      </form>
+      <aside class="otras-formas" aria-label="Otras formas de traer datos">
+        <h2>Otras formas de traer datos</h2>
+        <p class="nota-confianza">Base de datos, Google Sheets o API/web.
+          Te pediremos permiso antes de cualquier envío fuera.</p>
+      <details class="tarjeta fuente-tarjeta" id="tarjeta-base-datos">
+        <summary><span class="icono-fuente" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><span class="textos-fuente"><h3>Base de datos</h3><span class="descripcion-fuente">Conectar y elegir tabla</span></span><span class="chevron-fuente" aria-hidden="true">›</span></summary>
+        <button type="button" class="ayuda-info" data-ayuda-titulo="Base de datos" data-ayuda-texto="Conecta con la base de datos, prueba la conexión y elige la tabla que quieres traer. Se carga tal cual, con todas sus filas." aria-label="Ayuda: Base de datos">ⓘ Ayuda</button>
+        <form id="formulario-base-datos">
+          <p class="nota-permiso">PostgreSQL, MySQL, MariaDB, SQLite,
+            Microsoft SQL Server, Oracle y Firebird. Si el servidor no
+            está en este equipo, te pediremos permiso antes de
+            conectar.</p>
+          <p class="nota-permiso"><strong>Solo leemos.</strong> Nunca
+            escribimos ni borramos nada en tu base de datos.</p>
+          <div class="campo">
+            <label for="bd-tipo">Tipo de base de datos</label>
+            <select id="bd-tipo">
+              <option value="">Elige el tipo de base de datos…</option>
+            </select>
+          </div>
+          <div id="bd-campos" hidden>
+            <div class="campo" id="bd-archivo-envoltura" hidden>
+              <label for="bd-archivo">Ruta del archivo</label>
+              <input type="text" id="bd-archivo"
+                placeholder="Por ejemplo: C:\datos\ventas.db">
+              <p class="ayuda">La ruta completa del archivo de la base de datos
+                en el equipo donde funciona ETLMaster.</p>
+              <div class="campo" id="bd-archivo-contrasena-envoltura" hidden>
+                <label for="bd-archivo-contrasena">Contraseña del archivo (si lleva)</label>
+                <input type="password" id="bd-archivo-contrasena" autocomplete="off">
+                <p class="ayuda">Solo si el archivo lleva contraseña. Si no lleva,
+                  déjalo vacío.</p>
+              </div>
+            </div>
+            <div id="bd-servidor-envoltura" hidden>
+              <div class="campo">
+                <label for="bd-servidor">Servidor</label>
+                <input type="text" id="bd-servidor"
+                  placeholder="Por ejemplo: localhost">
+              </div>
+              <div class="campo">
+                <label for="bd-puerto">Puerto</label>
+                <input type="number" id="bd-puerto" min="1" max="65535">
+                <p class="ayuda">Ya viene puesto el habitual de este tipo de base
+                  de datos; cámbialo solo si el tuyo usa otro.</p>
+              </div>
+              <div class="campo">
+                <label for="bd-nombre">Base de datos</label>
+                <input type="text" id="bd-nombre"
+                  placeholder="El nombre de la base de datos">
+              </div>
+              <div class="campo">
+                <label for="bd-usuario">Usuario</label>
+                <input type="text" id="bd-usuario" autocomplete="username">
+              </div>
+              <div class="campo">
+                <label for="bd-contrasena">Contraseña</label>
+                <input type="password" id="bd-contrasena" autocomplete="off">
+                <p class="ayuda">Se pide en el momento y solo se usa para conectar.
+                  Al cargar la tabla se borra de este campo.</p>
+              </div>
+            </div>
+          </div>
+          <details class="ayuda-ajustes" id="bd-guia-solo-lectura" hidden>
+            <summary>Guía del usuario que solo mira</summary>
+            <p class="suave" id="bd-guia-texto"></p>
+            <pre class="mono" id="bd-guia-sql" style="white-space:pre-wrap"></pre>
+            <p class="suave" id="bd-guia-refuerzo"></p>
+          </details>
+          <div class="campo">
+            <label for="bd-tabla">Tabla a cargar</label>
+            <select id="bd-tabla" disabled>
+              <option value="">Primero prueba la conexión</option>
+            </select>
+          </div>
+          <div class="campo casilla">
+            <label for="bd-guardar-llave">
+              <input type="checkbox" id="bd-guardar-llave">
+              Guardar la contraseña como llave de esta fuente para
+              la pasada automática</label>
+            <p class="ayuda">Solo si marcas esto, al cargar la tabla. Queda en
+              el llavero de este equipo o cifrada en tu cuenta, nunca
+              en el proyecto.</p>
+          </div>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="bd-probar">
+              Probar conexión</button>
+            <button type="submit" class="boton" id="bd-cargar" disabled>
+              Cargar tabla</button>
+          </div>
+          <div class="mensaje" id="mensaje-base-datos" role="status"></div>
+        </form>
+      </details>
+      <details class="tarjeta fuente-tarjeta">
+        <summary><span class="icono-fuente" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5Z"/></svg></span><span class="textos-fuente"><h3>API web</h3><span class="descripcion-fuente">Pegar dirección y clave</span></span><span class="chevron-fuente" aria-hidden="true">›</span></summary>
+        <button type="button" class="ayuda-info" data-ayuda-titulo="API web" data-ayuda-texto="Escribe la dirección del servicio y mira una vista previa antes de cargar nada. Los datos se traen tal cual vienen." aria-label="Ayuda: API web">ⓘ Ayuda</button>
+        <form id="formulario-api" novalidate>
+          <div class="campo">
+            <label for="api-direccion">Dirección del servicio</label>
+            <input type="url" id="api-direccion" name="direccion" required
+              placeholder="https://ejemplo.com/api/ventas">
+          </div>
+          <div class="campo casilla">
+            <label for="api-pide-clave">
+              <input type="checkbox" id="api-pide-clave">
+              ¿Pide contraseña o clave?</label>
+            <p class="ayuda" id="api-nota-clave-ayuda" hidden>Solo se usa para
+              conectar y no queda guardado en el proyecto.</p>
+          </div>
+          <div class="campo" id="api-clave-envoltura" hidden>
+            <label for="api-clave">Token o clave de la API</label>
+            <input type="password" id="api-clave" autocomplete="off">
+            <label for="api-guardar-llave">
+              <input type="checkbox" id="api-guardar-llave">
+              Guardar el token como llave de esta fuente para la
+              pasada automática</label>
+            <p class="ayuda">Solo si marcas esto, al cargar. Queda en el
+              llavero de este equipo o cifrado en tu cuenta, nunca en
+              el proyecto.</p>
+          </div>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="api-vista-previa">
+              Vista previa</button>
+            <button type="submit" class="boton">Cargar</button>
+          </div>
+          <p class="nota-permiso">La petición sale de este equipo hacia esa
+            dirección. Te pediremos permiso antes.</p>
+          <div class="mensaje" id="mensaje-api" role="status"></div>
+          <div class="aviso-caja" id="api-nota-clave" hidden></div>
+          <div id="api-previa"></div>
+        </form>
+      </details>
+      <details class="tarjeta fuente-tarjeta">
+        <summary><span class="icono-fuente" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg></span><span class="textos-fuente"><h3>Dirección web</h3><span class="descripcion-fuente">Un enlace a un archivo</span></span><span class="chevron-fuente" aria-hidden="true">›</span></summary>
+        <button type="button" class="ayuda-info" data-ayuda-titulo="Dirección web de un archivo" data-ayuda-texto="Pega el enlace directo a un archivo de texto publicado en internet (CSV, TSV, TXT, JSON, JSONL, XML, YAML o HTML con tablas) y se descarga tal cual, con todas sus filas. Por dirección web solo entran los formatos de texto; el resto se carga desde la zona de carga." aria-label="Ayuda: Dirección web de un archivo">ⓘ Ayuda</button>
+        <form id="formulario-url" novalidate>
+          <div class="campo">
+            <label for="url-direccion">Dirección del archivo</label>
+            <input type="url" id="url-direccion" name="direccion" required
+              placeholder="https://ejemplo.com/datos/ventas.csv">
+          </div>
+          <button type="submit" class="boton">Cargar</button>
+          <p class="nota-permiso">Descargar el archivo es pedirlo fuera de
+            este equipo. Te pediremos permiso antes.</p>
+          <div class="mensaje" id="mensaje-url" role="status"></div>
+        </form>
+      </details>
+      <details class="tarjeta fuente-tarjeta" id="tarjeta-sheets">
+        <summary><span class="icono-fuente" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5M15.5 9v11.5"/></svg></span><span class="textos-fuente"><h3>Google Sheets</h3><span class="descripcion-fuente">Tu hoja de cálculo</span></span><span class="chevron-fuente" aria-hidden="true">›</span></summary>
+        <button type="button" class="ayuda-info" data-ayuda-titulo="Google Sheets" data-ayuda-texto="Pulsa «Elegir hoja de Google» y elige tu hoja en la ventana de Google: solo se abre esa hoja, no el resto de tu Drive. También puedes pegar el enlace de una hoja ya elegida antes. Trae la pestaña que quieras tal cual está." aria-label="Ayuda: Google Sheets">ⓘ Ayuda</button>
+        <p class="suave" id="sheets-comprobando">Comprobando la conexión con Google…</p>
+        <div id="sheets-sin-configurar" hidden>
+          <div class="aviso-caja aviso-sheets">
+            <strong>Falta preparar Google Sheets en .env:</strong>
+            <ul class="falta-sheets" id="sheets-falta-configuracion"></ul>
+          </div>
+        </div>
+        <div id="sheets-sin-conectar" hidden>
+          <p class="cuenta-sheets"><span class="punto-cuenta apagado"
+            aria-hidden="true"></span><span>Cuenta de Google sin conectar</span></p>
+          <div class="aviso-caja aviso-sheets" id="sheets-aviso-sin-conectar" hidden>
+            <strong>Falta preparar el selector en .env:</strong>
+            <ul class="falta-sheets" id="sheets-falta-sin-conectar"></ul>
+          </div>
+          <p>Conecta tu cuenta y elige la hoja en la ventana de Google.
+            Solo podrá abrir la hoja que elijas, no el resto de tu Drive.</p>
+          <a class="boton boton-grande-sheets" href="/auth/google/login">Conectar con Google</a>
+        </div>
+        <div id="sheets-conectado" hidden>
+          <p class="cuenta-sheets"><span class="punto-cuenta"
+            aria-hidden="true"></span><span class="cuenta-textos-sheets"><strong
+            id="sheets-correo"></strong><span
+            class="estado-cuenta-sheets">Conectada</span></span>
+            <button type="button" class="boton secundario boton-pequeno-sheets"
+              id="sheets-desconectar">Desconectar</button></p>
+          <div class="aviso-caja aviso-sheets" id="sheets-aviso-selector" hidden>
+            <strong id="sheets-aviso-selector-titulo"></strong>
+            <span id="sheets-aviso-selector-texto"></span>
+            <ul class="falta-sheets" id="sheets-falta-selector" hidden></ul>
+            <a class="boton secundario" id="sheets-reconectar"
+              href="/auth/google/login" hidden>Conectar de nuevo</a>
+          </div>
+          <form id="formulario-sheets">
+            <div id="sheets-elegir">
+              <button type="button" class="boton boton-grande-sheets"
+                id="sheets-elegir-hoja">Elegir hoja de Google</button>
+              <div class="divisor-sheets" aria-hidden="true">o, si ya tienes el enlace</div>
+              <div class="caja-enlace-sheets">
+                <div class="campo">
+                  <label for="sheets-direccion">Pega el enlace de la hoja</label>
+                  <input type="url" id="sheets-direccion"
+                    placeholder="https://docs.google.com/spreadsheets/d/…">
+                  <p class="ayuda">En la hoja, copia el enlace de la barra
+                    del navegador y pégalo aquí. Solo abre hojas ya
+                    elegidas antes con el selector.</p>
+                </div>
+                <button type="button" class="boton secundario"
+                  id="sheets-usar-enlace">Usar este enlace</button>
+              </div>
+            </div>
+            <div id="sheets-elegida" hidden>
+              <div class="hoja-elegida-sheets">
+                <div class="hoja-elegida-textos">
+                  <strong id="sheets-nombre-hoja"></strong>
+                  <span class="suave" id="sheets-origen-hoja"></span>
+                </div>
+                <button type="button" class="boton secundario"
+                  id="sheets-cambiar-hoja">Cambiar de hoja</button>
+              </div>
+              <div class="campo">
+                <label for="sheets-pestana">Pestaña</label>
+                <select id="sheets-pestana" disabled>
+                  <option value="">Primero elige una hoja</option>
+                </select>
+              </div>
+              <button type="submit" class="boton boton-grande-sheets"
+                id="sheets-cargar" disabled>Cargar datos</button>
+            </div>
+          </form>
+        </div>
+        <div class="mensaje" id="mensaje-sheets" role="status"></div>
+      </details>
+
+      <div class="formatos-desplegable">
+        <button type="button" id="boton-formatos-admitidos"
+          aria-expanded="false" aria-controls="lista-formatos-admitidos">
+          <span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="30" height="30"></span>
+          <span class="textos-formatos">
+            <strong>Formatos admitidos · 20</strong>
+            <span class="anticipo-formatos" id="anticipo-formatos">Excel,
+              CSV, JSON y 17 más</span>
+            <span class="accion-formatos"><span
+              id="accion-formatos">Ver lista</span> <span
+              class="chevron-formatos" aria-hidden="true">⌄</span></span>
+          </span>
+        </button>
+        <ul class="lista-formatos-admitidos" id="lista-formatos-admitidos"
+          aria-label="Los 20 formatos admitidos" hidden>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Excel (.xlsx, .xls y .xlsm)" data-ayuda-texto="La hoja de cálculo de Microsoft Excel. Se carga tal cual, con todas sus filas; si trae varias hojas, te pedirá elegir cuáles cargar y cada una entra como su propia fuente." aria-label="Ayuda: formato Excel"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/excel.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Excel</span><span class="extension-formato-admitido">XLSX · XLS</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="CSV (.csv)" data-ayuda-texto="Texto con columnas separadas por comas o punto y coma, el que exportan bancos y programas de gestión. Se carga tal cual, con todas sus filas." aria-label="Ayuda: formato CSV"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/csv.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">CSV</span><span class="extension-formato-admitido">CSV</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="JSON (.json, .jsonl y .ndjson)" data-ayuda-texto="Datos en formato JSON, habitual al descargar de servicios web. Si trae varias listas dentro, te pedirá elegir cuáles cargar y cada una entra como su propia fuente." aria-label="Ayuda: formato JSON"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/json.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">JSON</span><span class="extension-formato-admitido">JSON</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="LibreOffice (.ods)" data-ayuda-texto="La hoja de cálculo de LibreOffice Calc. Se carga tal cual, con todas sus filas; si trae varias hojas, te pedirá elegir cuáles cargar y cada una entra como su propia fuente." aria-label="Ayuda: formato LibreOffice"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/ods.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">LibreOffice</span><span class="extension-formato-admitido">ODS</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Texto (.txt)" data-ayuda-texto="Texto plano con columnas separadas por espacios o por el separador que traiga. Se carga tal cual, con todas sus filas." aria-label="Ayuda: formato Texto"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/texto.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Texto</span><span class="extension-formato-admitido">TXT</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="TSV (.tsv)" data-ayuda-texto="Texto con columnas separadas por tabuladores, el que exportan hojas de cálculo y programas de gestión. Se carga tal cual, con todas sus filas." aria-label="Ayuda: formato TSV"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/texto.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">TSV</span><span class="extension-formato-admitido">TSV</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="XML (.xml)" data-ayuda-texto="Datos en formato XML. También entran los XML bancarios SEPA. Se carga tal cual, con todas sus filas." aria-label="Ayuda: formato XML"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/xml.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">XML</span><span class="extension-formato-admitido">XML</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="YAML (.yaml y .yml)" data-ayuda-texto="Datos en formato YAML, habitual en configuraciones y descargas de servicios. Se carga tal cual; si trae varias listas dentro, te pedirá elegir cuáles cargar y cada una entra como su propia fuente." aria-label="Ayuda: formato YAML"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/yaml.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">YAML</span><span class="extension-formato-admitido">YAML</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="HTML con tablas (.html y .htm)" data-ayuda-texto="Una página web guardada que trae tablas dentro; se carga la tabla tal cual." aria-label="Ayuda: formato HTML con tablas"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/html.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">HTML</span><span class="extension-formato-admitido">HTML</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Archivos comprimidos (.zip y .gz)" data-ayuda-texto="Un ZIP con varios archivos dentro: te pedirá elegir cuáles cargar y cada uno entra como su propia fuente, tal cual. Un .gz trae un solo archivo y entra tal cual." aria-label="Ayuda: formato Comprimidos"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/zip.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Comprimido</span><span class="extension-formato-admitido">ZIP</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Avro (.avro)" data-ayuda-texto="Formato de datos Avro, habitual en sistemas grandes. Se carga tal cual." aria-label="Ayuda: formato Avro"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/avro.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Avro</span><span class="extension-formato-admitido">AVRO</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="BC3 de construcción (.bc3)" data-ayuda-texto="Presupuestos de construcción en formato BC3. Se carga tal cual." aria-label="Ayuda: formato BC3"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">BC3</span><span class="extension-formato-admitido">BC3</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="EIAC de seguros (.eiac)" data-ayuda-texto="Ficheros EIAC del sector seguros. Se carga tal cual." aria-label="Ayuda: formato EIAC"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">EIAC</span><span class="extension-formato-admitido">EIAC</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="SEPA bancario (.xml y .sepa)" data-ayuda-texto="Ficheros bancarios SEPA de adeudos y transferencias. Se carga tal cual." aria-label="Ayuda: formato SEPA"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">SEPA</span><span class="extension-formato-admitido">SEPA</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="SQLite (.sqlite, .db y .sqlite3)" data-ayuda-texto="Una base de datos SQLite en un archivo: si trae varias tablas, te pedirá elegir cuáles cargar y cada una entra como su propia fuente." aria-label="Ayuda: formato SQLite"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/sqlite.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">SQLite</span><span class="extension-formato-admitido">SQLITE</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Volcado de MySQL (.sql)" data-ayuda-texto="Un volcado de una base de datos MySQL: se lee la definición de cada tabla y sus filas tal cual vienen escritas; si trae varias tablas, te pedirá elegir cuáles cargar y cada una entra como su propia fuente. No se ejecuta nada del archivo." aria-label="Ayuda: formato Volcado de MySQL"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/sqlite.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Volcado MySQL</span><span class="extension-formato-admitido">SQL</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Texto de ancho fijo (.dat)" data-ayuda-texto="Texto donde cada columna ocupa siempre las mismas posiciones: definirás tú las columnas antes de cargar." aria-label="Ayuda: formato Ancho fijo"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/texto.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Ancho fijo</span><span class="extension-formato-admitido">TXT fijo</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Parquet (extra opcional)" data-ayuda-texto="Formato de datos grandes (.parquet). Necesita el extra opcional «parquet», instalable desde Ajustes y ayuda como R; si falta, el aviso te lo dirá en llano y no se cargará nada." aria-label="Ayuda: formato Parquet"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/parquet.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Parquet</span><span class="extension-formato-admitido">PARQUET</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="Feather (extra opcional)" data-ayuda-texto="Formato de datos grandes (.feather y .arrow). Necesita el extra opcional «parquet», instalable desde Ajustes y ayuda como R; si falta, el aviso te lo dirá en llano y no se cargará nada." aria-label="Ayuda: formato Feather"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">Feather</span><span class="extension-formato-admitido">FEATHER</span></span></button></li>
+            <li><button type="button" class="formato-admitido" data-ayuda-titulo="ORC (extra opcional)" data-ayuda-texto="Formato de datos grandes (.orc). Necesita el extra opcional «parquet», instalable desde Ajustes y ayuda como R; si falta, el aviso te lo dirá en llano y no se cargará nada." aria-label="Ayuda: formato ORC"><span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="24" height="24"></span><span class="textos-formato"><span class="nombre-formato">ORC</span><span class="extension-formato-admitido">ORC</span></span></button></li>
+        </ul>
+        <p class="nota-formatos" id="nota-formatos" hidden>Sin examen: si es
+          de estos, entra tal cual.</p>
+        <div id="formatos-cerrado-ayuda">
+          <div class="no-ves-el-tuyo">
+            <p><strong>✓ ¿No ves el tuyo?</strong></p>
+            <p>Abre la lista o suéltalo: si no encaja, te avisamos en llano
+              y tu original queda intacto.</p>
+          </div>
+          <div class="al-soltar">
+            <h3>Al soltar</h3>
+            <ol>
+              <li><span class="paso-soltar" aria-hidden="true">1</span>
+                Entra en bruto</li>
+              <li><span class="paso-soltar" aria-hidden="true">2</span>
+                Se avisa si algo no encaja</li>
+              <li><span class="paso-soltar" aria-hidden="true">3</span>
+                Se corrige en Trabajo</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      </aside>
+    </div>
+    <h2 class="titulo-ya-cargados" style="margin-top:1.6rem"><span class="texto-pc">Ya cargados</span><span class="texto-movil">Ya en la mesa</span></h2>
+    <p class="nota-confianza nota-ya-cargados">Aquí solo se guarda una
+      copia tal cual llegó. Nada se limpia ni se aparta al cargar.</p>
+    <div class="progreso-llegada" id="progreso-llegada" role="status"></div>
+    <div id="resumen-fuentes"></div>
+    <div class="error-fuentes" id="error-fuentes" role="alert" hidden></div>
+    <div class="avisos-deshacer-fuentes" id="avisos-deshacer-fuentes"></div>
+    <div id="lista-fuentes"></div>
+  </section>
+
+  <!-- 3 · Trabajo -->
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

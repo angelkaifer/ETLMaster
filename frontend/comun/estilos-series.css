@@ -1,0 +1,1307 @@
+.anillo-punto.serie-4{background-color:var(--serie-4);
+  background-image:repeating-linear-gradient(60deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 7px)}
+.anillo-punto.serie-5{background-color:var(--serie-5);
+  background-image:repeating-linear-gradient(-60deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 8px),
+    repeating-linear-gradient(60deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 8px)}
+/* Opciones de teclado de la pieza en flujo, envolviendo
+   enteras: con height:0 sus botones quedaban recortados pero
+   sus rectángulos se extendían sobre el resumen y lo
+   solapaban en 6 piezas. La ayuda de
+   flechas sigue saliendo solo al recibir el foco. */
+.dashboard-lienzo .cruce-teclado,
+.dashboard-lienzo .cruce-teclado:focus-within{
+  height:auto;overflow:visible;display:flex;flex-wrap:wrap;
+  gap:.3rem;padding:.3rem 0;flex:0 0 auto;max-width:100%;
+  min-width:0;box-sizing:border-box}
+.dashboard-lienzo .cruce-teclado-ayuda{display:none}
+.dashboard-lienzo .cruce-teclado:focus-within .cruce-teclado-ayuda{
+  display:block;flex:1 1 100%}
+.dashboard-lienzo .cruce-teclado-opcion{
+  display:inline-flex;flex-wrap:wrap;gap:.2rem;align-items:center;
+  max-width:100%;min-width:0}
+.dashboard-lienzo .cruce-teclado .boton{
+  min-height:28px;min-width:24px;max-width:100%;
+  padding:.15rem .5rem;font-size:.88em;
+  white-space:normal;overflow-wrap:anywhere;text-align:center}
+/* El gráfico conserva un alto útil y la pieza desplaza su
+   propio contenido: sin esto las opciones en flujo lo
+   aplastaban a una raya y ni el patrón ni la etiqueta del
+   segmento se leían. */
+.dashboard-lienzo .pieza-cuerpo,
+.dashboard-lienzo.compacto .pieza-cuerpo{
+  flex:1 0 auto;min-height:min-content}
+.dashboard-lienzo .pieza-cuerpo>.pieza-grafico,
+.dashboard-lienzo.compacto .pieza-cuerpo>.pieza-grafico{
+  flex:1 1 150px;min-height:140px}
+.dashboard-lienzo .anillo-grafico,
+.dashboard-lienzo.compacto .anillo-grafico{min-height:170px}
+/* Nada recortado sobre el resumen: leyenda del anillo,
+   desglose y leyenda de series ocupan su alto entero en
+   flujo y la pieza desplaza su propio contenido si no cabe. */
+.dashboard-lienzo .anillo-envoltura,
+.dashboard-lienzo.compacto .anillo-envoltura{
+  flex:0 0 auto;overflow:visible;min-height:0}
+.dashboard-lienzo .anillo-leyenda,
+.dashboard-lienzo .desglose-lista,
+.dashboard-lienzo.compacto .desglose-lista{
+  flex:0 0 auto;overflow:visible;max-height:none;min-height:0}
+.dashboard-lienzo .leyenda-series{
+  flex:0 0 auto;overflow:visible;max-height:none}
+/* Resumen del gráfico solo para el lector de pantalla:
+   oculto a la vista y entero en el árbol de accesibilidad,
+   por encima de las reglas de cuando se enseñaba. */
+.dashboard-lienzo .resumen-grafico.solo-lector,
+.dashboard-lienzo.compacto .resumen-grafico.solo-lector{
+  position:absolute;width:1px;height:1px;margin:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dashboard-lienzo .boton-cifras-exactas,
+.dashboard-lienzo.compacto .boton-cifras-exactas{
+  display:flex;align-items:center;width:fit-content;
+  max-width:100%;min-height:24px;margin-top:.15rem;
+  white-space:normal;overflow-wrap:anywhere;text-align:left}
+/* «Ordenar por…» envuelve entero dentro de su celda: con
+   nowrap desbordaba la columna y solapaba al vecino 8-13 px. */
+.dashboard-lienzo .orden-detalle,
+.dashboard-lienzo.compacto .orden-detalle{
+  display:block;width:100%;max-width:100%;min-height:24px;
+  min-width:24px;box-sizing:border-box;padding:.15rem .3rem;
+  white-space:normal;overflow-wrap:anywhere;text-align:left}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) th,
+.dashboard-lienzo.compacto .pieza-dashboard:has(.detalle-herramientas) th{
+  white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* Tokens de color y fondo, claro y oscuro */
+:root{--kaifer-bg:#F7FBF9;--kaifer-surface:#FFFFFF;--kaifer-surface2:#D3EFF3;--kaifer-canvas:#EAF8FB;--kaifer-panel:#D3EFF3;--kaifer-node:#FFFFFF;--kaifer-header:#05303B;--kaifer-header-text:#EFFFFB;--kaifer-primary:#007A8C;--kaifer-on-primary:#FFFFFF;--kaifer-secondary:#006DAE;--kaifer-accent:#955300;--kaifer-text:#05303B;--kaifer-muted:#38616B;--kaifer-border:#93CBD6;--kaifer-success:#087F5B;--kaifer-success-bg:#FFFFFF;--kaifer-warning:#855400;--kaifer-warning-bg:#FFFFFF;--kaifer-danger:#B42318;--kaifer-danger-bg:#FFFFFF;--kaifer-info:#006D9E;--kaifer-info-bg:#EAF8FB;
+--azul-noche:var(--kaifer-header);--cian:var(--kaifer-primary);--cian-accion:var(--kaifer-primary);--consola:var(--kaifer-header);--fondo:var(--kaifer-bg);--superficie:var(--kaifer-surface);--lienzo:var(--kaifer-canvas);--tinta:var(--kaifer-text);--tinta-suave:var(--kaifer-muted);--titulo:var(--kaifer-text);--linea:var(--kaifer-border);--borde-control:var(--kaifer-muted);--flujo:var(--kaifer-primary);--flujo-oscuro:var(--kaifer-secondary);--ok:var(--kaifer-success);--ok-fondo:var(--kaifer-success-bg);--aviso:var(--kaifer-warning);--aviso-fondo:var(--kaifer-warning-bg);--error:var(--kaifer-danger);--error-fondo:var(--kaifer-danger-bg);--boton-fondo:var(--kaifer-primary);--boton-fondo-hover:var(--kaifer-secondary);--boton-texto:var(--kaifer-on-primary);--foco:var(--kaifer-primary);--consola-texto:var(--kaifer-header-text);--consola-suave:#B8CDD1;--consola-nav:var(--kaifer-header-text);--consola-hover:#123B3C;--consola-campo:#05303B;--consola-borde:var(--kaifer-border);--logo-acento:#F2B04E;--chip-fondo:var(--kaifer-info-bg);--chip-texto:var(--kaifer-info);--aviso-borde:var(--kaifer-accent);--aviso-texto:var(--kaifer-warning);--error-borde:var(--kaifer-danger);--fila-alt:#F7FBF9;--punto-lienzo:var(--kaifer-border);--grafico-fondo:var(--kaifer-surface);--pista:var(--kaifer-surface2);--eje:var(--kaifer-muted);--tfoot-fondo:var(--kaifer-surface2);--sombra:rgba(5,48,59,.14);--velo:rgba(5,48,59,.48);--desactivado-fondo:#D3EFF3;--desactivado-texto:var(--kaifer-muted);
+--familia-limpieza:#007A8C;--familia-limpieza-fondo:#EAF8FB;--familia-limpieza-acento:#007A8C;--familia-uniones:#006D9E;--familia-uniones-fondo:#EAF8FB;--familia-uniones-acento:#006DAE;--familia-operaciones:#007A68;--familia-operaciones-fondo:#D8F3DC;--familia-operaciones-acento:#007A68;--familia-fuente:#006DAE;--familia-fuente-fondo:#EAF8FB;--familia-fuente-acento:#006DAE;--familia-salida:#087F5B;--familia-salida-fondo:#FFFFFF;--familia-salida-acento:#087F5B;
+--serie-0:#007A8C;--serie-1:#00A6C8;--serie-2:#007A68;--serie-3:#38BDF8;--serie-4:#E69F00;--serie-5:#7FB069}
+:root[data-tema="oscuro"],:root[data-tema="automatico"][data-tema-efectivo="oscuro"]{--kaifer-bg:#071013;--kaifer-surface:#1A2E34;--kaifer-surface2:#1A2E34;--kaifer-canvas:#0E1A1E;--kaifer-panel:#122126;--kaifer-node:#1A2E34;--kaifer-header:#123B3C;--kaifer-header-text:#EDF7F7;--kaifer-primary:#38C6DC;--kaifer-on-primary:#04222B;--kaifer-secondary:#45D0B8;--kaifer-accent:#F2B04E;--kaifer-text:#EDF7F7;--kaifer-muted:#B8CDD1;--kaifer-border:#35545C;--kaifer-success:#5FD68B;--kaifer-success-bg:#122126;--kaifer-warning:#F5C542;--kaifer-warning-bg:#122126;--kaifer-danger:#FF9A8A;--kaifer-danger-bg:#122126;--kaifer-info:#7DD3FC;--kaifer-info-bg:#122126;
+--consola-hover:#1A2E34;--consola-campo:#0E1A1E;--chip-fondo:var(--kaifer-info-bg);--fila-alt:#122126;--sombra:rgba(0,0,0,.48);--velo:rgba(0,0,0,.68);--desactivado-fondo:#122126;
+--familia-limpieza:#38C6DC;--familia-limpieza-fondo:#122126;--familia-limpieza-acento:#38C6DC;--familia-uniones:#7DD3FC;--familia-uniones-fondo:#122126;--familia-uniones-acento:#7DD3FC;--familia-operaciones:#45D0B8;--familia-operaciones-fondo:#122126;--familia-operaciones-acento:#45D0B8;--familia-fuente:#7DD3FC;--familia-fuente-fondo:#122126;--familia-fuente-acento:#7DD3FC;--familia-salida:#5FD68B;--familia-salida-fondo:#122126;--familia-salida-acento:#5FD68B;
+--serie-0:#38C6DC;--serie-1:#45D0B8;--serie-2:#7DD3FC;--serie-3:#5FD68B;--serie-4:#F2B04E;--serie-5:#A3D977}
+body{background:var(--kaifer-bg);color:var(--kaifer-text)}
+.tarjeta{background:var(--kaifer-surface);border-color:var(--kaifer-border)}
+:root[data-tema="oscuro"] .tarjeta,:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .tarjeta{box-shadow:inset 0 2px 0 var(--kaifer-secondary),0 8px 24px var(--sombra)}
+
+
+/* Sistema oscuro, impresión clara, sin hardcodeados fuera de paleta */
+.contador-avisos,.aviso-r-cabecera button{background:var(--kaifer-accent);color:var(--kaifer-surface)}
+.contador-avisos.sin-avisos{background:var(--consola-hover);color:var(--kaifer-header-text)}
+.franja .con-errores{color:var(--kaifer-warning)} .franja .guardado{color:var(--kaifer-success)}
+.anillo-punto.serie-2{background:var(--serie-2)} .anillo-punto.serie-3{background:var(--serie-3)}
+@media print{:root,:root[data-tema="oscuro"],:root[data-tema="automatico"]{--kaifer-bg:#F7FBF9;--kaifer-surface:#FFFFFF;--kaifer-canvas:#EAF8FB;--kaifer-panel:#D3EFF3;--kaifer-header:#05303B;--kaifer-primary:#007A8C;--kaifer-on-primary:#FFFFFF;--kaifer-text:#05303B;--kaifer-muted:#38616B;--kaifer-border:#93CBD6;--fondo:#F7FBF9;--superficie:#FFFFFF;--lienzo:#F7FBF9;--tinta:#05303B;--tinta-suave:#38616B;--titulo:#05303B;color-scheme:light}}
+
+/* Reparto exacto: mesa cian solo trabajo, oscuro luz taller */
+.lienzo{background:var(--kaifer-canvas)} .banco-lienzo{background-color:var(--kaifer-canvas)} .dashboard-lienzo{background:var(--kaifer-bg)}
+.panel-datos{background:var(--kaifer-panel)}
+:root[data-tema="oscuro"] .etapas button:not(.activa):not(.contador-avisos),:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .etapas button:not(.activa):not(.contador-avisos){color:var(--kaifer-text);font-weight:600}
+.anillo-punto.serie-0{background:var(--serie-0)}.anillo-punto.serie-1{background:var(--serie-1)}.anillo-punto.serie-4{background:var(--serie-4)}.anillo-punto.serie-5{background:var(--serie-5)}
+
+@media print{:root,:root[data-tema="oscuro"],:root[data-tema="automatico"],:root[data-tema="automatico"][data-tema-efectivo="oscuro"]{--kaifer-bg:#F7FBF9;--kaifer-surface:#FFFFFF;--kaifer-surface2:#D3EFF3;--kaifer-canvas:#EAF8FB;--kaifer-panel:#D3EFF3;--kaifer-node:#FFFFFF;--kaifer-header:#05303B;--kaifer-header-text:#EFFFFB;--kaifer-primary:#007A8C;--kaifer-on-primary:#FFFFFF;--kaifer-secondary:#006DAE;--kaifer-accent:#955300;--kaifer-text:#05303B;--kaifer-muted:#38616B;--kaifer-border:#93CBD6;--kaifer-success:#087F5B;--kaifer-success-bg:#FFFFFF;--kaifer-warning:#855400;--kaifer-warning-bg:#FFFFFF;--kaifer-danger:#B42318;--kaifer-danger-bg:#FFFFFF;--kaifer-info:#006D9E;--kaifer-info-bg:#EAF8FB;--serie-0:#007A8C;--serie-1:#00A6C8;--serie-2:#007A68;--serie-3:#38BDF8;--serie-4:#E69F00;--serie-5:#7FB069;--fila-alt:#F7FBF9;--consola-hover:#123B3C;--consola-campo:#05303B;--desactivado-fondo:#D3EFF3;--familia-limpieza-fondo:#EAF8FB;--familia-uniones-fondo:#EAF8FB;--familia-operaciones-fondo:#D8F3DC;--familia-fuente-fondo:#EAF8FB;--familia-salida-fondo:#FFFFFF;--familia-limpieza:#007A8C;--familia-limpieza-acento:#007A8C;--familia-uniones:#006D9E;--familia-uniones-acento:#006DAE;--familia-operaciones:#007A68;--familia-operaciones-acento:#007A68;--familia-fuente:#006DAE;--familia-fuente-acento:#006DAE;--familia-salida:#087F5B;--familia-salida-acento:#087F5B;color-scheme:light}}
+/* Tipografia densidad radios cifras */
+:root{--radio:14px;--radio-tarjeta:14px;--radio-control:9px}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+h1{font-size:2rem;font-weight:700} h2{font-size:1.375rem;font-weight:700} h3{font-size:1.0625rem;font-weight:700}
+.tarjeta{border-radius:14px;box-shadow:0 4px 16px var(--sombra);padding:1.5rem}
+table,.cifra,.kpi,.numero,[class*="importe"],[class*="total"]{font-variant-numeric:tabular-nums}
+td,th{text-align:left} td.numero,th.numero{text-align:right}
+:root[data-densidad="compacta"] .tarjeta{padding:.75rem}
+:root[data-densidad="compacta"] table{font-size:.8125rem;line-height:1.25}
+
+
+:root,:root[data-tema="oscuro"],:root[data-tema="automatico"]{--radio:14px;--radio-control:9px}
+h1,h2,h3{font-weight:600} #etapa-informes h1{font-size:2rem}
+.cifras,.indicador-valor{font-variant-numeric:tabular-nums}
+td.numerica,th.numerica{text-align:right;font-variant-numeric:tabular-nums}
+
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]{--radio:14px;--radio-control:9px}
+/* Compacta aprieta aire
+   y filas, nunca la letra de ayuda en pantalla entera. Fuera las reglas que bajaban.ayuda,
+.suave,.ayuda-ajustes,.ayuda-info y.ayuda-paso a.9375rem;
+   la ayuda dentro de una tabla compacta se queda en 1rem para no
+   heredar la bajada de la letra de datos de la tabla. */
+:root[data-densidad="compacta"] table .ayuda,
+:root[data-densidad="compacta"] table .suave,
+:root[data-densidad="compacta"] table .ayuda-ajustes,
+:root[data-densidad="compacta"] table .ayuda-info,
+:root[data-densidad="compacta"] table .ayuda-paso{font-size:1rem;line-height:1.45}
+
+/* Estados tarjeta tintada icono texto */
+.estado-ok,.exito,.aviso-exito{background:var(--kaifer-success-bg);color:var(--kaifer-success);border:1px solid var(--kaifer-success);border-radius:14px;padding:1rem}
+.estado-aviso,.estado-espera{background:var(--kaifer-warning-bg);color:var(--kaifer-warning);border:1px solid var(--kaifer-accent);border-radius:14px;padding:1rem}
+.estado-error,.error,.aviso-error{background:var(--kaifer-danger-bg);color:var(--kaifer-danger);border:1px solid var(--kaifer-danger);border-radius:14px;padding:1rem}
+.estado-info,.info{background:var(--kaifer-info-bg);color:var(--kaifer-info);border:1px solid var(--kaifer-info);border-radius:14px;padding:1rem}
+[aria-invalid="true"]{border:2px solid var(--kaifer-danger)!important}
+
+/* Iconos disco tintado mosaico trazo medio objetivos48 */
+.icono,.icono-formato{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--kaifer-info-bg);color:var(--kaifer-primary);flex:0 0 auto}
+.icono svg,.icono-formato svg{width:24px;height:24px;stroke-width:1.8}
+button,a.boton,[role="button"]{min-height:48px;min-width:48px}
+.ayuda-info{min-width:48px;min-height:48px}
+
+.mensaje.aviso-msg{background:var(--kaifer-warning-bg);color:var(--kaifer-warning);border:1px solid var(--kaifer-accent);border-radius:14px;padding:1rem}
+.mensaje.fallo{background:var(--kaifer-danger-bg);color:var(--kaifer-danger);border:1px solid var(--kaifer-danger);border-radius:14px;padding:1rem}
+.distintivo{padding:.1rem .6rem!important;border-radius:999px}
+#panel-datos-errores{border:2px solid var(--kaifer-danger);background:var(--kaifer-danger-bg);color:var(--kaifer-danger);border-radius:14px;padding:1rem}
+#descubrimiento-r-estado{color:var(--kaifer-warning)}
+
+button,a.boton,[role="button"],input,select,summary,.boton{min-height:48px!important;min-width:48px}
+.icono-nodo{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--kaifer-info-bg);color:var(--kaifer-primary)}
+.icono-formato svg{width:24px!important;height:24px!important}
+.etapas button::before{content:"●";margin-right:.4rem;color:var(--kaifer-accent)}
+
+/* Marco cabecera proyecto centrado acciones laterales */
+.barra{justify-content:space-between}.barra .proyecto-actual{margin-inline:auto;text-align:center;font-weight:600}
+#selector-tema,.selector-letra{display:none}
+.franja .resumen-proyecto{display:none}.franja .resumen-proyecto.con-aviso,.franja .resumen-proyecto.con-error{display:block}
+/* Etapas banda circulito numero nombre seis visibles sin Ir a */
+.etapas{display:flex;gap:.5rem;flex-wrap:wrap}.etapas button{border-radius:999px}
+.etapas button .numero-etapa{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--kaifer-surface2);margin-right:.4rem}
+.flecha-etapa{display:none!important}
+/* Panel inferior solo seleccion datos mandan error arriba */
+.panel-datos{max-height:45dvh}.panel-datos.recogido{max-height:64px}
+.aviso-error,.mensaje.fallo{order:-1}
+/* Capas pantalla completa suave modal apiladas */
+dialog{border-radius:14px;border:1px solid var(--kaifer-border);background:var(--kaifer-surface);color:var(--kaifer-text)}
+dialog::backdrop{background:rgba(5,48,59,.45)}
+.capa-completa{position:fixed;inset:0;background:var(--kaifer-bg);z-index:80;overflow:auto}
+
+/* Entrada inicio tarjetas mesa fuentes plantillas */
+.tarjeta-proyecto{border-radius:14px}.tarjeta-proyecto .menu-proyecto{min-width:48px;min-height:48px}
+.zona-soltar,.mesa-soltar{border:2px dashed var(--kaifer-primary);border-radius:14px;background:var(--kaifer-canvas);padding:2rem;text-align:center}
+.rejilla-fuentes,.fuentes-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.formatos-admitidos summary{min-height:48px;cursor:pointer}
+.buscador-intencion{width:100%;min-height:56px;font-size:1.125rem;box-sizing:border-box}
+/* Pregunta y buscador de intencion mandan sin proyecto */
+#titulo-entrada{font-size:2rem;line-height:1.15;margin:.2rem 0}
+#etapa-proyectos.con-proyectos #titulo-entrada{font-size:1.35rem}
+#etapa-proyectos.con-proyectos .promesa-entrada,
+#etapa-proyectos.con-proyectos .confianza-entrada,
+#etapa-proyectos.con-proyectos .subtitulo-caminos{display:none}
+#etapa-proyectos.con-proyectos .intencion-entrada{max-width:none}
+#etapa-proyectos.con-proyectos .buscador-intencion{max-width:44rem;
+  min-height:48px;font-size:1rem}
+.intencion-entrada{max-width:52rem;margin:.6rem 0 .4rem}
+.intencion-entrada label{font-weight:700;color:var(--titulo);display:block;margin-bottom:.35rem}
+.ayuda-intencion{color:var(--tinta-suave);margin:.45rem 0 0;font-weight:600}
+.atajos-intencion{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0 .2rem}
+.atajos-intencion .suave{margin:0}
+/* Lista ancha de tarjetas que dicen la verdad del
+   resultado. Nombre, creado, ultima ejecucion y calidad con
+   icono+palabra y tinte donde toca; sin filas ni cuentas.*/
+.rejilla-proyectos{grid-template-columns:1fr}
+.tarjeta-proyecto{cursor:pointer;padding:1rem 1.1rem}
+.tarjeta-proyecto.calidad-avisos,.tarjeta-proyecto.calidad-archivo_nuevo,
+.tarjeta-proyecto.calidad-sin_resultado,.tarjeta-proyecto.calidad-espera{
+  background:color-mix(in srgb,var(--aviso) 13%,var(--superficie))}
+.tarjeta-proyecto.calidad-error{
+  background:color-mix(in srgb,var(--error) 10%,var(--superficie));
+  border:1px solid var(--error)}
+.cabecera-tarjeta-proyecto{display:flex;gap:.9rem;align-items:flex-start;
+  padding-right:9.5rem}
+.disco-proyecto{flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:var(--chip-fondo);
+  color:var(--flujo-oscuro);font-size:1.35rem}
+.nombre-proyecto-tarjeta{background:none;border:0;padding:0;margin:0;
+  font:inherit;font-size:1.15rem;font-weight:700;color:var(--titulo);
+  text-align:left;cursor:pointer;overflow-wrap:anywhere;min-height:48px}
+.fechas-proyecto{color:var(--tinta-suave);margin:.15rem 0 0}
+.calidad-resultado{font-weight:700;margin:.55rem 0 0;color:var(--tinta)}
+.calidad-resultado.calidad-cuadra{color:var(--ok)}
+.calidad-resultado.calidad-avisos,.calidad-resultado.calidad-archivo_nuevo,
+.calidad-resultado.calidad-sin_resultado,.calidad-resultado.calidad-espera{
+  color:var(--aviso-texto)}
+.calidad-resultado.calidad-error{color:var(--error)}
+.menu-proyecto .menu-desplegable button{min-height:48px}
+.menu-proyecto .menu-desplegable .separador-menu{border-top:1px solid var(--linea);
+  margin-top:.3rem;padding-top:.3rem}
+.aviso-deshacer{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  justify-content:space-between;border:2px solid var(--flujo);
+  border-radius:14px;padding:.7rem 1rem;margin:.8rem 0;
+  background:var(--superficie);color:var(--tinta)}
+.aviso-deshacer[hidden]{display:none}
+.propiedades-proyecto .elementos-defecto{margin:.6rem 0}
+@media (max-width:760px){.cabecera-tarjeta-proyecto{padding-right:0}
+  .tarjeta-proyecto .menu-proyecto{position:relative;top:auto;right:auto;
+    margin-top:.6rem}
+  .tarjeta-proyecto .menu-desplegable{left:0;right:auto;
+    min-width:min(260px,85vw)}
+  .disco-proyecto{width:44px;height:44px}}
+/* Mesa de carga protagonista y panel lateral
+   secundario. Formatos admitidos desplegable cerrado por
+   defecto dentro del panel; la mesa no se mueve al abrirlo.*/
+.mesa-llegada{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}
+.zona-carga{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;align-self:start;padding:2.6rem 1.6rem 1.4rem}
+#formulario-subida .icono-subida{width:72px;height:72px;flex:0 0 72px;
+  background:var(--superficie)}
+.zona-carga .icono-subida svg{width:34px;height:34px}
+.zona-carga h2{font-size:1.7rem;line-height:1.2;max-width:22ch}
+.zona-carga .tal-cual{color:var(--tinta-suave);margin:.2rem 0 1.2rem}
+#boton-seleccionar-archivo{min-height:56px;padding:.7rem 1.6rem;
+  font-size:1.05rem;display:inline-flex;align-items:center;gap:.55rem}
+.zona-carga .frase-carga{margin:.7rem 0 0}
+.original-intacto{margin-top:1.2rem}
+.original-intacto span{display:inline-flex;align-items:center;gap:.45rem;
+  background:color-mix(in srgb,var(--ok) 16%,var(--superficie));
+  color:var(--tinta);border:1px solid color-mix(in srgb,var(--ok) 45%,var(--superficie));
+  border-radius:999px;padding:.55rem 1rem;font-weight:700}
+.zona-carga .estado-carga,.zona-carga .mensaje{align-self:stretch}
+.texto-movil{display:none}
+.otras-formas{background:var(--chip-fondo);border:1px solid var(--linea);
+  border-radius:14px;padding:1rem 1rem .4rem}
+.otras-formas h2{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--flujo-oscuro);margin:.1rem 0 .4rem}
+.otras-formas .nota-confianza{font-size:.9rem;margin:0 0 .8rem}
+.otras-formas details.tarjeta.fuente-tarjeta{margin:0 0 .5rem;padding:.4rem .8rem}
+.formatos-desplegable{margin:.9rem 0 .6rem}
+#boton-formatos-admitidos{width:100%;min-height:72px;display:flex;
+  align-items:center;gap:.8rem;text-align:left;background:var(--superficie);
+  color:var(--tinta);border:1px solid var(--linea);border-radius:12px;
+  padding:.45rem .9rem;font:inherit;line-height:1.25;cursor:pointer}
+#boton-formatos-admitidos[aria-expanded="true"]{border:2px solid var(--flujo)}
+#boton-formatos-admitidos .icono-formato{width:44px;height:44px;flex:0 0 44px}
+#boton-formatos-admitidos .textos-formatos{flex:1;min-width:0}
+#boton-formatos-admitidos strong{display:block;font-size:1rem}
+#boton-formatos-admitidos .anticipo-formatos{display:block;
+  color:var(--tinta-suave);font-size:.9rem}
+#boton-formatos-admitidos .accion-formatos{display:block;color:var(--flujo-oscuro);
+  font-weight:700;font-size:.9rem}
+#boton-formatos-admitidos .chevron-formatos{display:inline-block;
+  transition:transform .15s}
+#boton-formatos-admitidos[aria-expanded="true"] .chevron-formatos{
+  transform:rotate(180deg)}
+.lista-formatos-admitidos{list-style:none;margin:.55rem 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.lista-formatos-admitidos[hidden]{display:none}
+.formato-admitido{width:100%;min-height:48px;display:flex;align-items:center;
+  gap:.5rem;text-align:left;background:var(--superficie);color:var(--tinta);
+  border:1px solid var(--linea);border-radius:10px;padding:.35rem .5rem;
+  font:inherit;cursor:pointer}
+.formato-admitido .icono-formato{width:32px;height:32px;flex:0 0 32px}
+.formato-admitido .icono-formato svg{width:17px!important;height:20px!important}
+.icono-formato img{width:32px;height:32px}
+/* El documento generico del conjunto es gris muy claro: en tema
+   claro se oscurece para que se vea; en oscuro ya se ve blanco. */
+.icono-formato img[src$="generico.svg"],.icono-fuente img[src$="generico.svg"]{filter:brightness(.45)}
+:root[data-tema="oscuro"] .icono-formato img[src$="generico.svg"],
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .icono-formato img[src$="generico.svg"],
+:root[data-tema="oscuro"] .icono-fuente img[src$="generico.svg"],
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .icono-fuente img[src$="generico.svg"]{filter:none}
+.formato-admitido .icono-formato img{width:24px;height:24px}
+#boton-formatos-admitidos .icono-formato img{width:30px;height:30px}
+.formato-admitido .textos-formato{min-width:0}
+.formato-admitido .nombre-formato{display:block;font-weight:700;
+  font-size:.88rem;line-height:1.2;overflow-wrap:anywhere}
+.formato-admitido .extension-formato-admitido{display:block;
+  color:var(--tinta-suave);font-size:.68rem;letter-spacing:.03em;
+  text-transform:uppercase;line-height:1.3}
+.nota-formatos{color:var(--tinta-suave);font-size:.88rem;margin:.55rem 0 .2rem}
+.no-ves-el-tuyo{background:color-mix(in srgb,var(--ok) 14%,var(--superficie));
+  border:1px solid color-mix(in srgb,var(--ok) 40%,var(--superficie));
+  border-radius:12px;padding:.8rem .95rem;margin:.8rem 0 .9rem}
+.no-ves-el-tuyo p{margin:0}
+.no-ves-el-tuyo p+p{margin-top:.3rem;color:var(--tinta-suave)}
+.al-soltar h3{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--flujo-oscuro);margin:0 0 .5rem}
+.al-soltar ol{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.al-soltar li{display:flex;align-items:center;gap:.65rem;font-weight:600}
+.al-soltar .paso-soltar{display:inline-grid;place-items:center;width:28px;
+  height:28px;flex:0 0 28px;border-radius:50%;background:var(--flujo);
+  color:var(--superficie);font-weight:700}
+@media (max-width:900px){
+  .mesa-llegada{grid-template-columns:minmax(0,1fr)}
+  .zona-carga{min-height:0;padding:1.8rem 1.1rem 1.2rem}}
+@media (max-width:700px){
+  .texto-pc{display:none}
+  .texto-movil{display:inline}
+  .zona-carga h2{font-size:1.45rem}
+  .original-intacto{align-self:stretch}
+  .original-intacto span{display:flex;border-radius:12px}
+  .otras-formas details.tarjeta.fuente-tarjeta>summary{min-height:56px}}
+
+.atajo-intencion{min-height:48px;border:1px solid var(--borde-control);border-radius:999px;
+  background:var(--chip-fondo);color:var(--chip-texto);padding:.55rem 1rem;
+  font:inherit;font-weight:600;cursor:pointer}
+.sugerencias-intencion{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+  gap:1rem;margin:.8rem 0}
+.sugerencia-intencion{margin:0;display:flex;flex-direction:column;gap:.4rem}
+.sugerencia-intencion h3,.sugerencia-intencion h4{margin:0}
+.sugerencia-intencion p{margin:0}
+.sugerencia-intencion .motivo{border-left:3px solid var(--flujo);padding-left:.6rem;
+  color:var(--tinta-suave)}
+.sugerencia-intencion .fila-botones{margin-top:auto;padding-top:.5rem}
+.caminos-inicio .puerta{display:flex;flex-direction:column;gap:.4rem}
+.caminos-inicio .puerta p{margin:0}
+.caminos-inicio .fila-botones{margin-top:auto;padding-top:.5rem}
+.importar-discreto{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.4rem 0}
+@media (max-width:640px){#titulo-entrada{font-size:1.6rem}
+  .atajo-intencion{flex:1 1 100%;text-align:left}}
+
+/* Trabajo nodos flecha barra familias lista editor ejecutar */
+/* La ficha manda sobre este bloque tardio. */
+.nodo{border-radius:var(--radio);
+  box-shadow:0 3px 8px var(--sombra),0 18px 34px -16px var(--sombra);
+  background:var(--kaifer-node);border:1.5px solid var(--nodo-familia)}
+.nodo .subtexto{color:var(--kaifer-muted)}
+.conexion,.flecha-conexion{stroke-width:3}
+.barra-familias{display:flex;gap:.5rem;flex-wrap:wrap}
+.lista-pasos .tarjeta-paso{border-radius:14px}
+.editor-flotante{position:fixed;right:1rem;top:6rem;z-index:70;background:var(--kaifer-surface);border-radius:14px;box-shadow:0 12px 32px var(--sombra);padding:1rem;max-width:520px}
+.pastilla-cambios{background:var(--kaifer-accent);color:#FFFFFF;border-radius:999px;padding:.4rem .9rem;font-weight:600}
+
+/* Salida pestanas banco R procedencia */
+.pestanas-salida{display:flex;gap:.5rem;flex-wrap:wrap}
+.banco-r{background:var(--kaifer-bg);border-radius:14px;padding:1rem}
+.banco-r .buscador-r{width:100%;min-height:52px}
+/* Sin regla genérica «.sin-r»: colisionaba con la explicación
+   de falta de R, que va en color fuera del gris del banco. */
+
+/* Dashboard resultados cifras lienzo libre tipos detalle editar html congelado */
+.dashboard-lienzo{background:var(--kaifer-bg)}
+.pieza-dashboard{border-radius:14px;background:var(--kaifer-surface);box-shadow:0 4px 16px var(--sombra)}
+.indicador-valor{font-size:2rem;font-weight:600;color:var(--kaifer-text)}
+.rejilla-tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.detalle-panel{max-height:45dvh;overflow:auto}
+@media print{.dashboard-lienzo{background:#FFFFFF;color:#05303B}}
+
+/* Ajustes acordeon ayuda buscador programar lista dialogos */
+.acordeon-ajustes details{border:1px solid var(--kaifer-border);border-radius:14px;padding:1rem;margin-bottom:1rem;background:var(--kaifer-surface)}
+.buscador-ayuda{width:100%;min-height:52px}
+.lista-programar .tarjeta{border-radius:14px}
+dialog .acciones{display:flex;gap:.5rem;justify-content:flex-end}
+dialog button.cancelar{font-weight:600}
+
+/* Movil barra inferior lista manda salida dashboard ajustes densidad */
+@media (max-width:700px){
+ .etapas{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--kaifer-header);padding:.4rem;flex-wrap:nowrap;overflow-x:auto}
+ body{padding-bottom:76px}
+ .tarjeta-proyecto,.pieza-dashboard{width:100%}
+ table{font-size:.875rem}
+}
+
+/* Accesibilidad foco teclado lector zoom movimiento */
+:focus-visible{outline:3px solid var(--kaifer-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:701px){main{max-width:none}}
+
+
+/* Estados + iconos:
+   tarjeta tintada visible en claro y oscuro, disco 48 en familia,
+   nodo, fuente y formatos con tinte distinguible, trazo medio
+   uniforme y objetivos 48x48 sin deformar casillas. */
+/* Tintes de estado: mezcla sobre la superficie del tema, nunca
+   blanco en claro ni el mismo gris en oscuro. */
+.mensaje.aviso-msg,.aviso-caja,.estado-aviso,.estado-espera,
+#descubrimiento-r-estado,.banco-espera-r,.distintivo.estado-aviso{
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,var(--kaifer-surface));
+  color:var(--kaifer-warning);border:1px solid var(--kaifer-accent)}
+.mensaje.fallo,.error-caja,.estado-error,.aviso-error,
+#panel-datos-errores,.distintivo.estado-error{
+  background:color-mix(in srgb,var(--kaifer-danger) 12%,var(--kaifer-surface));
+  color:var(--kaifer-danger);border:1px solid var(--kaifer-danger)}
+.mensaje.exito,.exito,.estado-ok,.distintivo.estado-ok{
+  background:color-mix(in srgb,var(--kaifer-success) 14%,var(--kaifer-surface));
+  color:var(--kaifer-success);border:1px solid var(--kaifer-success)}
+#panel-datos-errores{display:inline-flex;align-items:center;gap:.4rem;
+  border-width:2px;border-radius:14px;padding:.6rem 1rem;font-weight:700}
+#descubrimiento-r-estado{display:block;border-radius:14px;padding:1rem}
+/* Tinte por familia distinguible en claro y oscuro: cada familia
+   mezcla su color con la superficie del tema. */
+:root{
+  --familia-limpieza-fondo:color-mix(in srgb,#007A8C 22%,var(--kaifer-surface));
+  --familia-uniones-fondo:color-mix(in srgb,#006DAE 30%,var(--kaifer-surface));
+  --familia-operaciones-fondo:color-mix(in srgb,#007A68 26%,var(--kaifer-surface));
+  --familia-fuente-fondo:color-mix(in srgb,#5B5BD6 24%,var(--kaifer-surface));
+  --familia-salida-fondo:color-mix(in srgb,#087F5B 24%,var(--kaifer-surface))}
+/* Disco 48 que gana en accion de familia, nodo, fuente y subida. */
+.icono,.icono-formato,.accion-paso .icono,.nodo .icono-nodo,
+.icono-fuente,.zona-carga .icono-subida{
+  display:inline-grid;place-items:center;width:48px;height:48px;
+  flex:0 0 48px;border-radius:50%;
+  background:var(--kaifer-info-bg);color:var(--kaifer-primary)}
+/* Disco grande macizo de familia arriba en la ficha. */
+.nodo .banda-nodo .icono-nodo{width:56px;height:56px;flex:0 0 56px;
+  background:var(--nodo-familia);color:var(--kaifer-on-primary)}
+.familia-limpieza .accion-paso .icono{
+  background:var(--familia-limpieza-acento);color:var(--kaifer-on-primary)}
+.familia-uniones .accion-paso .icono{
+  background:var(--familia-uniones-acento);color:var(--kaifer-on-primary)}
+.familia-operaciones .accion-paso .icono{
+  background:var(--familia-operaciones-acento);color:var(--kaifer-on-primary)}
+.nodo.familia-limpieza .icono-nodo,.nodo.familia-uniones .icono-nodo,
+.nodo.familia-operaciones .icono-nodo{
+  background:var(--nodo-familia);color:var(--kaifer-on-primary)}
+.nodo.fuente .icono-nodo{
+  background:var(--nodo-familia);color:var(--kaifer-on-primary)}
+.icono-fuente{
+  background:var(--familia-fuente-fondo);color:var(--familia-fuente)}
+.nodo.salida .icono-nodo{
+  background:var(--nodo-familia);color:var(--kaifer-on-primary)}
+/* Formatos: disco tintado por familia de formato, no uno generico. */
+.icono-formato.formato-xlsx,.icono-formato.formato-ods{
+  background:color-mix(in srgb,#1d7a4f 24%,var(--kaifer-surface));color:#1d7a4f}
+.icono-formato.formato-csv,.icono-formato.formato-tsv{
+  background:color-mix(in srgb,#007A8C 24%,var(--kaifer-surface));color:#007A8C}
+.icono-formato.formato-json,.icono-formato.formato-jsonl,.icono-formato.formato-yaml{
+  background:color-mix(in srgb,#955300 24%,var(--kaifer-surface));color:#955300}
+.icono-formato.formato-xml,.icono-formato.formato-html{
+  background:color-mix(in srgb,#006DAE 24%,var(--kaifer-surface));color:#006DAE}
+.icono-formato.formato-sqlite,.icono-formato.formato-avro{
+  background:color-mix(in srgb,#5B5BD6 24%,var(--kaifer-surface));color:#5B5BD6}
+.icono-formato.formato-parquet,.icono-formato.formato-feather,.icono-formato.formato-orc{
+  background:color-mix(in srgb,#007A68 24%,var(--kaifer-surface));color:#007A68}
+/* Trazo medio uniforme donde hay icono SVG. */
+.icono svg,.icono-nodo svg,.icono-fuente svg,.icono-subida svg,
+.ayuda-info svg,button svg{width:24px;height:24px;stroke-width:1.8}
+.icono-formato svg{width:24px!important;height:24px!important;stroke-width:1.8}
+/* Icono+texto: la ayuda y el menu llevan palabra, no solo glifo. */
+.ayuda-info,.ayuda-paso{width:auto;flex:0 0 auto;min-width:48px;min-height:48px;
+  padding:.4rem .7rem;border-radius:999px;white-space:nowrap}
+.boton-menu{width:auto;padding:.4rem .8rem;white-space:nowrap}
+.etapas button[data-etapa="herramientas"]::before{content:"⚙"}
+.nodo .flecha{min-width:48px;min-height:48px;padding:0}
+/* Objetivos 48x48 que ganan a los 44; textarea y enlaces dentro;
+   checkbox/radio fuera: su caja sigue 24 y el objetivo es la
+   etiqueta que los envuelve. */
+button,a.boton,[role="button"],select,summary,.boton,.enlace-boton,
+input:not([type="checkbox"]):not([type="radio"]),textarea{
+  min-height:48px!important;min-width:48px!important}
+.enlace-boton{display:inline-flex;align-items:center;justify-content:center}
+input[type="checkbox"],input[type="radio"]{
+  width:24px;height:24px;min-width:24px!important;min-height:24px!important;
+  flex:0 0 auto}
+label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){
+  min-height:48px;display:inline-flex;align-items:center;gap:.5rem}
+
+/* Enlace Falta R legible AA, exito visible real, tinte familia
+   oscuro que gana especificidad, trazo uniforme, icono+texto
+   en ✕/→/› y objetivos 48 en enlaces planos. */
+/*.2: pastilla Falta R y su enlace con el mismo par AA que
+   su boton, nunca azul/lavanda por defecto. */
+.aviso-r-cabecera{color:var(--kaifer-surface)}
+.aviso-r-cabecera a{color:var(--kaifer-surface);font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;border-radius:999px}
+.aviso-r-cabecera a,.aviso-r-cabecera button{min-height:48px;min-width:48px}
+/* Aviso de la franja como pastilla tintada, no texto ambar suelto. */
+.franja .con-errores{background:var(--kaifer-accent);
+  color:var(--kaifer-surface);border-radius:999px;padding:.35rem .8rem;
+  display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box}
+/*.3: exito visible real. Pastilla Guardado tintada verde
+   sobre la franja (texto aclarado AA en claro y oscuro) y
+   «Todo cargado» como tarjeta verde; texto de tarjeta exito
+   oscurecido en claro (4.13 -> 5.77) y claro en oscuro (5.67). */
+.franja .guardado{background:color-mix(in srgb,var(--kaifer-success) 22%,var(--kaifer-header));
+  color:color-mix(in srgb,var(--kaifer-success) 45%,#FFFFFF);
+  border:1px solid var(--kaifer-success)}
+.confianza{min-height:48px}
+.progreso-llegada .texto-progreso.estado-ok,
+.progreso-llegada .texto-progreso.estado-aviso{
+  border-radius:14px;padding:.8rem 1rem}
+.progreso-llegada .texto-progreso.estado-ok{
+  background:color-mix(in srgb,var(--kaifer-success) 14%,var(--kaifer-surface));
+  color:color-mix(in srgb,var(--kaifer-success) 78%,#000000);
+  border:1px solid var(--kaifer-success)}
+.progreso-llegada .texto-progreso.estado-aviso{
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,var(--kaifer-surface));
+  color:var(--kaifer-warning);border:1px solid var(--kaifer-accent)}
+.mensaje.exito,.exito,.estado-ok,.distintivo.estado-ok{
+  color:color-mix(in srgb,var(--kaifer-success) 78%,#000000)}
+:root[data-tema="oscuro"] .mensaje.exito,:root[data-tema="oscuro"] .exito,
+:root[data-tema="oscuro"] .estado-ok,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .mensaje.exito,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .exito,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .estado-ok,
+:root[data-tema="oscuro"] .progreso-llegada .texto-progreso.estado-ok,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .progreso-llegada .texto-progreso.estado-ok{
+  color:var(--kaifer-success)}
+@media print{.mensaje.exito,.exito,.estado-ok{
+  color:color-mix(in srgb,#087F5B 78%,#000000)}}
+/*.2: tinte por familia en oscuro con especificidad que gana
+   a la declaracion oscura anterior (#122126 para todas) y al
+   automatico oscuro; cada familia mezcla su color oscuro con la
+   superficie y el disco se distingue en acciones y nodos. */
+:root[data-tema="oscuro"],
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]{
+  --familia-limpieza-fondo:color-mix(in srgb,#38C6DC 28%,var(--kaifer-surface));
+  --familia-uniones-fondo:color-mix(in srgb,#7DD3FC 32%,var(--kaifer-surface));
+  --familia-operaciones-fondo:color-mix(in srgb,#45D0B8 28%,var(--kaifer-surface));
+  --familia-fuente-fondo:color-mix(in srgb,#8B8BF0 32%,var(--kaifer-surface));
+  --familia-salida-fondo:color-mix(in srgb,#5FD68B 28%,var(--kaifer-surface))}
+/*.3: trazo medio uniforme en todo icono SVG (1.8 en
+   viewBox 24; tarjeta de formato 3 en viewBox 40 = 1.8 a 24px).
+   Conexiones, graficos y esqueleto no son iconos: no se tocan. */
+.icono svg *:not([stroke="none"]),.icono-nodo svg *:not([stroke="none"]),
+.icono-fuente svg *:not([stroke="none"]),
+.icono-subida svg *:not([stroke="none"]),
+.ayuda-info svg *:not([stroke="none"]),button svg *:not([stroke="none"]){
+  stroke-width:1.8}
+.formato-admitido .icono-formato svg *:not([stroke="none"]){stroke-width:3}
+/*.4: conectar e ir a etapa llevan palabra, no solo glifo. */
+/* La pastilla vive en el flujo de su propia ficha, bajo el
+   estado y las cuentas: fuera, colgando del lado derecho,
+   tapaba el estado y las cuentas de la ficha vecina pegada
+. En flujo no puede tapar
+   nada de ninguna ficha, ni la suya ni la vecina, y el cable
+   sigue saliendo del centro exacto del lado de la ficha. */
+.banco-pieza{padding-right:.8rem}
+.banco-zona.enfoque .banco-pieza{padding-right:1rem}
+.banco-puerto{position:static;display:flex;align-items:center;
+  width:fit-content;height:auto;min-height:48px;min-width:48px;
+  margin-top:.5rem;padding:.3rem .8rem;border-radius:999px;
+  transform:none;font-size:.82rem;white-space:nowrap}
+.banco-puerto::after{content:none}
+.flecha-etapa{width:auto;padding:0 .9rem;font-size:1rem;font-weight:600;
+  white-space:nowrap}
+/*.5: enlaces planos (cabecera R, CRAN, PyPI) objetivo 48. */
+.enlace-boton{min-height:48px;min-width:48px;box-sizing:border-box;
+  padding:.35rem .6rem;font-weight:600}
+.saltar{min-height:48px}
+
+
+/* Fila unica 72px, selector de proyecto centrado el (no su
+   contenedor) tambien en recogida/movil/nombre largo, Ayuda a
+   la izquierda y Ajustes a la derecha, resumen una sola
+   vez en pastilla que distingue aviso de error de pasada con
+   destino segun lo que resume, sin franja duplicada, guardado
+   transitorio con temporizador fijo desde el guardado,
+   recogida a 40px sin retirar las etapas del teclado/lector,
+   tema/letra en Ajustes, mismo marco en Dashboard.
+    sin tocar. */
+.barra{display:block;padding:0;background:var(--kaifer-surface);
+  color:var(--kaifer-text);border-bottom:1px solid var(--kaifer-border)}
+.cabecera-fila{position:relative;display:flex;align-items:center;
+  min-height:72px;padding:.35rem 1rem;gap:1rem;box-sizing:border-box}
+.cabecera-izquierda{display:flex;align-items:center;gap:.5rem;flex:0 0 auto}
+.logo{color:var(--kaifer-text);flex:0 0 auto;min-height:48px;
+  display:flex;align-items:center}
+.logo span{color:var(--kaifer-accent)}
+/* El centrado absoluto es el selector: etiqueta y etapa mini
+   cuelgan fuera del contenedor y no desplazan el centro. */
+.barra .proyecto-actual{position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;color:var(--kaifer-muted);
+  font-weight:600}
+.barra .proyecto-actual label{position:absolute;right:100%;
+  margin-right:.5rem;white-space:nowrap}
+.barra .proyecto-actual select{background:var(--kaifer-surface);
+  color:var(--kaifer-text);border:1px solid var(--kaifer-border);
+  width:auto;max-width:min(380px,34vw);min-height:48px;font-weight:700;
+  text-align:center;text-overflow:ellipsis}
+.etapa-actual-mini{display:none;position:absolute;left:100%;
+  margin-left:.6rem;color:var(--kaifer-primary);font-weight:700;
+  white-space:nowrap}
+.cabecera-acciones{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex:0 0 auto}
+.boton-cabecera{min-height:48px;min-width:48px;padding:.45rem .8rem;
+  border:1px solid var(--kaifer-border);border-radius:999px;
+  background:var(--kaifer-surface);color:var(--kaifer-text);font-weight:600}
+.boton-ajustes-cabecera.activa{background:var(--kaifer-primary);color:var(--kaifer-on-primary)}
+.contador-avisos{min-height:48px;min-width:48px;padding:.45rem .8rem;
+  border-radius:999px;font-weight:700;white-space:nowrap}
+.contador-avisos[hidden]{display:none!important}
+/* Aviso de pasada en ambar, con palabra, no solo color;
+   rojo solo en borrar. La clase con-error se conserva por el
+   reparto movil de la pastilla, ya no pinta rojo. mismo tinte ambar entero que la tarjeta
+   de fallo (warning-bg era blanco en claro y no cuadraba);
+   icono y palabra de pasada en warning AA sobre el tinte. */
+.contador-avisos.con-error{
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,
+    var(--kaifer-surface));
+  color:var(--kaifer-text);border:1px solid var(--kaifer-accent)}
+.contador-avisos.con-error .parte-error{
+  color:var(--kaifer-warning);font-weight:700}
+:root[data-tema="oscuro"] .contador-avisos.con-error,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .contador-avisos.con-error{
+  color:var(--kaifer-text)}
+.guardado-transitorio{display:inline-flex;align-items:center;min-height:48px;
+  padding:.35rem .8rem;border-radius:999px;font-weight:600;white-space:nowrap;
+  background:color-mix(in srgb,var(--kaifer-success) 16%,var(--kaifer-surface));
+  color:color-mix(in srgb,var(--kaifer-success) 78%,#000);border:1px solid var(--kaifer-success)}
+:root[data-tema="oscuro"] .guardado-transitorio,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .guardado-transitorio{color:var(--kaifer-success)}
+.guardado-transitorio[hidden]{display:none!important}
+/* Recogida a 40px exactos. Las etapas NO salen del
+   teclado ni del lector: la banda se colapsa en alto pero sigue
+   en el orden de tabulacion, y al recibir foco (o al pasar el
+   raton por la cabecera) vuelve entera.*/
+body.cabecera-recogida .cabecera-fila{min-height:40px;height:40px;
+  padding-top:0;padding-bottom:0}
+/* Excepcion: en la mini de 40px el alto baja a 40 (el ancho
+   sigue >=48); fuera de recogida manda el objetivo de 48.*/
+body.cabecera-recogida .barra button,
+body.cabecera-recogida .barra select{min-height:40px!important;height:40px;
+  box-sizing:border-box;padding-top:.15rem;padding-bottom:.15rem}
+body.cabecera-recogida .logo{min-height:40px}
+body.cabecera-recogida .guardado-transitorio{min-height:40px;height:40px;box-sizing:border-box}
+body.cabecera-recogida .etapa-actual-mini{display:inline}
+body.cabecera-recogida:has(#guardado-transitorio:not([hidden]))
+  .etapa-actual-mini{display:none!important}
+body.cabecera-recogida nav.etapas{height:0;min-height:0;padding-top:0;
+  padding-bottom:0;border-top:0;overflow:hidden}
+body.cabecera-recogida.cabecera-expandida nav.etapas{height:auto;
+  padding:.3rem 1rem .45rem;border-top:1px solid var(--kaifer-border);
+  overflow:visible}
+body.cabecera-recogida.cabecera-expandida .barra nav.etapas button{
+  min-height:48px;height:auto}
+nav.etapas{margin-left:0;justify-content:center;padding:.3rem 1rem .45rem;
+  border-top:1px solid var(--kaifer-border);background:var(--kaifer-surface)}
+nav.etapas button{color:var(--kaifer-muted);min-height:48px;min-width:48px}
+nav.etapas button.activa{background:var(--kaifer-primary);color:var(--kaifer-on-primary)}
+/* Sin franja de resumen duplicada: el resumen vive solo en la
+   pastilla de la cabecera. */
+.franja{display:none!important}
+.barra :focus-visible{outline:3px solid var(--kaifer-primary);outline-offset:2px;
+  box-shadow:0 0 0 5px var(--kaifer-surface)}
+.barra button,.barra select{min-height:48px;min-width:48px}
+@media (max-width:760px){
+  /* Movil: la fila es baja (64/40), asi que se queda pegada y la
+     recogida se ve; el zoom de escritorio sigue sin fijarla. */
+  .barra{position:sticky;top:0;z-index:40}
+  .cabecera-fila{min-height:64px;padding:.25rem .6rem;gap:.4rem;flex-wrap:nowrap}
+  .logo{display:none}
+  .palabra-cabecera{display:none}
+  .boton-cabecera{padding:.4rem .5rem}
+  .barra .proyecto-actual label{display:none}
+  .barra .proyecto-actual select{max-width:calc(100vw - 302px)}
+  .palabra-resumen{display:none}
+  .etapa-actual-mini{display:none!important}
+  .cabecera-acciones{gap:.3rem}
+  .contador-avisos{padding:.35rem .5rem}
+  .guardado-transitorio{padding:.3rem .5rem}
+  nav.etapas{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+  nav.etapas button{white-space:nowrap}
+}
+
+/* Mismo marco en Dashboard: nada de cabecera propia */
+body:has(#etapa-informes.visible) .cabecera-fila{min-height:72px}
+body:has(#etapa-informes.visible).cabecera-recogida .cabecera-fila{min-height:40px}
+body:has(#etapa-informes.visible) #selector-proyecto{max-width:min(380px,34vw)}
+body:has(#etapa-informes.visible) nav.etapas button{font-size:1rem;padding:.5rem .9rem}
+
+
+/*SOLO los 4 parciales de
+   móvil centrado sin solape ni truncado
+   del nombre normal, (10) recogida movil proyecto+etapa+
+   resumen, (11) mismo marco en Dashboard tambien en movil,
+   (17) objetivos 48 tambien en la mini mediante area tactil
+   de 48 sin romper la mini visual de 40. sin tocar.
+   Movil estrecho: las acciones laterales bajan a 40px visuales
+   de ancho con area tactil de 48 (pseudo-elemento), y eso deja
+   sitio para que el selector, centrado absoluto exacto, mida
+   calc(100vw - 192px) = 198px a 390px y el nombre normal
+   («Ejemplo: ventas del mes», 14px) quepa entero sin tocar la
+   pastilla de resumen. El max-width va sobre #selector-proyecto
+   para ganar de verdad a las reglas anteriores y a las de
+   Dashboard. En estrecho con error, la pastilla ensena solo
+   el error (icono+cuenta); el aria-label dice avisos y error.*/
+@media (max-width:760px){
+  .barra .proyecto-actual #selector-proyecto{
+    max-width:min(340px,calc(100vw - 234px));
+    font-size:clamp(13px,3.6vw,16px);text-align:left;
+    padding-inline:.25rem .125rem}
+  body:has(#etapa-informes.visible) .barra .proyecto-actual
+    #selector-proyecto{max-width:min(340px,calc(100vw - 234px))}
+  /* Recogida movil: etapa bajo el proyecto, dentro de la mini
+     de 40px (selector 24 + etapa 14), resumen a la derecha. */
+  body.cabecera-recogida .barra .proyecto-actual{
+    flex-direction:column;justify-content:center;height:40px;gap:0}
+  body.cabecera-recogida .barra .proyecto-actual
+    #selector-proyecto{min-height:24px!important;height:24px;
+    padding-top:0;padding-bottom:0}
+  body.cabecera-recogida .etapa-actual-mini{display:block!important;
+    position:static;margin:0;font-size:12px;line-height:14px;
+    text-align:center}
+}
+@media (max-width:480px){
+  .cabecera-fila{padding-inline:4px;gap:6px}
+  .cabecera-acciones{gap:6px}
+  .barra .boton-cabecera,.barra .contador-avisos{width:40px;
+    min-width:40px!important;padding-inline:2px;position:relative}
+  /* Area tactil 48 de ancho sin crecer el visual de 40. */
+  .barra .boton-cabecera::after,.barra .contador-avisos::after{
+    content:"";position:absolute;inset:0 -4px}
+  .barra .proyecto-actual #selector-proyecto{
+    max-width:min(340px,calc(100vw - 192px))}
+  body:has(#etapa-informes.visible) .barra .proyecto-actual
+    #selector-proyecto{max-width:min(340px,calc(100vw - 192px))}
+  .contador-avisos.con-error .parte-avisos,
+  .contador-avisos.con-error .separador-resumen{display:none}
+}
+/* Objetivos 48 tambien en la mini recogida: el visual sigue
+   en 40px de alto y el area tactil crece a 48 con
+   pseudo-elementos (botones) y franjas sobre/bajo el selector
+   (el clic en la franja o en la etapa abre el selector). */
+body.cabecera-recogida .cabecera-fila button{position:relative}
+body.cabecera-recogida .cabecera-fila button::after{content:"";
+  position:absolute;inset:0 0 -8px}
+body.cabecera-recogida .barra .proyecto-actual::after{content:"";
+  position:absolute;left:0;right:0;bottom:-8px;height:8px}
+@media (max-width:480px){
+  body.cabecera-recogida .cabecera-fila .boton-cabecera::after,
+  body.cabecera-recogida .cabecera-fila .contador-avisos::after{
+    inset:0 -4px -8px}
+}
+
+/* Mismo marco en Dashboard: la cabecera de
+   Dashboard es la misma que en Proyectos, sin encoger fuente,
+   rellenos ni selector por estar en informes. */
+body:has(#etapa-informes.visible) .barra{padding:0;font-size:1rem;
+  overflow:visible}
+body:has(#etapa-informes.visible) .cabecera-fila{min-height:72px;
+  padding:.35rem 1rem}
+body:has(#etapa-informes.visible).cabecera-recogida .cabecera-fila{
+  min-height:40px;height:40px;padding-top:0;padding-bottom:0}
+body:has(#etapa-informes.visible) .logo{font-size:1.35rem}
+body:has(#etapa-informes.visible) .contador-avisos{font-size:1rem;
+  padding:.45rem .8rem}
+/*La etiqueta «Proyecto:» tambien
+   en Dashboard PC, mismo marco que Proyectos. Neutraliza la
+   regla propia de informes que la ocultaba
+   (body:has(#etapa-informes.visible).barra.proyecto-actual
+   label{display:none}); solo >760px, porque en movil la
+   etiqueta se oculta en todas las etapas por igual. */
+@media (min-width:761px){
+  body:has(#etapa-informes.visible) .barra .proyecto-actual
+    label{display:block}
+}
+body:has(#etapa-informes.visible) nav.etapas{flex-wrap:wrap;gap:.5rem}
+body:has(#etapa-informes.visible) nav.etapas button{font-size:1rem;
+  padding:.5rem .9rem}
+@media (max-width:760px){
+  body:has(#etapa-informes.visible) .cabecera-fila{min-height:64px;
+    padding:.25rem .6rem}
+  body:has(#etapa-informes.visible).cabecera-recogida .cabecera-fila{
+    min-height:40px;height:40px;padding-top:0;padding-bottom:0}
+  body:has(#etapa-informes.visible) nav.etapas{flex-wrap:nowrap}
+  body:has(#etapa-informes.visible) .contador-avisos{
+    padding:.35rem .5rem}
+}
+@media (max-width:480px){
+  body:has(#etapa-informes.visible) .cabecera-fila{
+    padding-inline:4px}
+  body:has(#etapa-informes.visible) .contador-avisos{
+    padding-inline:2px}
+}
+
+/* Etapas: banda de 64px bajo la cabecera
+    (marco intacto), circulito con el numero dentro y nombre
+   debajo, seis etapas a la vista con su estado, sin boton
+   «Ir a» (se pulsa la pestana entera), chevron suave entre
+   etapas. Neutraliza la pastilla vieja («● 1 · Proyectos»),
+   el scroll lateral movil y la barra inferior fija del bloque
+   en movil la banda va en 2 filas de 3, todo a la vista.*/
+/* Hueco entre cajas para el anillo de foco (3px + 2 de
+   desplazamiento) y el chevron: sin el, el anillo de la
+   enfocada se monta sobre el chevron y toca la vecina. */
+nav.etapas{display:flex;flex-wrap:nowrap;align-items:stretch;
+  justify-content:center;gap:.5rem;min-height:64px;
+  box-sizing:border-box;padding:.15rem 1rem;
+  background:color-mix(in srgb,var(--kaifer-primary) 7%,
+    var(--kaifer-surface));
+  border-top:1px solid var(--kaifer-border)}
+nav.etapas button{position:relative;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;flex:0 1 auto;min-width:104px!important;
+  min-height:56px!important;
+  padding:.25rem .9rem;border:1px solid transparent;
+  border-radius:14px;background:transparent;
+  color:var(--kaifer-muted);font-size:.9375rem;line-height:1.2;
+  white-space:normal}
+nav.etapas button::before{content:none}
+nav.etapas button:hover{background:color-mix(in srgb,
+  var(--kaifer-primary) 10%,var(--kaifer-surface));
+  color:var(--kaifer-text)}
+nav.etapas button.activa{background:var(--kaifer-surface);
+  color:var(--kaifer-text);font-weight:600;
+  border-color:var(--kaifer-primary);
+  box-shadow:0 2px 8px var(--sombra)}
+.circulito-etapa{position:relative;display:inline-grid;
+  place-items:center;width:28px;height:28px;flex:0 0 28px;
+  border-radius:50%;border:2px solid var(--kaifer-muted);
+  background:var(--kaifer-surface);color:var(--kaifer-text);
+  font-weight:700;font-size:.9375rem;line-height:1}
+nav.etapas button.activa .circulito-etapa{
+  background:var(--kaifer-primary);
+  border-color:var(--kaifer-primary);
+  color:var(--kaifer-on-primary)}
+nav.etapas button .circulito-etapa .numero-etapa{display:block;
+  width:auto;height:auto;margin:0;border-radius:0;
+  background:transparent}
+.nombre-etapa{display:block;text-align:center}
+.flecha-entre-etapas{display:flex;align-items:center;
+  align-self:center;color:var(--kaifer-muted);font-size:1.25rem;
+  line-height:1;padding-bottom:1.1rem;user-select:none}
+/* Estado por forma ademas de color, sobre el circulito y
+   tambien sobre el relleno de la etapa actual. Pendiente:
+   circulito neutro sin distintivo. Rojo solo error. */
+.distintivo-etapa{display:none;position:absolute;top:-7px;
+  right:-9px;width:17px;height:17px;border-radius:50%;
+  place-items:center;font-size:.68rem;font-weight:700;
+  line-height:1;background:var(--kaifer-surface);
+  border:1.5px solid currentColor}
+nav.etapas button[data-estado="listo"] .distintivo-etapa,
+nav.etapas button[data-estado="aviso"] .distintivo-etapa,
+nav.etapas button[data-estado="error"] .distintivo-etapa,
+nav.etapas button[data-estado="espera"] .distintivo-etapa{
+  display:inline-grid}
+nav.etapas button[data-estado="listo"] .circulito-etapa{
+  border-color:var(--kaifer-success);
+  background:color-mix(in srgb,var(--kaifer-success) 16%,
+    var(--kaifer-surface))}
+nav.etapas button[data-estado="listo"] .distintivo-etapa{
+  color:var(--kaifer-success)}
+nav.etapas button[data-estado="aviso"] .circulito-etapa{
+  border-color:var(--kaifer-accent);
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,
+    var(--kaifer-surface))}
+nav.etapas button[data-estado="aviso"] .distintivo-etapa{
+  /* Mismo tinte ambar que tarjeta y franja. */
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,
+    var(--kaifer-surface));
+  border-color:var(--kaifer-accent);
+  color:var(--kaifer-warning)}
+nav.etapas button[data-estado="error"] .circulito-etapa{
+  border-color:var(--kaifer-danger);
+  background:color-mix(in srgb,var(--kaifer-danger) 12%,
+    var(--kaifer-surface))}
+nav.etapas button[data-estado="error"] .distintivo-etapa{
+  color:var(--kaifer-danger)}
+nav.etapas button[data-estado="espera"] .circulito-etapa{
+  border-color:var(--kaifer-accent);
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,
+    var(--kaifer-surface))}
+nav.etapas button[data-estado="espera"] .distintivo-etapa{
+  color:var(--kaifer-warning)}
+/* La actual manda el relleno primario; el distintivo se sigue
+   viendo encima con su fondo de superficie. Si la actual ya
+   está lista, conserva el verde y el tic como las demás: la
+   activa se distingue por el marco del botón. */
+nav.etapas button.activa .circulito-etapa{
+  background:var(--kaifer-primary);
+  border-color:var(--kaifer-primary);
+  color:var(--kaifer-on-primary)}
+nav.etapas button.activa[data-estado="listo"] .circulito-etapa{
+  border-color:var(--kaifer-success);
+  background:color-mix(in srgb,var(--kaifer-success) 16%,
+    var(--kaifer-surface));
+  color:var(--kaifer-text)}
+nav.etapas button:focus-visible{outline:3px solid
+  var(--kaifer-primary);outline-offset:2px;
+  box-shadow:0 0 0 5px var(--kaifer-surface);z-index:1}
+/* Mismo marco en Dashboard: la banda no encoge por estar en
+   informes (neutraliza rellenos/fuente propios de informes). */
+body:has(#etapa-informes.visible) nav.etapas{flex-wrap:nowrap;
+  gap:.5rem;padding:.15rem 1rem}
+body:has(#etapa-informes.visible) nav.etapas button{
+  font-size:.9375rem;padding:.25rem .9rem}
+/* PC estrecho: la pestana se estrecha antes que esconder o
+   desplazar ninguna etapa. */
+@media (max-width:1100px) and (min-width:761px){
+  nav.etapas button{min-width:84px!important;padding-inline:.45rem}
+  body:has(#etapa-informes.visible) nav.etapas button{
+    padding-inline:.45rem}
+}
+/* Movil propuesta: 2 filas de 3, seis a la vista sin
+   desplazamiento lateral ni barra inferior fija.*/
+@media (max-width:760px){
+  nav.etapas,body:has(#etapa-informes.visible) nav.etapas{
+    position:static;display:grid;
+    grid-template-columns:repeat(3,1fr);gap:.35rem;
+    min-height:104px;padding:.35rem .6rem;overflow:visible}
+  nav.etapas button,body:has(#etapa-informes.visible)
+    nav.etapas button{min-width:48px!important;
+    min-height:48px!important;gap:1px;font-size:.875rem;
+    padding:.15rem .25rem;border-color:var(--kaifer-border);
+    background:var(--kaifer-surface)}
+  nav.etapas button.activa{border-color:var(--kaifer-primary);
+    border-width:2px}
+  .flecha-entre-etapas{display:none}
+  .circulito-etapa{width:24px;height:24px;flex-basis:24px;
+    font-size:.875rem}
+  body{padding-bottom:0}
+}
+/* banda colapsada en alto, dentro de
+   Tab/lector, y al expandirse vuelve la banda entera. */
+body.cabecera-recogida nav.etapas{min-height:0}
+body.cabecera-recogida.cabecera-expandida nav.etapas{
+  min-height:64px;padding:.15rem 1rem}
+@media (max-width:760px){
+  body.cabecera-recogida.cabecera-expandida nav.etapas{
+    min-height:104px;padding:.35rem .6rem}
+}
+
+/* Panel de datos: panel inferior solo con
+   seleccion, datos mandan, error aviso claro arriba sin vista
+   entera del error, botones Recogido/Vistazo/Amplio mas asa de
+   arrastre, cuentas reconciliadas primero, columnas ajustadas
+   con desplazamiento en escritorio, ficha campo a campo en
+   estrecho y pantalla propia en movil. Sin seleccion no hay
+   panel ni hueco: la mesa ocupa todo el alto. El panel empuja:
+   el cuerpo reserva su alto real y nada queda tapado. */
+.panel-datos{max-height:min(92dvh,calc(100dvh - 40px));
+  background:var(--kaifer-panel);color:var(--kaifer-text);
+  border-top:2px solid var(--kaifer-border)}
+.panel-datos[hidden]{display:none!important}
+.panel-datos.recogido{max-height:none}
+.panel-datos.vistazo{height:max(300px,40dvh)}
+.panel-datos.amplio{height:88dvh}
+body.con-panel-datos{padding-bottom:0}
+.panel-datos-asa{top:-24px;height:48px;padding-top:21px}
+.panel-datos-barra{flex-wrap:wrap;padding:1.4rem 1rem .6rem;
+  min-height:48px}
+.panel-datos.recogido .panel-datos-cuentas,
+.panel-datos.recogido #panel-datos-errores{display:none!important}
+.panel-datos-tamanos{display:inline-flex;flex-wrap:wrap;gap:.35rem;
+  align-items:center}
+.panel-datos .boton-tamano-panel{min-height:48px!important;
+  min-width:48px!important;padding:.45rem .9rem;border-radius:999px}
+.panel-datos .boton-tamano-panel[aria-pressed="true"]{
+  background:var(--kaifer-primary);color:var(--kaifer-on-primary);
+  border-color:var(--kaifer-primary);font-weight:700}
+#panel-datos-volver{display:none}
+.panel-datos button:focus-visible,.panel-datos input:focus-visible,
+.panel-datos select:focus-visible,.panel-datos summary:focus-visible,
+.panel-datos [tabindex]:focus-visible{
+  outline:3px solid var(--kaifer-primary);outline-offset:2px}
+/* Banda de error arriba: clara, con icono y palabra, y debajo
+   los datos mandando. Nunca la vista entera del error. */
+#panel-datos-errores{display:flex;align-items:flex-start;gap:.6rem;
+  flex:0 0 auto;margin:.55rem 1rem 0;padding:.75rem 1rem;
+  border:2px solid var(--kaifer-danger);border-radius:14px;
+  background:color-mix(in srgb,var(--kaifer-danger) 12%,
+    var(--kaifer-surface));
+  color:var(--kaifer-danger);font-weight:600;line-height:1.4}
+#panel-datos-errores[hidden]{display:none!important}
+#panel-datos-errores .icono-error-panel{flex:0 0 auto;
+  display:inline-grid;place-items:center;width:28px;height:28px;
+  border-radius:50%;border:2px solid currentColor;font-weight:700}
+.panel-datos-cuentas{flex:0 0 auto;margin:0;padding:.55rem 1rem .15rem;
+  color:var(--kaifer-text);font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere}
+.panel-datos-cuentas[hidden]{display:none!important}
+.panel-datos-cuentas .cuadra{color:color-mix(in srgb,
+  var(--kaifer-success) 78%,#000000);font-weight:700}
+:root[data-tema="oscuro"] .panel-datos-cuentas .cuadra,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+  .panel-datos-cuentas .cuadra{color:var(--kaifer-success)}
+@media print{.panel-datos-cuentas .cuadra{
+  color:color-mix(in srgb,#087F5B 78%,#000000)}}
+/* Columnas ajustadas al contenido y desplazamiento lateral
+   indicado; totales enteros, nunca truncados. */
+table.datos.tabla-panel{width:max-content;min-width:100%}
+table.datos.tabla-panel th,table.datos.tabla-panel td{
+  min-width:0;max-width:340px;overflow-wrap:anywhere}
+table.datos.tabla-panel td.numerica,table.datos.tabla-panel th.numerica,
+table.datos.tabla-panel td.numero,table.datos.tabla-panel th.numero{
+  white-space:nowrap;overflow-wrap:normal}
+.panel-datos-mas-columnas{align-self:flex-end;flex:0 0 auto;
+  min-height:48px!important;min-width:48px!important;
+  border-radius:999px;font-weight:600}
+.panel-datos-mas-columnas[hidden]{display:none!important}
+.panel-datos .conmutador-errores button,
+.panel-datos button.ordenar,.panel-datos button.aviso-columna-boton{
+  min-height:48px!important;min-width:48px!important}
+.panel-datos-extras>summary{min-height:48px;cursor:pointer}
+/* Ficha campo a campo en estrecho (y en la pantalla propia). */
+.panel-datos-ficha{flex:1 1 auto;min-height:0;overflow:auto;
+  display:flex;flex-direction:column;gap:.7rem;padding-bottom:.3rem}
+.ficha-ordenar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ficha-ordenar label{font-weight:600}
+.ficha-fila{background:var(--kaifer-surface);
+  border:1px solid var(--kaifer-border);border-radius:14px;
+  padding:.8rem 1rem}
+.ficha-fila.fila-error{border-color:var(--kaifer-danger);
+  background:color-mix(in srgb,var(--kaifer-danger) 8%,
+    var(--kaifer-surface))}
+.ficha-fila h3{margin:0 0 .5rem;font-size:1rem}
+.ficha-fila h3 .ficha-error{color:var(--kaifer-danger)}
+.ficha-fila dl{margin:0;display:flex;flex-direction:column;gap:.35rem}
+.ficha-campo{display:flex;flex-wrap:wrap;gap:.25rem 1rem;
+  justify-content:space-between;align-items:baseline;
+  border-top:1px solid var(--kaifer-border);padding-top:.35rem}
+.ficha-campo dt{color:var(--kaifer-muted);font-weight:600;
+  overflow-wrap:anywhere}
+.ficha-campo dt .tipo{font-weight:400;font-size:.84em}
+.ficha-campo dd{margin:0;text-align:right;overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums}
+.ficha-campo dd.numerica{white-space:nowrap}
+.ficha-campo dd.mala{color:var(--kaifer-danger);font-weight:600}
+@media (max-width:900px){
+  .panel-datos.vistazo{height:max(360px,52dvh)}
+}
+/* Movil pantalla propia: abierto ocupa la pantalla entera con
+   Volver a la misma pieza; recogido sigue siendo barra abajo. */
+@media (max-width:760px){
+  .panel-datos.vistazo,.panel-datos.amplio{inset:0;height:100dvh;
+    max-height:none;border-radius:0;border-top:0;z-index:120}
+  .panel-datos.vistazo .panel-datos-asa,
+  .panel-datos.amplio .panel-datos-asa{display:none}
+  #panel-datos-volver{display:inline-flex;align-items:center;gap:.35rem;
+    min-height:48px!important;font-weight:700}
+  .panel-datos-cabecera{max-height:none;overflow:visible}
+  body.panel-pantalla-propia{overflow:hidden}
+  /* Los tamanos ya dicen Recogido/Amplio y Volver recoge:
+     Ampliar/Cerrar/Quitar no roban alto a los datos en movil
+     (Quitar sigue en la barra recogida). */
+  #panel-datos-ampliar,#panel-datos-cerrar,#panel-datos-quitar,
+  #panel-datos-ver{display:none}
+  /* Datos mandan tambien en movil: cabecera compacta para que
+     la ficha asome sin desplazar. El contador lo dice ya la
+     linea de cuentas; la muestra queda para Amplio. */
+  .panel-datos-cabecera{gap:.35rem .5rem;padding:.6rem .7rem .3rem}
+  .panel-datos-titulo-bloque{flex:1 1 170px}
+  #panel-datos-contador{display:none}
+  .panel-datos.vistazo #panel-datos-muestra{display:none}
+  #panel-datos-errores{margin:.4rem .7rem 0;padding:.6rem .8rem;
+    font-size:.9375rem}
+  .panel-datos-cuentas{padding:.45rem .7rem .1rem;font-size:.9375rem}
+  .panel-datos-cuerpo{padding:0 .7rem .55rem}
+  .ficha-ordenar{gap:.4rem}
+  .ficha-ordenar select{flex:1 1 150px;min-width:0}
+}
+@media (forced-colors:active){
+  .panel-datos{border-top:1px solid ButtonText}
+  #panel-datos-errores{border-color:ButtonText}
+  .panel-datos .boton-tamano-panel[aria-pressed="true"]{
+    outline:2px solid ButtonText}}
+
+/* En estrecho vistazo los
+   datos se ven sin arrastrar (cabecera compacta sin botones
+   duplicados y panel mas alto por defecto en ese rango, con
+   Ver filas y extras dentro), y en movil Amplio la ficha no
+   queda por debajo de Vistazo (cabecera compacta tambien en
+   amplio y pie en dos filas que no roba un tercio). */
+@media (min-width:761px) and (max-width:1400px){
+  .panel-datos.vistazo{height:max(560px,68dvh)}
+  .panel-datos.vistazo .panel-datos-cabecera{gap:.4rem .6rem;
+    padding:1.05rem .8rem .35rem;align-items:center}
+  .panel-datos.vistazo .panel-datos-titulo-bloque{flex:0 1 200px;
+    gap:.15rem .5rem}
+  .panel-datos.vistazo #panel-datos-contador{display:none}
+  .panel-datos.vistazo .panel-datos-controles{flex:1 1 0;min-width:0;
+    margin-left:auto;gap:.4rem;justify-content:flex-end}
+  /* Ampliar/Cerrar duplican Amplio/Recogido: en estrecho vistazo
+     no roban una fila a los datos. */
+  .panel-datos.vistazo #panel-datos-ampliar,
+  .panel-datos.vistazo #panel-datos-cerrar{display:none}
+  .panel-datos.vistazo .panel-datos-buscar input[type=search]{
+    width:min(170px,38vw)}
+  .panel-datos.vistazo #panel-datos-errores{margin:.4rem .8rem 0;
+    padding:.55rem .8rem}
+  .panel-datos.vistazo .panel-datos-cuentas{padding:.4rem .8rem .1rem}
+  .panel-datos.vistazo .panel-datos-cuerpo{padding:0 .8rem .55rem;
+    gap:.4rem}
+  /* Alto propio para los datos: filas visibles de verdad y
+     Ver filas/extras dentro del panel, sin arrastrar el asa. */
+  .panel-datos.vistazo .tabla-panel-envoltura{min-height:150px}
+  .panel-datos.vistazo .panel-datos-ficha{min-height:190px}
+  .panel-datos.vistazo .panel-datos-extras{flex:0 1 auto;
+    min-height:48px;max-height:30%}
+}
+@media (min-width:761px) and (max-width:900px){
+  /* La muestra queda para Amplio; en ficha estrecha manda la
+     primera tarjeta, no otro boton en la cabecera. */
+  .panel-datos.vistazo #panel-datos-muestra,
+  .panel-datos.vistazo #panel-datos-estado{display:none}
+}
+@media (max-width:760px){
+  /* Movil Amplio: misma cabecera compacta que pide la ficha.
+     Controles en el flujo de la cabecera para empaquetar filas:
+     Volver+titulo, Todas/Solo errores, buscar+tamanos. */
+  .panel-datos.amplio .panel-datos-cabecera{gap:.35rem .5rem;
+    padding:.55rem .7rem .3rem;align-items:center}
+  .panel-datos.amplio .panel-datos-controles{display:contents}
+  .panel-datos.amplio #panel-datos-volver{order:1}
+  .panel-datos.amplio .panel-datos-titulo-bloque{order:2;flex:1 1 150px;
+    gap:.1rem .45rem}
+  .panel-datos.amplio #panel-datos-origen,
+  .panel-datos.amplio #panel-datos-estado,
+  .panel-datos.amplio #panel-datos-muestra{display:none}
+  .panel-datos.amplio .conmutador-errores{order:3;flex:1 1 100%}
+  .panel-datos.amplio .conmutador-errores button{flex:1 1 auto;
+    padding:.45rem .55rem}
+  .panel-datos.amplio .panel-datos-buscar{order:4;flex:1 1 96px;
+    min-width:0}
+  .panel-datos.amplio .panel-datos-buscar input[type=search]{flex:1;
+    width:auto;min-width:0}
+  .panel-datos.amplio .panel-datos-tamanos{order:5;flex:0 0 auto;
+    gap:.3rem}
+  .panel-datos.amplio .boton-tamano-panel{padding:.45rem .5rem;
+    font-size:.92rem}
+  .panel-datos.amplio #panel-datos-editar{order:6}
+  .panel-datos.amplio #panel-datos-errores{margin:.35rem .7rem 0;
+    padding:.5rem .7rem;font-size:.88rem;line-height:1.3}
+  .panel-datos.amplio .panel-datos-cuentas{padding:.35rem .7rem .05rem;
+    font-size:.88rem;line-height:1.3}
+  .panel-datos.amplio .panel-datos-cuerpo{gap:.4rem}
+  .panel-datos.amplio .panel-datos-ficha{min-height:0}
+  .panel-datos.amplio .panel-datos-extras{flex:0 0 auto;min-height:48px}
+  .panel-datos.amplio .ficha-ordenar{flex-wrap:nowrap;gap:.4rem}
+  .panel-datos.amplio .ficha-ordenar label{display:none}
+  .panel-datos.amplio .ficha-ordenar select{flex:1 1 130px;min-width:0}
+  .panel-datos.amplio .ficha-ordenar button{flex:0 1 auto;
+    padding:.45rem .55rem;white-space:nowrap}
+  /* Pie en dos filas: paginacion y selector de totales. La cifra
+     de totales va nombrada en la linea de cuentas (una sola
+     cifra visible); Ir a la pagina y las etiquetas visibles se
+     compactan, con nombre accesible en los selectores. */
+  .panel-datos.amplio .panel-datos-pie{gap:.35rem .6rem;
+    padding:.45rem .7rem .55rem;max-height:none;overflow:visible}
+  .panel-datos.amplio .panel-datos-paginacion{flex:1 1 100%;
+    flex-wrap:nowrap;gap:.35rem}
+  .panel-datos.amplio .panel-datos-paginacion label,
+  .panel-datos.amplio .panel-datos-ir,
+  .panel-datos.amplio .panel-datos-totales label,
+  .panel-datos.amplio #panel-datos-totales-texto{display:none}
+  .panel-datos.amplio .panel-datos-paginacion .boton{
+    padding:.45rem .5rem;white-space:nowrap;font-size:.92rem}
+  .panel-datos.amplio #panel-datos-tamano{flex:0 0 76px;min-width:0}
+  .panel-datos.amplio #panel-datos-pagina-texto{flex:1 1 auto;
+    text-align:center;white-space:nowrap;font-size:.92rem}
+  .panel-datos.amplio .panel-datos-totales{flex:1 1 100%;
+    flex-wrap:nowrap;gap:.4rem}
+  .panel-datos.amplio #panel-datos-columna-total{flex:1 1 auto;
+    max-width:none;min-width:0}
+}
+
+/* Capas: tarea grande a pantalla completa
+   suave con margen oscurecido, confirmar/critico centrados con
+   Cancelar seguro mandando, aviso pequeno que desaparece y
+   capas apiladas ordenadas. Gana a los topes viejos por tarea
+   (plantillas 1180, historial 780, velos fijos).*/
+dialog::backdrop{background:var(--velo)!important}
+dialog.capa-grande{width:calc(100vw - 3rem)!important;max-width:none!important;
+  height:calc(100dvh - 3rem)!important;max-height:none!important;margin:auto;
+  border-radius:14px}
+dialog.capa-confirmar,dialog.capa-critica{
+  width:min(560px,calc(100vw - 2rem))!important;
+  max-width:min(560px,calc(100vw - 2rem))!important;margin:auto;
+  border-radius:14px}
+dialog.capa-confirmar .fila-botones,dialog.capa-critica .fila-botones{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+dialog.capa-confirmar .boton,dialog.capa-critica .boton{
+  min-height:48px;min-width:48px}
+dialog .boton-seguro{font-weight:700}
+.critico-bloques{display:grid;gap:.6rem;margin:.8rem 0}
+.critico-bloque{border:1px solid var(--kaifer-border);border-radius:10px;
+  padding:.65rem .8rem;background:var(--kaifer-surface)}
+.critico-bloque h3{margin:0 0 .25rem;font-size:.98rem}
+.critico-bloque p{margin:0}
+.critico-bloque.roto{border-color:var(--kaifer-danger);
+  background:var(--kaifer-danger-bg)}
+.critico-bloque.roto h3{color:var(--kaifer-danger)}
+.aviso-no-encajan .boton{min-height:48px;min-width:48px}
+.menu-desplegable button,.menu-contextual button{min-height:48px}
+@media (max-width:760px){
+  dialog.capa-grande{width:calc(100vw - 1.5rem)!important;
+    height:calc(100dvh - 1.5rem)!important}
+  dialog.capa-confirmar,dialog.capa-critica{
+    width:calc(100vw - 1.5rem)!important;
+    max-width:calc(100vw - 1.5rem)!important}
+  dialog.capa-confirmar .fila-botones .boton,
+  dialog.capa-critica .fila-botones .boton{flex:1 1 100%}
+  .aviso-no-encajan{bottom:calc(5.25rem + env(safe-area-inset-bottom,0px))}
+}
+
+/* Dialogos catalogo en contexto: los 38
+   dialogos clasificados; formulario a su tamano e inspector
+   flotante con el mismo contrato de foco/Escape/atras/margen y
+   velo del tema, sin forzar los tamanos cerrados por su grupo.
+   Objetivos 48 en todo dialogo (tambien la X/Cerrar y compacta).
+   Avisos: solo desaparecen solos el aviso pequeno y el guardado;
+   deshacer, sesion y mensajes de etapa no expiran por temporizador
+   de catalogo, viven lo que su grupo promete y se dice cuanto.*/
+dialog .boton,dialog .boton.secundario,dialog .boton.peligro{
+  min-height:48px;min-width:48px}
+dialog button{min-height:48px}
+dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+dialog select,dialog textarea{min-height:48px}
+dialog.capa-formulario,dialog.capa-inspector{border-radius:14px}
+dialog.capa-confirmar .opciones-duplicado .boton,
+dialog.capa-confirmar .opciones-salir-ajustes .boton{min-height:56px!important}
+@media (max-width:760px){
+  dialog.capa-formulario .fila-botones .boton{flex:1 1 auto}
+}
+
+/* Logo ETLMaster elegante: lockup
+   de la entrega oficial aprobada en cabecera y
+   acceso, simbolo solo en cabecera movil y favicon hija
+   claro/oscuro (head). Activos versionados con huellas en
+   activos/MANIFIESTO-MARCA.json, sin deformar ni recolorear:
+   claro u oscuro segun el tema efectivo de la app. Sustituye
+   al simbolo de conservando sus protecciones de
+   cabecera estrecha/movil. */
+.logo-etlmaster{display:flex;align-items:center;flex:0 0 auto}
+.logo-etlmaster img{display:none}
+.logo-etlmaster img.lockup-etlmaster.marca-claro{display:block}
+:root[data-tema="oscuro"] .logo-etlmaster img.marca-claro,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+  .logo-etlmaster img.marca-claro{display:none}
+:root[data-tema="oscuro"] .logo-etlmaster img.lockup-etlmaster.marca-oscuro,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+  .logo-etlmaster img.lockup-etlmaster.marca-oscuro{display:block}
+.lockup-etlmaster{height:44px;width:auto}
+body.cabecera-recogida .barra .lockup-etlmaster{height:34px}
+/* PC estrecho: Ayuda/Ajustes solo icono (aria-label intacto)
+   para que el lockup no toque el selector centrado. */
+@media (min-width:761px) and (max-width:1100px){
+  .palabra-cabecera{display:none}
+}
+/* en 761-1019 la etiqueta
+   «Proyecto:» se oculta; con letra grande
+   (1.125/1.25) tambien en 761-1100 y selector acotado para
+   que ni el propio selector toque Ayuda en 761-900.
+   !important gana a la regla de mismo marco en Dashboard que
+   reponia la etiqueta en PC y al max-width del selector en
+   informes. logo cierre2: la
+   etiqueta reaparecia a 901 y solapaba Ayuda con nombre
+   largo (selector centrado de 360px: hueco -48,7 a 901,
+   medido en la app real); oculta hasta 1019, reaparece a
+   1020 con ~11px de aire tras Ayuda. Letra grande sigue
+   oculta mas alla por sus reglas de abajo. */
+@media (min-width:761px) and (max-width:1019px){
+  .barra .proyecto-actual label{display:none!important}
+}
+/* Logo: con letra 1 y nombre de
+   proyecto largo el selector centrado tapaba Ayuda en
+   761-~840 (hueco -28 a 761); acotado en 761-849 deja hueco
+   constante ~11px tras Ayuda (termina en x230) y a 850
+   vuelve el ancho pleno con hueco ~8. Letra grande intacta:
+   su regla con data-letra gana por especificidad. */
+@media (min-width:761px) and (max-width:849px){
+  .barra .proyecto-actual select{
+    max-width:min(360px,calc(100vw - 498px))!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+  :root[data-letra="1.125"] .barra .proyecto-actual label,
+  :root[data-letra="1.25"] .barra .proyecto-actual label{
+    display:none!important}
+  :root[data-letra="1.125"] .barra .proyecto-actual select{
+    max-width:min(380px,calc(100vw - 556px))!important}
+  :root[data-letra="1.25"] .barra .proyecto-actual select{
+    max-width:min(380px,calc(100vw - 596px))!important}
+}
+/* Logo cierre2: a 1101 Ayuda
+   recupera su palabra y la etiqueta, que reaparecia ahi con
+   letra grande, solapaba el boton con nombre largo (hueco
+   -22,2 con 1.125 a 1101 y -17,4 con 1.25 a 1161, medido en
+   la app real). La ocultacion se extiende hasta que quepa
+   con ~11px de aire: 1.125 hasta 1166 (reaparece a 1167) y
+   1.25 hasta 1216 (reaparece a 1217). */
+@media (min-width:1101px) and (max-width:1166px){
+  :root[data-letra="1.125"] .barra .proyecto-actual label{
+    display:none!important}
+}
+@media (min-width:1101px) and (max-width:1216px){
+  :root[data-letra="1.25"] .barra .proyecto-actual label{
+    display:none!important}
+}
+/* Mismo punto con letra 1 (y sin data-letra, el arranque por
+   defecto): a 1101 la palabra de Ayuda deja la etiqueta a
+   solo 2,8px del boton; en 1101-1116 el selector se acota
+   lo justo (345px a 1101, creciendo con el ancho) para que
+   la etiqueta quepa con ~10px de aire sin ocultarla, y a
+   1117 vuelve el ancho pleno de 360px. Letra grande fuera:
+   ahi la etiqueta esta oculta por las reglas anteriores. */

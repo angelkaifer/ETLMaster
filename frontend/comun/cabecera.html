@@ -1,0 +1,185 @@
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="cabecera-fila">
+  <div class="cabecera-izquierda">
+    <div class="logo logo-etlmaster" role="img" aria-label="ETLMaster"><img
+      class="lockup-etlmaster marca-claro" alt="" aria-hidden="true"
+      src="/activos/etlmaster-lockup-claro.svg"><img
+      class="lockup-etlmaster marca-oscuro" alt="" aria-hidden="true"
+      src="/activos/etlmaster-lockup-oscuro.svg"><img
+      class="simbolo-etlmaster marca-claro" alt="" aria-hidden="true"
+      src="/activos/etlmaster-simbolo-claro.svg"><img
+      class="simbolo-etlmaster marca-oscuro" alt="" aria-hidden="true"
+      src="/activos/etlmaster-simbolo-oscuro.svg"></div>
+    <button type="button" class="boton-cabecera boton-ayuda-cabecera"
+      id="boton-ayuda-cabecera" aria-label="Ayuda">ⓘ <span class="palabra-cabecera">Ayuda</span></button>
+  </div>
+  <div class="proyecto-actual">
+    <label for="selector-proyecto">Proyecto:</label>
+    <select id="selector-proyecto" aria-label="Proyecto activo"></select>
+    <span class="etapa-actual-mini" id="etapa-actual-mini"></span>
+    <span class="etapa-actual-corta" id="etapa-actual-corta"></span>
+  </div>
+  <div class="cabecera-acciones">
+    <span class="guardado-transitorio" id="guardado-transitorio" role="status" hidden></span>
+    <button type="button" id="contador-avisos" class="contador-avisos" hidden
+      aria-label="Ver los avisos en la llegada de datos"></button>
+    <button type="button" class="boton-cabecera boton-ajustes-cabecera" data-etapa="herramientas" aria-label="Ajustes">⚙ <span class="palabra-cabecera">Ajustes</span></button>
+    <div class="cuenta-servidor" id="cuenta-servidor" hidden>
+      <span id="cuenta-correo"></span>
+      <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+    </div>
+  </div>
+  </div>
+  <!--Banda de aviso en estrecho; sustituye a la
+       pastilla de la cabecera (una sola vez), empuja sin tapar
+       y sin aviso no hay ni linea ni hueco.-->
+  <div class="banda-aviso-movil" id="banda-aviso-movil" hidden>
+    <span class="banda-aviso-texto" id="banda-aviso-texto"></span>
+    <button type="button" class="banda-aviso-ver"
+      id="banda-aviso-ver">Ver</button>
+  </div>
+  <!--banda bajo la cabecera, circulito con el
+       número dentro y nombre debajo, seis etapas a la vista con
+       su estado, sin botón «Ir a»: se pulsa la pestaña entera.
+       Chevrons decorativos entre etapas.-->
+  <nav class="etapas" aria-label="Etapas">
+    <button type="button" data-etapa="proyectos" data-estado="pendiente"
+      aria-label="Etapa 1 de 6: Proyectos, pendiente"><span
+      class="circulito-etapa" aria-hidden="true"><span
+      class="numero-etapa">1</span><span
+      class="distintivo-etapa"></span></span><span
+      class="nombre-etapa">Proyectos</span><span
+      class="nombre-etapa nombre-etapa-entero">Proyec<wbr>tos</span></button>
+    <span class="flecha-entre-etapas" aria-hidden="true">›</span>
+    <button type="button" data-etapa="llegada" data-estado="pendiente"
+      aria-label="Etapa 2 de 6: Llegada de datos, pendiente"><span
+      class="circulito-etapa" aria-hidden="true"><span
+      class="numero-etapa">2</span><span
+      class="distintivo-etapa"></span></span><span
+      class="nombre-etapa">Llegada</span><span
+      class="nombre-etapa nombre-etapa-entero">Llegada de datos</span></button>
+    <span class="flecha-entre-etapas" aria-hidden="true">›</span>
+    <button type="button" data-etapa="trabajo" data-estado="pendiente"
+      aria-label="Etapa 3 de 6: Trabajo con los datos, pendiente"><span
+      class="circulito-etapa" aria-hidden="true"><span
+      class="numero-etapa">3</span><span
+      class="distintivo-etapa"></span></span><span
+      class="nombre-etapa">Trabajo</span><span
+      class="nombre-etapa nombre-etapa-entero">Trabajo con los datos</span></button>
+    <span class="flecha-entre-etapas" aria-hidden="true">›</span>
+    <button type="button" data-etapa="salida" data-estado="pendiente"
+      aria-label="Etapa 4 de 6: Salida e informes, pendiente"><span
+      class="circulito-etapa" aria-hidden="true"><span
+      class="numero-etapa">4</span><span
+      class="distintivo-etapa"></span></span><span
+      class="nombre-etapa">Salida</span><span
+      class="nombre-etapa nombre-etapa-entero">Salida e informes</span></button>
+    <span class="flecha-entre-etapas" aria-hidden="true">›</span>
+    <button type="button" data-etapa="informes" data-estado="pendiente"
+      aria-label="Etapa 5 de 6: Dashboard, pendiente"><span
+      class="circulito-etapa" aria-hidden="true"><span
+      class="numero-etapa">5</span><span
+      class="distintivo-etapa"></span></span><span
+      class="nombre-etapa">Dashboard</span><span
+      class="nombre-etapa nombre-etapa-entero">Dash<wbr>board</span></button>
+    <span class="flecha-entre-etapas" aria-hidden="true">›</span>
+    <button type="button" data-etapa="programar" data-estado="pendiente"
+      aria-label="Etapa 6 de 6: Programar, pendiente"><span
+      class="circulito-etapa" aria-hidden="true"><span
+      class="numero-etapa">6</span><span
+      class="distintivo-etapa"></span></span><span
+      class="nombre-etapa">Programar</span><span
+      class="nombre-etapa nombre-etapa-entero">Progra<wbr>mar</span></button>
+  </nav>
+</header>
+<!-- Asistente de proteccion la primera
+     vez que se abre el Dashboard de un proyecto. Dialogo sobre el
+     panel verdadero ya pintado detras; saltable paso a paso y
+     entero («ahora no» sin castigo), Escape lo salta declarándolo
+     y devuelve el foco; repetible desde Ajustes.-->
+<dialog class="capa-formulario" id="asistente-proteccion"
+  aria-labelledby="asistente-proteccion-titulo">
+  <div id="asistente-proteccion-contenido"></div>
+</dialog>
+<!-- Confirmar la copia en la propia página, sin el
+     confirm nativo que congela la pantalla entera.-->
+<dialog class="capa-confirmar" id="dialogo-descargar-copia"
+  aria-labelledby="dialogo-descargar-copia-titulo">
+  <h2 id="dialogo-descargar-copia-titulo">Descargar mi copia de
+    seguridad</h2>
+  <p id="dialogo-descargar-copia-texto"></p>
+  <div class="fila-botones">
+    <button type="button" class="boton boton-seguro"
+      id="dialogo-descargar-copia-cancelar">Cancelar</button>
+    <button type="button" class="boton"
+      id="dialogo-descargar-copia-confirmar">Descargar la copia</button>
+  </div>
+</dialog>
+<section class="acceso-servidor" id="acceso-servidor" hidden
+  aria-labelledby="acceso-titulo">
+  <form class="acceso-tarjeta" id="formulario-acceso">
+    <div class="logo logo-etlmaster logo-acceso" role="img"
+      aria-label="ETLMaster"><img class="lockup-etlmaster marca-claro"
+      alt="" aria-hidden="true"
+      src="/activos/etlmaster-lockup-claro.svg"><img
+      class="lockup-etlmaster marca-oscuro" alt="" aria-hidden="true"
+      src="/activos/etlmaster-lockup-oscuro.svg"></div>
+    <p class="lema-etlmaster">Extract · Transform · Load · Management</p>
+    <h1 id="acceso-titulo">Inicia sesión</h1>
+    <p class="suave">Cada cuenta tiene su propio espacio: tus proyectos
+      no los ve ninguna otra cuenta.</p>
+    <p class="suave" id="acceso-modo" role="status"></p>
+    <p class="suave" id="acceso-registro-estado" role="status"></p>
+    <label for="acceso-correo">Correo</label>
+    <input id="acceso-correo" name="correo" type="email" required
+      autocomplete="email" maxlength="320">
+    <label for="acceso-contrasena">Contraseña</label>
+    <input id="acceso-contrasena" name="contrasena" type="password" required
+      autocomplete="current-password" maxlength="256">
+    <p class="suave" id="acceso-ayuda" hidden>Al menos 10 caracteres:
+      una frase corta que recuerdes vale más que símbolos raros.</p>
+    <div class="mensaje" id="mensaje-acceso" role="alert"></div>
+    <p class="suave" id="acceso-recuperacion">¿Olvidaste tu contraseña?
+      No hay correo de recuperación: pide a quien administra que te la
+      restablezca desde su panel. Al restablecerla se cierran tus
+      sesiones abiertas y entras con la nueva.</p>
+    <p class="suave">Tu sesión se cierra sola a los 30 minutos sin uso
+      (con aviso 2 minutos antes) y como máximo a las 24 horas.</p>
+    <div class="fila-botones">
+      <button type="submit" class="boton" id="acceso-enviar">Iniciar sesión</button>
+      <button type="button" class="boton secundario" id="acceso-alternar">
+        Crear una cuenta</button>
+    </div>
+  </form>
+</section>
+<div class="franja" id="franja-estado"></div>
+<div class="aviso-sesion" id="aviso-sesion" role="alert" hidden>
+  <span id="aviso-sesion-texto">Tu sesión se cierra en 2 minutos por
+    seguridad.</span>
+  <button type="button" class="boton" id="sesion-seguir-dentro">
+    Seguir dentro</button>
+</div>
+<div class="aviso-tema" id="aviso-tema" role="status" hidden>
+  <span>Tu equipo usa tema oscuro. ETLMaster empieza en claro para trabajar
+    con datos; puedes cambiarlo cuando quieras.</span>
+  <span class="fila-botones">
+    <button type="button" class="boton secundario" id="aviso-tema-oscuro">Usar oscuro</button>
+    <button type="button" class="boton secundario" id="aviso-tema-claro">Seguir en claro</button>
+  </span>
+</div>
+<div class="aviso-tema" id="aviso-migracion-tema" role="status" hidden>
+  <span>Tu tema estaba en Automático por hora. Ese modo ya no existe:
+    ahora Automático sigue a tu equipo, y así ha quedado el tuyo.
+    Puedes cambiarlo en Ajustes, en la tarjeta Tema.</span>
+  <span class="fila-botones">
+    <button type="button" class="boton secundario"
+      id="aviso-migracion-tema-entendido">Entendido</button>
+  </span>
+</div>
+<div class="solo-lector" id="anuncio" aria-live="polite"></div>
+<!-- Región viva propia de la fuente
+     tarde; el recálculo y la foto automática escriben en la
+     general y ya no pisan este anuncio único al entrar.-->
+<div class="solo-lector" id="anuncio-fuente-tarde" aria-live="polite" role="status"></div>
+

@@ -1,0 +1,853 @@
+.previa-letra[data-densidad-previa="compacta"] .previa-lista li{
+  padding:.45rem .6rem}
+.previa-letra[data-densidad-previa="compacta"]
+  .previa-lista .nombre-previa{font-size:1.0625em}
+.previa-letra[data-densidad-previa="compacta"]
+  .previa-lista .estado-previa{background:none;border:0;
+  border-radius:0;padding:0}
+.previa-datos{font-variant-numeric:tabular-nums;
+  font-size:.9375em;line-height:1.35}
+.previa-letra[data-densidad-previa="compacta"] .previa-datos{
+  font-size:.8125em;line-height:1.25}
+.donde-vive-ajustes{color:var(--tinta-suave)}
+/* Letra grande y zoom 200 % en columna: lo que va en
+   px cede envolviendo o bajando, nunca encogiendo la letra
+   elegida ni bajando objetivos de 48. */
+main,section,.tarjeta,.tarjeta-lista,.fila-lista-paso{
+  min-width:0}
+h1,h2,h3,.nombre-tarjeta-lista,.titulo-acordeon{
+  overflow-wrap:anywhere}
+img,svg{max-width:100%}
+@media (max-width:760px){
+  .rejilla-proyectos,.rejilla-fuentes,
+  .fuentes-rejilla,.rejilla-tipos{grid-template-columns:
+    minmax(0,1fr)}
+  .opciones-tema{grid-template-columns:minmax(0,1fr)}
+  .barra,.franja{flex-wrap:wrap}
+  .pastilla-ejecutar{max-width:calc(100vw - 1rem);
+    box-sizing:border-box}
+}
+/* Ficha por fila y conmutador Ficha/Tabla en <=760. */
+.conmutador-ficha-tabla{display:flex;flex-wrap:wrap;
+  gap:.5rem;align-items:center;margin:.4rem 0}
+.conmutador-ficha-tabla .grupo-ficha-tabla{display:inline-flex;
+  border:1px solid var(--borde-control);border-radius:999px;
+  overflow:hidden}
+.conmutador-ficha-tabla button{border:0;
+  background:var(--superficie);color:var(--tinta);
+  min-height:48px!important;min-width:48px;
+  padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.conmutador-ficha-tabla button+button{
+  border-left:1px solid var(--borde-control)}
+.conmutador-ficha-tabla button[aria-pressed="true"]{
+  background:var(--boton-fondo);color:var(--boton-texto)}
+.conmutador-ficha-tabla .aviso-ficha-tabla{flex:1 1 12rem;
+  margin:0;color:var(--tinta-suave)}
+.ficha-fila .ficha-titulo-valor{font-size:1.1875rem;
+  font-weight:700;color:var(--titulo);overflow-wrap:anywhere}
+.ficha-fila .ficha-titulo-columna{color:var(--tinta-suave);
+  font-weight:600}
+.ficha-fila .ficha-titulo-columna .tipo{font-weight:400;
+  font-size:.84em}
+.ficha-fila .ficha-numero{color:var(--tinta-suave);
+  font-weight:600}
+.ficha-generica{display:grid;gap:.7rem}
+.ficha-generica .ficha-fila{padding:.8rem 1rem}
+:root[data-densidad="compacta"] .ficha-generica .ficha-fila{
+  padding:.75rem}
+.ficha-generica dl{margin:0;display:flex;
+  flex-direction:column;gap:.35rem}
+.ficha-generica .ficha-campo dd{overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums}
+[hidden].tabla-resultante-envoltura,
+[hidden].enviado-tabla-envoltura,[hidden].ficha-generica{
+  display:none!important}
+/* La previa del editor y del banco es muestra al pie de una
+   hoja modal con Aplicar visible: su ficha se lee en
+   una zona con desplazamiento propio y campos en linea
+   nombre/valor, sin empujar Aplicar fuera de la pantalla
+   (la zona de parametros es la que cede). El tope deja ver
+   de primeras la primera ficha con sus campos, incluido el
+   resultado nuevo: con 9dvh solo cabia el primer campo.
+   La ficha del panel de datos sigue entera, sin tope. */
+@media (max-width:760px){
+  #dialogo-nodo #nodo-previa .ficha-generica,
+  #previa-pieza-banco .ficha-generica{
+    max-height:15dvh;overflow-y:auto;padding-right:.2rem}
+  #dialogo-nodo #nodo-previa .conmutador-ficha-tabla,
+  #previa-pieza-banco .conmutador-ficha-tabla{margin:.25rem 0}
+  #dialogo-nodo #nodo-previa .aviso-ficha-tabla,
+  #previa-pieza-banco .aviso-ficha-tabla{
+    flex:1 1 8rem;font-size:.82rem;line-height:1.3}
+  #dialogo-nodo #nodo-previa .ficha-generica .ficha-fila,
+  #previa-pieza-banco .ficha-generica .ficha-fila{
+    padding:.35rem .6rem}
+  #dialogo-nodo #nodo-previa .ficha-generica dl,
+  #previa-pieza-banco .ficha-generica dl{gap:.1rem}
+  #dialogo-nodo #nodo-previa .ficha-generica .ficha-campo,
+  #previa-pieza-banco .ficha-generica .ficha-campo{
+    display:flex;justify-content:space-between;gap:.8rem}
+  #dialogo-nodo #nodo-previa .ficha-fila h3,
+  #previa-pieza-banco .ficha-fila h3{font-size:1rem;margin:.1rem 0}
+}
+/* A 320 con letra muy grande lo que
+   va en px cede envolviendo (Anadir baja a su fila, pastilla
+   y ordenar/paginar envuelven), nunca cortado de lado. */
+@media (max-width:760px){
+  html[data-letra="1.25"] .barra-ejecucion{flex-wrap:wrap}
+  html[data-letra="1.25"] .segmentado-vista{flex:1 1 100%}
+  html[data-letra="1.25"] .boton-anadir-movil{flex:1 1 100%}
+  .pastilla-ejecutar{flex-wrap:wrap}
+  .pastilla-ejecutar .boton{min-width:0;flex:1 1 30%;
+    padding-inline:.5rem;white-space:normal;
+    overflow-wrap:anywhere;text-align:center}
+  /* Con letra muy grande en telefono la pastilla baja a dos
+     botones por fila: Deshacer no se parte por la mitad. */
+  @media (max-width:480px){
+    html[data-letra="1.25"] .pastilla-ejecutar .boton{
+      flex:1 1 42%;overflow-wrap:normal}
+  }
+  .ficha-ordenar{flex-wrap:wrap}
+  .ficha-ordenar select{flex:1 1 10rem;min-width:0}
+  .ficha-ordenar button{flex:1 1 auto;white-space:normal}
+  .panel-datos-paginacion{flex-wrap:wrap}
+  .panel-datos-paginacion .boton{min-width:0}
+  /* En amplio y estrecho con letra grande, ordenar y
+     paginar envuelven: nada cortado de lado en silencio. */
+  .panel-datos.amplio .ficha-ordenar{flex-wrap:wrap}
+  .panel-datos.amplio .panel-datos-paginacion{flex-wrap:wrap}
+  .panel-datos.amplio .panel-datos-paginacion .boton{
+    flex:1 1 30%;white-space:normal}
+  .panel-datos.amplio #panel-datos-pagina-texto{
+    white-space:normal}
+  html[data-letra="1.25"] .panel-datos.amplio
+    #panel-datos-tamano{flex-basis:96px}
+  html[data-letra="1.25"] .panel-datos.amplio
+    .ficha-ordenar select{flex:1 1 13rem}
+  :root[data-densidad="compacta"] .tarjeta-lista{
+    grid-template-columns:32px 48px minmax(0,1fr)}
+}
+@media print{
+  .conmutador-ficha-tabla,.ficha-generica{display:none!important}
+  [hidden].tabla-resultante-envoltura,
+  [hidden].enviado-tabla-envoltura{display:block!important}
+}
+
+/*Primero lo fundamental. Foco primario
+   de doble filo (separador de superficie + anillo verde-azul,
+   ambar solo aviso), todo objetivo 48, translucido real con
+   respaldo medido en el peor fondo, borde de control que
+   identifica. Atajos con Ctrl+Alt: Ctrl+1.6/E/D chocan con
+   el navegador (pestanas, direccion, marcadores) y la
+   decision manda cambiar el atajo y decirlo. */
+:root{--objetivo:48px}
+*:focus-visible{outline:3px solid var(--foco)!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 2px var(--superficie)!important}
+#etapa-informes :focus-visible{outline-width:4px!important}
+@media (forced-colors:active){
+  *:focus-visible{outline:3px solid Highlight!important;
+    box-shadow:none!important}}
+button,input,select,textarea,summary,a.boton,[role="button"]{
+  min-height:48px}
+button,summary,[role="button"]{min-width:48px}
+input[type="checkbox"],input[type="radio"]{min-height:24px;
+  min-width:24px;width:24px;height:24px}
+label:has(>input[type="checkbox"]),
+label:has(>input[type="radio"]){min-height:48px;
+  display:inline-flex;align-items:center;gap:.5rem}
+.boton-cifras-exactas,.pieza-asa,.dashboard-asa,
+.chip-cruce-quitar,.tres-puntos-nodo,.tres-puntos-lista{
+  min-width:48px;min-height:48px}
+button,select,input,textarea{border-color:var(--borde-control)}
+/* Saltos de teclado: solo se ven al llegar a ellos con el
+   teclado, como capa sobre la cabecera; en reposo no ocupan
+   altura ni tapan el lienzo. */
+.saltos{position:absolute;width:1px;height:1px;margin:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltos:focus-within{position:fixed;top:.5rem;left:.5rem;
+  z-index:200;width:auto;height:auto;overflow:visible;
+  clip-path:none;display:flex;flex-wrap:wrap;gap:.5rem;
+  padding:.4rem;background:var(--superficie);
+  border:1.5px solid var(--linea);border-radius:999px;
+  box-shadow:0 18px 44px -16px var(--sombra)}
+.saltos button{min-height:48px;padding:.5rem 1rem;
+  border-radius:999px;border:1.5px solid var(--borde-control);
+  background:var(--superficie);color:var(--tinta);
+  font-weight:600;cursor:pointer}
+.atajo-en-boton{font-size:.85em;font-weight:600;white-space:nowrap}
+.pastilla-ejecutar{flex-wrap:wrap}
+#boton-ejecutar{white-space:normal;text-align:center;
+  flex:0 1 auto;min-width:min(13rem,100%)}/* La capa es translucida
+   de verdad (se ve la mesa en el marco y entre bloques), pero ningun texto vive sobre ella: cada bloque de texto
+   lleva respaldo solido de superficie, cuyo par texto/
+   superficie y muted/superficie ya mide AA en claro y
+   oscuro. Sin respaldo solo quedan huecos sin texto. */
+.menu-desplegable, .menu-contextual, .panel-pasos, .capa-formulario, .capa-confirmar, .pastilla-ejecutar, .dashboard-pastilla-enviado {
+  background:color-mix(in srgb,var(--superficie) 78%,
+    transparent)!important;
+  backdrop-filter:blur(12px) saturate(1.1);
+  -webkit-backdrop-filter:blur(12px) saturate(1.1)}
+.menu-desplegable>*, .menu-contextual>*, .panel-pasos>*, dialog.capa-formulario>*, dialog.capa-confirmar>* {
+  background:var(--superficie);border-radius:10px}
+
+/* En los menus los
+   hijos directos son los botones y su background:none
+   heredado ganaba por especificidad al respaldo >* de
+   arriba (texto sobre la capa al 78%, muted bajo AA en
+   el peor fondo). Misma especificidad que la regla
+   heredada y mas tarde en la cascada: cada item computa
+   superficie solida, tambien deshabilitado (muted),
+   peligro y la opcion-etiqueta de fuente. Hover y foco
+   siguen en chip solido: sus reglas llevan pseudo-clase
+   y ganan a esta; el hover del deshabilitado, que
+   volvia a background:none, queda sobre superficie. */
+.menu-desplegable>button,.menu-contextual>button,
+.menu-desplegable>label.opcion-menu{
+  background:var(--superficie)}
+.menu-contextual>button:disabled:hover{
+  background:var(--superficie)}
+.panel-pasos>*{padding:.6rem .7rem}dialog.capa-formulario>*, dialog.capa-confirmar>* {padding-left:.8rem;padding-right:.8rem}
+
+.pastilla-ejecutar>.resumen-ejecucion,
+.pastilla-ejecutar>.progreso-ejecucion{
+  background:var(--superficie);border-radius:999px;
+  padding:.35rem .8rem}
+.tabla-exacta-envoltura{overflow-x:auto;overflow-y:visible;
+  max-height:none;max-width:100%}
+.tabla-exacta-nota{margin:.15rem 0 .4rem}
+.tabla-exacta-envoltura table{border-collapse:collapse;
+  width:100%}
+.tabla-exacta-envoltura th,.tabla-exacta-envoltura td{
+  text-align:left;padding:.35rem .5rem;
+  border-bottom:1px solid var(--linea)}
+.tabla-exacta-envoltura td.cifra-exacta{text-align:right;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-transparency:reduce){.menu-desplegable, .menu-contextual, .panel-pasos, .capa-formulario, .capa-confirmar, .pastilla-ejecutar, .dashboard-pastilla-enviado {
+    background:var(--superficie)!important;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* Banda de cifras grandes: etiqueta arriba de cada
+   cifra, cifra grande y contexto debajo, de una pasada.
+   La banda no desplaza por dentro: si no cabe en el alto
+   guardado, la pieza crece en la vista. */
+.banda-etiqueta{display:block;font-size:.78rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;
+  color:var(--tinta-suave);line-height:1.25;
+  overflow-wrap:anywhere}
+.banda-contexto{display:block;font-size:.95rem;line-height:1.35;
+  color:var(--tinta-suave);overflow-wrap:anywhere}
+.banda-contexto-banda{margin:0 0 .55rem;font-size:.95rem;
+  line-height:1.35;color:var(--tinta-suave)}
+.banda-cifras{display:grid;gap:.7rem;overflow:visible;
+  grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.banda-tarjeta-cifra{display:flex;flex-direction:column;
+  align-items:flex-start;gap:.15rem;width:100%;min-width:0;
+  padding:.7rem .85rem;text-align:left;font:inherit;
+  color:inherit;cursor:pointer;container-type:inline-size;
+  background:var(--pista);border:1px solid var(--linea);
+  border-radius:12px}
+.banda-tarjeta-cifra:focus-visible{outline:3px solid var(--foco);
+  outline-offset:2px}
+.banda-cifra{font-size:1.6rem;
+  font-size:clamp(1.25rem,12cqi,2.25rem);font-weight:800;
+  letter-spacing:-.02em;line-height:1.1;color:var(--titulo);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.dashboard-lienzo .pieza-cifra .pieza-cuerpo{overflow:visible}
+.dashboard-lienzo .pieza-cifra .pieza-cabecera{gap:.35rem;
+  row-gap:.25rem;align-items:center}
+.dashboard-lienzo .pieza-cifra .pieza-cabecera h3{
+  font-size:1rem;line-height:1.2}
+/* En lectura la cabecera de la cifra va en una fila: título
+   a la izquierda y acciones como iconos a la derecha, para
+   que la etiqueta y la cifra manden. El nombre completo de
+   cada acción sigue en su aria-label. Editando no se toca. */
+.dashboard-lienzo:not(.editando) .pieza-cifra .pieza-cabecera{
+  flex-wrap:nowrap}
+.dashboard-lienzo:not(.editando) .pieza-cifra .pieza-cabecera h3{
+  flex:1 1 auto;min-width:0}
+.dashboard-lienzo:not(.editando) .pieza-cifra .vista-tipo{
+  flex:none;margin-left:0;white-space:normal;text-align:center;
+  max-width:8rem}
+.dashboard-lienzo:not(.editando) .pieza-cifra .pieza-cabecera
+  .boton{flex:none;width:48px;height:48px;padding:0;
+  font-size:0;line-height:1}
+.dashboard-lienzo:not(.editando) .pieza-cifra
+  [data-aviso-pieza]::before{content:"🔔";font-size:1.05rem}
+.dashboard-lienzo:not(.editando) .pieza-cifra
+  [data-compartir-pieza]::before{content:"⤴";font-size:1.25rem}
+.dashboard-lienzo:not(.editando) .pieza-cifra .pieza-cabecera
+  .boton-pieza-completa{font-size:1.1rem}
+.banda-pie-cifra{display:flex;align-items:center;gap:.6rem;
+  width:100%;min-height:0}
+.banda-pie-cifra [data-detalle-cifra]{margin-left:auto}
+.dashboard-lienzo .banda-cifra-sola{display:flex;
+  flex-direction:column;align-items:flex-start;gap:.2rem;
+  min-height:0;padding-right:0}
+.dashboard-lienzo .pieza-cifra .indicador-valor,
+.dashboard-lienzo .pieza-cifra .enviado-cifra-grande{
+  font-size:calc(clamp(1.9rem,3.4vw,2.6rem) * var(--zoom-panel,1));
+  font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  color:var(--titulo);font-variant-numeric:tabular-nums;
+  white-space:normal;overflow-wrap:anywhere}
+.dashboard-lienzo .pieza-cifra .indicador-nota{display:block;
+  padding-right:0}
+.dashboard-lienzo .pieza-cifra .indicador-comparacion{
+  display:inline;font-size:.95rem;line-height:1.35;
+  padding-right:0;white-space:normal}
+.dashboard-lienzo .pieza-cifra .indicador-resumen{
+  font-size:.95rem;line-height:1.35;color:var(--tinta-suave)}
+.dashboard-lienzo .pieza-cifra .mini-tendencia{margin-top:0}
+.dashboard-lienzo .pieza-cifra .mini-tendencia svg{
+  width:132px;height:30px}
+.dashboard-lienzo .pieza-cifra [data-detalle-cifra]{
+  position:static;margin-top:0}
+.banda-delta{display:inline-flex;align-items:center;
+  padding:.12rem .55rem;margin-right:.35rem;border-radius:999px;
+  font-weight:800;font-size:.88em;white-space:nowrap;
+  background:var(--pista);color:var(--tinta-suave)}
+.banda-delta.mejor{color:var(--ok);
+  background:color-mix(in srgb,var(--ok) 14%,var(--superficie))}
+.banda-delta.peor{color:var(--aviso-texto);
+  background:color-mix(in srgb,var(--aviso) 16%,var(--superficie))}
+.dashboard-lienzo.compacto .pieza-cifra .indicador-valor,
+.dashboard-lienzo.compacto .pieza-cifra .enviado-cifra-grande{
+  font-size:calc(clamp(1.5rem,2.6vw,2rem) * var(--zoom-panel,1))}
+.dashboard-lienzo.modo-mando .pieza-cifra .indicador-valor,
+.dashboard-lienzo.modo-mando .pieza-cifra .enviado-cifra-grande{
+  font-size:calc(1.5rem * var(--zoom-panel,1))}
+.pieza-dashboard:fullscreen .indicador-valor,
+.pieza-dashboard.vista-ampliada .indicador-valor,
+.pieza-dashboard:fullscreen .enviado-cifra-grande,
+.pieza-dashboard.vista-ampliada .enviado-cifra-grande{
+  font-size:2.6rem}
+@media (max-width:760px){
+  /* En el móvil las cifras quedan en dos columnas y se
+     leen de una pasada, sin zoom ni scroll dentro. */
+  .banda-cifras{grid-template-columns:1fr 1fr;gap:.55rem}
+  .banda-tarjeta-cifra{padding:.6rem .7rem}
+  .dashboard-lienzo .pieza-cifra .indicador-valor,
+  .dashboard-lienzo .pieza-cifra .enviado-cifra-grande{
+    font-size:clamp(1.7rem,9vw,2.3rem)}
+  /* Tarjeta cifra emparejada a media anchura: la etiqueta
+     manda arriba y la cifra debajo. El
+     título-pregunta y el chip de tipo quedan solo para
+     lector (la etiqueta ya dice qué mide y cada botón
+     conserva su nombre con el título); las acciones de
+     48 px van en fila al pie, sin tapar la cifra. */
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par{
+    display:grid;align-content:start;
+    grid-template-rows:min-content min-content;
+    grid-template-columns:auto auto auto;justify-content:end;
+    column-gap:.15rem;row-gap:.3rem;padding:.55rem .5rem}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .pieza-cabecera{display:contents}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .pieza-cabecera h3{position:absolute;width:1px;height:1px;
+    overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);
+    white-space:nowrap}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .vista-tipo{display:none}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .pieza-cuerpo{grid-column:1/-1;grid-row:1;min-width:0}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    [data-aviso-pieza]{grid-column:1;grid-row:2}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    [data-compartir-pieza]{grid-column:2;grid-row:2}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .boton-pieza-completa{grid-column:3;grid-row:2}
+  .dashboard-lienzo .pieza-cifra-movil-par .banda-etiqueta{
+    font-size:.72rem}
+  .dashboard-lienzo .pieza-cifra.pieza-cifra-movil-par
+    .indicador-valor,
+  .dashboard-lienzo .pieza-cifra.pieza-cifra-movil-par
+    .enviado-cifra-grande{font-size:clamp(1.45rem,7.4vw,1.95rem)}
+  .dashboard-lienzo .pieza-cifra-movil-par .banda-contexto,
+  .dashboard-lienzo .pieza-cifra-movil-par .indicador-resumen{
+    font-size:.9rem;line-height:1.3}
+  .dashboard-lienzo .pieza-cifra-movil-par
+    [data-detalle-cifra]{min-height:48px;padding:.35rem .55rem}
+  /* En pantalla completa o vista ampliada la tarjeta
+     emparejada vuelve a ser la tarjeta entera, con su
+     título y su chip visibles. */
+  .dashboard-lienzo .pieza-cifra-movil-par:fullscreen,
+  .dashboard-lienzo .pieza-cifra-movil-par.vista-ampliada{
+    display:block;padding:.8rem 1rem}
+  .dashboard-lienzo .pieza-cifra-movil-par:fullscreen
+    .pieza-cabecera,
+  .dashboard-lienzo .pieza-cifra-movil-par.vista-ampliada
+    .pieza-cabecera{display:flex}
+  .dashboard-lienzo .pieza-cifra-movil-par:fullscreen
+    .pieza-cabecera h3,
+  .dashboard-lienzo .pieza-cifra-movil-par.vista-ampliada
+    .pieza-cabecera h3{position:static;width:auto;height:auto;
+    overflow:visible;clip:auto;clip-path:none;
+    white-space:normal}
+  .dashboard-lienzo .pieza-cifra-movil-par:fullscreen .vista-tipo,
+  .dashboard-lienzo .pieza-cifra-movil-par.vista-ampliada
+    .vista-tipo{display:inline-block}
+}
+/* Gráficos enteros en rejilla ordenada: debajo de las
+   cifras, cada gráfico se ve entero y la tarjeta crece lo
+   que necesita; la página se desplaza, nunca la pieza por
+   dentro. La tabla vecina tampoco se corta ni desplaza por
+   dentro en vertical (de lado solo si es ancha de verdad). */
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta .pieza-cuerpo,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta .pieza-cuerpo,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .pieza-grafico-tarjeta .pieza-cuerpo,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .pieza-tabla-tarjeta .pieza-cuerpo{overflow:visible}
+.dashboard-lienzo.modo-panel:not(.editando) .enviado-grupos,
+.dashboard-lienzo.modo-panel:not(.editando) .desglose-lista,
+.dashboard-lienzo.modo-panel:not(.editando) .anillo-leyenda,
+.dashboard-lienzo.modo-panel:not(.editando) .mapa-tabla,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .tabla-exacta-envoltura,
+.dashboard-lienzo.modo-historia:not(.editando) .enviado-grupos,
+.dashboard-lienzo.modo-historia:not(.editando) .desglose-lista,
+.dashboard-lienzo.modo-historia:not(.editando) .anillo-leyenda,
+.dashboard-lienzo.modo-historia:not(.editando) .mapa-tabla,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .tabla-exacta-envoltura{overflow:visible;max-height:none;
+  flex:0 0 auto;min-height:0}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-cuerpo>.tabla-envoltura,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .pieza-cuerpo>.tabla-envoltura{overflow-x:auto;
+  overflow-y:visible;max-height:none;flex:0 0 auto;min-height:0}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-detalle .tabla-envoltura{overflow-x:auto;
+  overflow-y:visible;max-height:none}
+/* Alto mínimo legible: el gráfico no se aplasta a una raya
+   en la pieza baja; si no cabe, la pieza crece en la vista. */
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-cuerpo>.pieza-grafico,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .pieza-cuerpo>.pieza-grafico{flex:1 0 auto;
+  min-height:220px}
+.dashboard-lienzo.modo-panel:not(.editando) .anillo-grafico,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .anillo-grafico{min-height:200px}
+.dashboard-lienzo.modo-panel:not(.editando) .enviado-serie,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .enviado-serie{flex:0 0 auto;height:220px;min-height:220px}
+.dashboard-lienzo.modo-panel:not(.editando) .mapa-envoltura,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .mapa-envoltura{flex:0 0 auto;height:auto;min-height:220px}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .mapa-envoltura>.mapa-geo{min-height:220px}
+.dashboard-lienzo.modo-panel:not(.editando) .edicion-columnas,
+.dashboard-lienzo.modo-panel:not(.editando) .edicion-linea{
+  height:150px}
+.dashboard-lienzo.modo-panel:not(.editando) .edicion-reparto{
+  width:150px;height:150px}
+/* Cabecera del gráfico en una fila, como la de la cifra:
+   título a la izquierda y acciones como iconos a la
+   derecha, para que el gráfico mande. El nombre completo
+   de cada acción sigue en su aria-label. Editando no se toca. */
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta .pieza-cabecera,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta .pieza-cabecera{flex-wrap:nowrap;
+  gap:.35rem;align-items:center}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta .pieza-cabecera h3,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta .pieza-cabecera h3{flex:1 1 auto;
+  min-width:0}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta .vista-tipo,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta .vista-tipo{flex:none;margin-left:0;
+  white-space:normal;text-align:center;max-width:8rem}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta .pieza-cabecera .boton,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta .pieza-cabecera .boton{flex:none;
+  width:48px;height:48px;padding:0;font-size:0;line-height:1}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta [data-aviso-pieza]::before,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta [data-aviso-pieza]::before{
+  content:"🔔";font-size:1.05rem}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta [data-compartir-pieza]::before,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta [data-compartir-pieza]::before{
+  content:"⤴";font-size:1.25rem}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-grafico-tarjeta .pieza-cabecera
+  .boton-pieza-completa,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .pieza-tabla-tarjeta .pieza-cabecera
+  .boton-pieza-completa{font-size:1.1rem}
+/* Etiquetas del gráfico enteras, nunca «Córdoba» cortado
+   con puntos suspensivos: envuelven por palabras en su
+   hueco, sin partir una palabra por la mitad salvo que
+   la palabra sola sea más ancha que el hueco entero. */
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-columna-etiqueta,
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-forma-fila .enviado-grupo-etiqueta,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-columna-etiqueta,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-forma-fila .enviado-grupo-etiqueta{white-space:normal;
+  overflow:visible;text-overflow:clip;overflow-wrap:break-word;
+  text-align:center}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-forma-fila .enviado-grupo-etiqueta,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-forma-fila .enviado-grupo-etiqueta{text-align:left}
+/* Columnas enteras también en PC: la forma a todo el
+   ancho de la tarjeta y su leyenda debajo, como en el
+   móvil. Lado a lado en la tarjeta de media rejilla la
+   leyenda se salía por la derecha y las etiquetas del
+   eje se partían («Distribuidor», «Teléfono»); apiladas,
+   cada etiqueta tiene su hueco entero y la tarjeta
+   crece en la vista lo que necesita. Línea y reparto
+   conservan su forma al lado de la leyenda. */
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas),
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas){flex-direction:column;
+  min-width:0;max-width:100%}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas)>.edicion-columnas,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas)>.edicion-columnas{
+  flex:0 0 auto;width:100%;height:150px;min-width:0;
+  max-width:100%}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas)>.enviado-grupos,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas)>.enviado-grupos{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  min-width:0;max-width:100%}
+.dashboard-lienzo.modo-panel:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas) .enviado-grupo,
+.dashboard-lienzo.modo-historia:not(.editando)
+  .edicion-forma-fila:has(>.edicion-columnas) .enviado-grupo{
+  min-width:0;max-width:100%}
+@media (max-width:760px){
+  /* En el móvil cada gráfico va a todo ancho y entero:
+     alto mínimo algo menor, sin desborde de lado. */
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .pieza-cuerpo>.pieza-grafico{min-height:200px}
+  .dashboard-lienzo.modo-panel:not(.editando) .enviado-serie{
+    height:200px;min-height:200px}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .pieza-grafico-tarjeta .vista-tipo,
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .pieza-tabla-tarjeta .vista-tipo{display:none}
+  /* La forma y su lista de cifras, una debajo de otra:
+     lado a lado desbordaban la tarjeta de 390. */
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .edicion-forma-fila{flex-direction:column}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .edicion-forma-fila>.edicion-columnas,
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .edicion-forma-fila>.edicion-linea{flex:0 0 auto;width:100%}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .edicion-forma-fila>.edicion-reparto{flex:0 0 auto;
+    width:150px;height:150px;margin:.2rem auto}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .edicion-forma-fila>.enviado-grupos,
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .edicion-forma-fila:has(>.edicion-columnas)>.enviado-grupos{
+    grid-template-columns:minmax(0,1fr)}
+  /* El anillo y su leyenda, uno debajo de otro: lado a
+     lado la leyenda con cifras desbordaba la tarjeta. */
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .anillo-envoltura{grid-template-columns:1fr}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .anillo-grafico{min-height:200px}
+  /* La tabla vecina cabe a lo ancho sin desplazarse de
+     lado: letra y aire justos, nombres que envuelven. */
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .pieza-tabla-tarjeta table.datos{font-size:.88rem;
+    width:100%}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .pieza-tabla-tarjeta table.datos th,
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .pieza-tabla-tarjeta table.datos td{padding:.3rem .25rem;
+    overflow-wrap:anywhere}
+}
+/* Origen en una linea: titular y el archivo con su cuando,
+   bajo el titulo de la pieza, tambien en movil. La linea no
+   envuelve: el nombre se acorta con puntos conservando
+   principio y fin, la fecha y la hora quedan visibles y el
+   entero queda en el titulo del parrafo y en el texto para el
+   lector. En PC, si cabe entero, se ve entero. Editando no
+   estorba a la barra de la pieza; en vista ampliada con su
+   detalle ya presente no se duplica. */
+.procedencia-linea{flex:0 0 auto;margin:.1rem 0 .3rem;
+  width:100%;min-width:0;max-width:100%;box-sizing:border-box;
+  font-size:.85rem;color:var(--tinta-suave);display:flex;
+  align-items:baseline;gap:.35rem;white-space:nowrap;
+  overflow:hidden;background:none;border:0;padding:.3rem 0;
+  text-align:left;cursor:pointer;font-family:inherit}
+.procedencia-linea:focus-visible{outline:3px solid var(--foco,#b45309);
+  outline-offset:2px;border-radius:4px}
+.procedencia-linea strong{color:var(--titulo);flex:0 0 auto}
+.procedencia-texto{display:flex;min-width:0;flex:1 1 auto;
+  white-space:nowrap;overflow:hidden}
+/* Cada parte recorta lo que no le cabe: con dos fuentes, encoger
+   por debajo del contenido pintaba el texto encima de la vecina. */
+.procedencia-parte{display:flex;min-width:0;flex:0 1 auto;
+  white-space:nowrap;overflow:hidden}
+/* pre: el espacio inicial del separador corto (« y ») no se
+   recorta al principio del trozo flexible. */
+.procedencia-fijo{flex:0 0 auto;white-space:pre}
+.procedencia-nombre{display:flex;min-width:0;flex:1 1 auto;
+  white-space:nowrap;overflow:hidden}
+.procedencia-principio{flex:0 1 auto;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.procedencia-fecha{white-space:nowrap}
+.procedencia-fin{flex:0 0 auto;white-space:nowrap}
+/* Tarjeta indicador: la linea Origen envuelve antes que
+   truncar un nombre, con una fuente igual que con varias (el
+   entero no puede vivir solo en el title, que en movil no
+   existe). Solo esa linea y solo en la tarjeta estrecha; en
+   graficos y tabla sigue en una linea con recorte de
+   seguridad. La tarjeta crece empujando la pagina, sin scroll
+   dentro de la pieza. */
+.pieza-cifra .procedencia-linea.procedencia-envuelve{
+  display:block;white-space:normal;overflow:visible}
+.pieza-cifra .procedencia-envuelve .procedencia-texto,
+.pieza-cifra .procedencia-envuelve .procedencia-parte,
+.pieza-cifra .procedencia-envuelve .procedencia-nombre,
+.pieza-cifra .procedencia-envuelve .procedencia-principio{
+  display:inline;white-space:normal;overflow:visible;
+  text-overflow:clip}
+.pieza-cifra .procedencia-envuelve .procedencia-fijo{
+  white-space:normal}
+/* El nombre parte por sus separadores (puntos de corte tras
+   «_» en el HTML); solo un trozo mas largo que la tarjeta
+   parte por donde haga falta, antes que salirse o perderse
+   tras los puntos. */
+.pieza-cifra .procedencia-envuelve .procedencia-nombre{
+  overflow-wrap:break-word}
+.dashboard-lienzo.editando .procedencia-linea{display:none}
+.pieza-dashboard.vista-ampliada:has(.pieza-ampliada-detalle)
+  .procedencia-linea,
+.pieza-dashboard:fullscreen:has(.pieza-ampliada-detalle)
+  .procedencia-linea{display:none}
+@media (max-width:760px){
+  /* En movil las palabras fijas de la linea («De «», «», traido
+     el », « a las ») se quedan solo para el lector: a la vista
+     «Origen archivo fecha hora» en una linea, con el nombre
+     acortado con puntos y la fecha y la hora siempre visibles,
+     tambien en la pieza emparejada estrecha. */
+  .procedencia-linea{font-size:.76rem;gap:.25rem}
+  .pieza-cifra .procedencia-linea.procedencia-envuelve{
+    display:flex;flex-wrap:nowrap;white-space:nowrap;
+    overflow:hidden}
+  .pieza-cifra .procedencia-envuelve .procedencia-texto,
+  .pieza-cifra .procedencia-envuelve .procedencia-parte,
+  .pieza-cifra .procedencia-envuelve .procedencia-nombre{
+    display:flex;white-space:nowrap;overflow:hidden}
+  .pieza-cifra .procedencia-envuelve .procedencia-principio{
+    display:block;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  .pieza-cifra .procedencia-envuelve .procedencia-fijo{
+    white-space:pre}
+  .procedencia-palabra{position:absolute;width:1px;height:1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .procedencia-fecha{margin-left:.25em}
+  .procedencia-hora{margin-left:.25em}
+  /* Tarjeta cifra emparejada: la linea va a todo ancho
+     entre la cifra y las acciones, en una sola linea. */
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par{
+    grid-template-rows:min-content min-content min-content}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .procedencia-linea{grid-column:1/-1;grid-row:2;min-width:0}
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    [data-aviso-pieza],
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    [data-compartir-pieza],
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par
+    .boton-pieza-completa{grid-row:3}
+}
+/* En móvil la cifra grande no parte el
+   € a otra línea, la etiqueta parte solo entre palabras y la
+   tarjeta emparejada no desplaza por dentro ni 5 px. */
+@media (max-width:760px){
+  .dashboard-lienzo:not(.editando) .pieza-cifra-movil-par{
+    overflow:visible}
+  .dashboard-lienzo .pieza-cifra.pieza-cifra-movil-par
+    .indicador-valor,
+  .dashboard-lienzo .pieza-cifra.pieza-cifra-movil-par
+    .enviado-cifra-grande{white-space:nowrap;overflow-wrap:normal;
+    font-size:clamp(1.25rem,6vw,1.65rem)}
+  .dashboard-lienzo .pieza-cifra-movil-par .banda-etiqueta{
+    font-size:.68rem;letter-spacing:.02em;
+    overflow-wrap:normal;word-break:normal}
+}
+/* El desglose de barras va a una
+   columna con el nombre entero y la pista con ancho real
+   (a dos columnas el nombre quedaba truncado en PC y a cero
+   en móvil); la pieza crece empujando la página, de una
+   pasada. En móvil la tabla detalle cabe sin scroll
+   horizontal interno: ancho fijo repartido y celdas que
+   envuelven. */
+.dashboard-lienzo.modo-panel:not(.editando):not(.compacto)
+  .desglose-lista.dos-columnas,
+.dashboard-lienzo.modo-historia:not(.editando):not(.compacto)
+  .desglose-lista.dos-columnas{display:flex;flex-direction:column;
+  gap:.18rem}
+.dashboard-lienzo.modo-panel:not(.editando):not(.compacto)
+  .desglose-nombre,
+.dashboard-lienzo.modo-historia:not(.editando):not(.compacto)
+  .desglose-nombre{white-space:normal!important;
+  overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere}
+@media (max-width:760px){
+  .dashboard-lienzo .desglose-lista.dos-columnas{
+    display:flex;flex-direction:column;gap:.18rem}
+  .dashboard-lienzo .desglose-nombre{white-space:normal!important;
+    overflow:visible!important;text-overflow:clip!important;
+    overflow-wrap:anywhere}
+  .dashboard-lienzo .desglose-fila{
+    grid-template-columns:minmax(0,1fr) 64px auto}
+  .dashboard-lienzo .anillo-fila .desglose-nombre{
+    white-space:normal!important;overflow:visible!important;
+    text-overflow:clip!important}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura{
+    width:100%;max-width:100%;box-sizing:border-box;
+    overflow:visible;max-height:none}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .tabla-envoltura table.datos,
+  .dashboard-lienzo.modo-historia:not(.editando)
+    .tabla-envoltura table.datos{
+    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    table-layout:fixed;font-size:.72rem}
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .tabla-envoltura th,
+  .dashboard-lienzo.modo-panel:not(.editando)
+    .tabla-envoltura td,
+  .dashboard-lienzo.modo-historia:not(.editando)
+    .tabla-envoltura th,
+  .dashboard-lienzo.modo-historia:not(.editando)
+    .tabla-envoltura td{
+    white-space:normal;overflow-wrap:break-word;
+    padding:.22rem .15rem;min-width:0;font-size:.72rem}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    .orden-detalle{min-width:0!important;width:100%;
+    max-width:100%;padding-inline:0;box-sizing:border-box}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura th .suave{
+    display:none}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(1),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(1){
+    width:21%}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(2),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(2){
+    width:11%}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(3),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(3){
+    width:13%}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(4),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(4){
+    width:15%}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(5),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(5){
+    width:9%}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(6),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(6){
+    width:16%}
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>thead>tr>th:nth-child(7),
+  .dashboard-lienzo .tabla-envoltura table.datos:has(
+    >thead>tr>th:nth-child(7):last-child)>tbody>tr>td:nth-child(7){
+    width:15%}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    .celda-detalle{display:block;-webkit-line-clamp:unset;
+    overflow:visible}
+  .dashboard-lienzo:not(.editando) .pieza-detalle{width:100%}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    td.numerica,.dashboard-lienzo:not(.editando)
+    .tabla-envoltura td:first-child{white-space:nowrap}
+}
+/* En móvil la tabla detalle de
+   5+ columnas se lee fila a fila como bloque etiqueta/valor,
+   sin estrujar columnas partiendo palabras («Córdo/ba») ni
+   scroll interno; la pieza crece empujando la página. La
+   cabecera queda como fila de botones de orden. En PC y con
+   pocas columnas la tabla sigue como estaba. */
+@media (max-width:760px){
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5)){
+    display:block;width:100%;max-width:100%}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>colgroup{
+    display:none}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>thead{
+    display:block}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>thead>tr{
+    display:flex;flex-wrap:wrap;gap:.3rem}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>thead th{
+    flex:0 1 auto;width:auto!important;padding:.15rem .3rem;
+    font-size:.78rem}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5)) .orden-detalle{
+    width:auto;max-width:100%}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>tbody{
+    display:block}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>tbody>tr{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:.2rem .9rem;padding:.55rem .15rem;
+    border-bottom:1px solid var(--linea)}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>tbody td{
+    display:block;width:auto!important;height:auto;
+    padding:.08rem 0;border-bottom:none;background:none;
+    font-size:.9rem;line-height:1.3;text-align:left;
+    white-space:normal;overflow-wrap:break-word;
+    word-break:normal;min-width:0}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5))>tbody
+    td::before{
+    content:attr(data-columna);display:block;
+    font-size:.68rem;font-weight:600;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--tinta-suave)}
+  .dashboard-lienzo:not(.editando) .tabla-envoltura
+    table.datos:has(>tbody>tr>td:nth-child(5)) .celda-detalle{
+    display:block;overflow:visible}
+}
+/* Movil: la cabecera entera un pelin mas grande
+   (64 a 76) para que el nombre de la etapa bajo el proyecto
+   activo respire: hueco de 4px con el borde del selector y
+   sitio hasta el borde inferior, sin solape. La mini recogida
+   al bajar sigue en 40 y el PC no cambia. La carpetita de la
+   tarjeta de proyecto es SVG en linea, no un glifo de la
+   fuente del telefono, que en movil salia roto. */
+.disco-proyecto svg{width:26px;height:26px}
+@media (max-width:1023px){
+  .cabecera-fila,body:has(#etapa-informes.visible) .cabecera-fila{
+    min-height:76px;height:76px}
+  body.cabecera-recogida .cabecera-fila,
+  body:has(#etapa-informes.visible).cabecera-recogida
+    .cabecera-fila{min-height:40px;height:40px}
+  .barra .proyecto-actual{gap:4px}
+  .etapa-actual-mini{font-size:13px;line-height:16px}
+}

@@ -1,0 +1,1251 @@
+.pieza-dashboard.vista-ampliada .indicador-comparacion,
+.pieza-dashboard:fullscreen .indicador-resumen,
+.pieza-dashboard.vista-ampliada .indicador-resumen{display:block;
+  font-size:1.05rem;margin:0;padding-right:0!important}
+/* Banda de persistencia larga
+   (2 líneas, con buscador) recortaba el% pagado (70 < 76).
+   Tres capas, ninguna esconde texto ni baja de 24 px:
+   1) La nota compacta lleva su propio tamaño: heredaba el
+      interlineado de 16 px del cuerpo y cada línea de nota
+      medía ~17 px en vez de ~12.
+   2) La banda no envuelve los botones a una segunda fila: el
+      texto (aviso-filtros-texto) envuelve en su hueco flexible
+      y Quitar/Entendido quedan en la fila, sea cual sea el
+      largo de la banda. En pantalla estrecha sí envuelven,
+      para no aplastar el texto en una columna.
+   3) En el programa del panel, si aun así una tarjeta compacta recorta
+      (cualquier banda/filtros), la celda sube lo justo y el
+      panel crece declarado largo en vez de cortar. */
+.dashboard-lienzo.compacto .indicador-nota{
+  font-size:.68em;line-height:1.12}
+.dashboard-lienzo.compacto .indicador-comparacion,
+.dashboard-lienzo.compacto .indicador-resumen{font-size:1em}
+.dashboard-contexto .dashboard-filtros .aviso-filtros-persistidos{
+  flex-wrap:nowrap;line-height:1.18}
+.dashboard-lienzo.ajustando-celda .grid-stack-item{
+  transition:none!important}
+.aviso-filtros-texto{flex:1 1 auto;min-width:0;
+  overflow-wrap:anywhere}
+@media (max-width:700px){
+  .dashboard-contexto .dashboard-filtros .aviso-filtros-persistidos{
+    flex-wrap:wrap}
+  .aviso-filtros-texto{flex:1 1 100%}
+}
+/* Títulos de propuestas enteros, recortes
+   1366 y comparación equivalente legible. «Ver filas detrás»
+   flota en flujo junto a la cifra y la nota envuelve sin quedar
+   tapada; controles ≥24 px (AA). */
+.desplegable-flotante{z-index:92}
+.propuesta-arranque strong{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere;min-width:0}
+.propuesta-arranque p{white-space:normal;overflow:visible;
+  overflow-wrap:anywhere}
+/* La pieza era grid y el float se ignoraba: bloque, y la nota
+   envuelve al botón sin quedar debajo. */
+.dashboard-lienzo .pieza-indicador{display:block}
+.dashboard-lienzo .indicador-valor{grid-row:auto}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra],
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  position:static!important;float:right!important;
+  margin:0 0 .15rem .5rem;min-height:24px;max-width:none}
+.dashboard-lienzo.compacto .indicador-valor,
+.dashboard-lienzo.compacto .indicador-comparacion{max-width:none}
+.dashboard-lienzo.compacto .pieza-indicador{padding-right:0}
+.dashboard-lienzo .indicador-nota{display:block}
+@media (max-width:1400px) and (max-height:820px){
+  .dashboard-lienzo.compacto .pieza-dashboard .indicador-valor{
+    font-size:.98rem}
+  .dashboard-lienzo.compacto .indicador-nota{font-size:.66em}
+}
+/* Título de pieza entera,
+   selector de tema legible, banda sin R en una línea y detalle
+   sin truncar. Sin bajar controles de 24 px. */
+.dashboard-lienzo.compacto .pieza-dashboard{
+  padding-top:.22rem;padding-bottom:.18rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera h3{
+  line-height:1.22;padding-top:.06rem}
+body:has(#etapa-informes.visible) .selector-tema select{
+  max-width:118px;min-width:104px}
+.dashboard-banda-r{flex-wrap:nowrap}
+.dashboard-banda-r>span:first-child{min-width:0}
+.dashboard-banda-r .estado-comprobar-r{white-space:nowrap;
+  font-weight:600}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura td{
+  white-space:normal;overflow-wrap:anywhere}
+.dashboard-lienzo.compacto .pieza-alerta p,
+.dashboard-lienzo.compacto .indicador-nota{overflow:visible}
+@media (max-width:900px){
+  .dashboard-banda-r{flex-wrap:wrap}
+}/* Guía sin recorte, ampliada sin solape {display:none}
+
+/* Ampliada: «Ver filas detrás» en flujo junto a la cifra, sin
+   flotar sobre la etiqueta «suma de importe». */
+.pieza-dashboard:fullscreen .pieza-indicador [data-detalle-cifra],
+.pieza-dashboard.vista-ampliada .pieza-indicador [data-detalle-cifra],
+.dashboard-lienzo .pieza-dashboard:fullscreen .pieza-indicador [data-detalle-cifra],
+.dashboard-lienzo .pieza-dashboard.vista-ampliada .pieza-indicador [data-detalle-cifra]{
+  position:static!important;float:none!important;
+  display:inline-block;vertical-align:middle;
+  margin:0 0 0 .6rem;min-height:36px}
+.pieza-dashboard:fullscreen .pieza-indicador .suave,
+.pieza-dashboard.vista-ampliada .pieza-indicador .suave{
+  display:inline-block;margin-left:.6rem;vertical-align:middle}
+.pieza-dashboard:fullscreen .indicador-valor,
+.pieza-dashboard.vista-ampliada .indicador-valor{max-width:none}
+/* Edición: el título manda en la fila (los botones envuelven
+   antes) y la nota deja hueco al rombo de redimensionar. */
+.dashboard-lienzo.editando .pieza-barra-edicion input{
+  order:-1;flex:1 1 14rem;min-width:0}
+.dashboard-lienzo.editando .indicador-nota{padding-right:1.6rem}
+/* Banda sin R en una línea baja: no empuja el armazón a panel
+   largo a 1366×768. */
+.dashboard-banda-r{padding:.28rem .6rem;margin:.25rem 0;
+  font-size:.88rem;line-height:1.2}
+.dashboard-banda-r .boton{min-height:28px;padding:.12rem .55rem}
+/* Detalle
+   sin scroll horizontal con la nota envuelta, columna vacía
+   declarada y título de edición entero en su fila. */
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura{overflow-x:hidden}
+/* Con la misma fuerza que la regla de ancho natural
+   (width:max-content + nowrap): si no, la tabla compacta
+   desbordaba y la nota quedaba cortada por la derecha. */
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura
+  table.datos.detalle-compacta{
+  table-layout:fixed;width:100%;min-width:0}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura
+  table.datos.detalle-compacta th,
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura
+  table.datos.detalle-compacta td{
+  white-space:normal;overflow-wrap:anywhere;min-width:0}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura
+  table.datos.detalle-compacta td:last-child{
+  min-width:0}
+.chip-columna-vacia{flex:1 1 100%;font-size:.82em;font-weight:600;
+  color:var(--titulo)}
+/* El título ocupa su fila entera y los botones envuelven debajo:
+   en tarjetas anchas compartía fila y se truncaba
+   («¿Cómo va importe en el tiem…», mapa añadido). */
+.dashboard-lienzo.editando .pieza-barra-edicion input{
+  order:-1;flex:1 1 100%;min-width:0}
+
+/* Barra de edición OPACA (capas opacas); antes
+   blanco al 92% con blur y se leía lo de debajo. */
+
+/* Editar sobre el lienzo */
+.edicion-pastilla-arrastrando{position:absolute;z-index:120;background:var(--flujo);color:var(--sobre-flujo,#fff);font-weight:700;padding:.35rem .8rem;border-radius:999px;pointer-events:none;box-shadow:0 6px 18px rgb(0 0 0/.35)}
+.edicion-hueco-aqui-estaba{position:absolute;z-index:1;border:2.5px dashed var(--flujo);border-radius:var(--radio);display:flex;align-items:flex-start;justify-content:center;padding-top:.6rem;font-weight:700;color:var(--flujo);background:transparent;pointer-events:none}
+.edicion-formas{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.edicion-forma{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start;min-height:48px;padding:.6rem;border:1.5px solid var(--linea);border-radius:var(--radio);background:var(--lienzo);color:var(--tinta);cursor:pointer;text-align:left}
+.edicion-forma[aria-pressed="true"]{border-color:var(--flujo);outline:2px solid var(--flujo);outline-offset:-2px}
+.edicion-forma:disabled{opacity:.65;cursor:not-allowed}
+.edicion-mini-barras{display:flex;flex-direction:column;gap:3px;width:44px}
+.edicion-mini-barras i{display:block;height:6px;background:var(--flujo);border-radius:3px}
+.edicion-mini-columnas{display:flex;gap:4px;align-items:flex-end;height:28px}
+.edicion-mini-columnas i{display:block;width:9px;background:var(--flujo);border-radius:3px 3px 0 0}
+.edicion-mini-linea{width:44px;height:28px;color:var(--flujo)}
+.edicion-mini-reparto{width:28px;height:28px}
+.edicion-tamanos{display:flex;flex-wrap:wrap;gap:.5rem}
+.edicion-tamanos .boton{min-height:48px}
+.edicion-editar-pieza fieldset{border:1px solid var(--linea);border-radius:var(--radio);margin:.8rem 0;padding:.7rem .8rem}
+.edicion-editar-pieza legend{font-weight:700;padding:0 .3rem}
+.edicion-columnas{display:flex;gap:.6rem;align-items:flex-end;height:92px;padding:.4rem .2rem 0}
+.edicion-columna{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.3rem;height:100%;min-width:0}
+.edicion-columna-relleno{display:block;width:min(44px,80%);background:var(--flujo);border-radius:4px 4px 0 0}
+.edicion-columna-etiqueta{font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.edicion-linea{width:100%;height:92px;color:var(--flujo)}
+.edicion-reparto{width:112px;height:112px;display:block;margin:.2rem auto}
+.edicion-reparto-centro{fill:var(--superficie)}
+#dashboard-deshacer,#dashboard-rehacer{min-height:48px}
+.edicion-forma-columnas .enviado-barra,.edicion-forma-linea .enviado-barra,.edicion-forma-reparto .enviado-barra{display:none}
+.edicion-forma-columnas .enviado-grupo,.edicion-forma-linea .enviado-grupo,.edicion-forma-reparto .enviado-grupo{min-height:34px;padding:.15rem .4rem}
+@media (max-width:760px){
+  #dialogo-modificar-pieza.inspector-flotante{left:0!important;right:0;top:auto!important;bottom:0;width:100vw;max-height:62dvh;border-radius:var(--radio) var(--radio) 0 0}
+  .edicion-formas{grid-template-columns:1fr 1fr}
+}
+
+.dashboard-barra-edicion{background:var(--superficie);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Ningún menú desplegable más ancho que la ventana. */
+.menu-desplegable{max-width:calc(100vw - 16px)}
+#menu-dashboard-calcular,#menu-dashboard-traer{
+  min-width:min(500px,calc(100vw - 16px));
+  max-width:min(540px,calc(100vw - 16px))}
+.filtro-categoria-panel{max-width:calc(100vw - 16px)}/* Guía opaca sin «Saltar», más baja: menos relleno {padding:.65rem .8rem;font-size:.92rem;line-height:1.35}
+
+/* Leyenda y resumen en flujo, sin solape: la envoltura
+   encoge, la leyenda desplaza dentro y el resumen va debajo. */
+.dashboard-lienzo .anillo-envoltura{min-height:0;overflow:hidden}
+.dashboard-lienzo .anillo-leyenda{min-height:0;overflow:auto}
+.dashboard-lienzo .anillo-fila{align-items:start}
+.dashboard-lienzo .desglose-nombre{overflow-wrap:anywhere;
+  word-break:break-word}
+.dashboard-lienzo .resumen-grafico{flex:0 0 auto;position:static}
+.dashboard-lienzo .desglose-lista .desglose-fila{flex:0 0 auto;
+  height:auto;align-items:start}
+.dashboard-lienzo.compacto .desglose-lista .desglose-fila{
+  min-height:24px;padding:.12rem .28rem;line-height:1.15}
+/* Detalle del armazón a 1366×768: cabecera de tabla sin
+   partir «importe_eur», herramientas en una línea y filas
+   enteras sin robar alto al resto de la tarjeta. */
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) th{
+  white-space:nowrap;overflow-wrap:normal}
+.dashboard-lienzo.compacto .orden-detalle{min-height:24px;
+  padding:.05rem .1rem;white-space:nowrap}
+.dashboard-lienzo.compacto .detalle-herramientas{flex-wrap:nowrap}
+.dashboard-lienzo.compacto .total-visible{flex:1 1 auto;min-width:0}
+.dashboard-lienzo.compacto .buscador-detalle input{min-height:24px}
+/* A 1024 la cabecera del Dashboard envuelve y todas las
+   etapas son alcanzables; las flechas laterales no pisan
+   «Filtros» ni el texto de comparación; los filtros envuelven
+   sin recorte horizontal. A 1366 nada cambia. */
+@media (max-width:1100px){
+  .flecha-etapa{display:none}
+  body:has(#etapa-informes.visible) header.barra{
+    flex-wrap:wrap;overflow:visible;height:auto;min-height:0}
+  body:has(#etapa-informes.visible) nav.etapas{
+    flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;
+    overflow-y:hidden;max-width:100%}
+  body:has(#etapa-informes.visible) nav.etapas .boton-etapa{
+    flex:0 0 auto}
+  .dashboard-filtros{flex-wrap:wrap;max-width:100%}
+  .dashboard-filtros>*{min-width:0;max-width:100%}
+  .dashboard-filtros .comparar-ayuda{white-space:normal;
+    overflow-wrap:anywhere}
+  .barra-dashboard{flex-wrap:wrap;max-width:100%}
+}
+/* Menú de categoría proporcionado: casilla normal y fila
+   pulsable ≥36 px; el panel se ajusta a su contenido y ya no
+   tapa indicadores y tendencia enteros. */
+.filtro-categoria-panel{width:max-content;min-width:220px;
+  max-width:min(340px,calc(100vw - 16px));padding:.35rem}
+.filtro-categoria-panel label{min-height:36px;gap:.55rem;
+  padding:.2rem .45rem;border-radius:.4rem}
+.filtro-categoria-panel label:hover{background:var(--chip-fondo)}
+.dashboard-filtros .filtro-categoria-panel input[type=checkbox]{
+  width:24px;height:24px;flex:0 0 24px;margin:0}
+/* «Otros» en fila fija visible bajo la lista, con su barra;
+   las nombradas ya escalan entre ellas en el productor JS. */
+.desglose-otros{display:grid;grid-template-columns:minmax(10rem,52%) 1fr auto;
+  gap:.55rem;align-items:center;width:100%;min-height:26px;
+  padding:.14rem .3rem;box-sizing:border-box;font-size:.84rem;
+  border-top:1px dashed var(--linea);flex:0 0 auto}
+.desglose-barra.otros{background:var(--flujo-oscuro);opacity:.55}
+.dashboard-lienzo.compacto .desglose-otros{min-height:24px;
+  padding:.05rem .28rem;font-size:.8rem}/* Guía opaca sin salida antes de Terminar {padding:.55rem .7rem;font-size:.88rem;line-height:1.32}
+
+/* Edición sin recorte: botones en una fila, nota entera con
+   hueco al rombo y rombo pequeño en la esquina, sin pisar texto. */
+.dashboard-lienzo.editando .pieza-barra-edicion{gap:.25rem}
+.dashboard-lienzo.editando .pieza-barra-edicion .boton,
+.dashboard-lienzo.compacto.editando .pieza-barra-edicion .boton{
+  min-height:36px;height:36px;padding:.18rem .38rem;font-size:.8rem}
+.dashboard-lienzo.editando .pieza-asa{min-height:36px;
+  padding:.2rem .45rem;font-size:.84rem}
+.dashboard-lienzo.editando .pieza-barra-edicion input{
+  min-height:38px;height:38px}
+.dashboard-lienzo.editando .indicador-nota{padding-right:2rem;
+  padding-bottom:.1rem;font-size:.8em;line-height:1.12}
+.dashboard-lienzo.editando .grid-stack-item>.ui-resizable-se{
+  width:18px;height:18px;border-radius:5px 0 0 0;opacity:.85}
+/* Extremos/nombres largos sin recorte de pieza: el nombre
+   del desglose se lee en 2 líneas con «…» (entero en title,
+   resumen y tabla exacta) y caben las 2 categorías; el detalle
+   compacto envuelve la cabecera por palabras sin pegarla a la
+   siguiente y la celda larga va a 2 líneas (entera en title y
+   en «Ver todas»), así se ven varias filas. */
+.dashboard-lienzo .desglose-nombre,.dashboard-lienzo .anillo-fila .desglose-nombre{
+  display:block;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;line-height:1.18;min-width:0;
+  max-width:100%!important}
+.dashboard-lienzo .desglose-fila{
+  grid-template-columns:minmax(0,52%) minmax(2rem,1fr) auto}
+.dashboard-lienzo.compacto .orden-detalle{white-space:normal;
+  line-height:1.1;text-align:left}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura)
+  table.datos.detalle-compacta th{
+  white-space:normal;overflow-wrap:break-word}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura
+  table.datos.detalle-compacta td{
+  vertical-align:top}
+.dashboard-lienzo .celda-detalle{display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  overflow-wrap:anywhere}
+.dashboard-lienzo.compacto .pieza-cuerpo>.tabla-envoltura
+  table.datos.detalle-compacta td{
+  line-height:1.15;padding:.14rem .35rem}
+/* Resúmenes legibles, nunca a ~11 px en compacto. */
+.dashboard-lienzo.compacto .resumen-grafico{font-size:.79em;
+  line-height:1.22;max-height:3.7em;overflow:auto}
+/* En tarjeta ancha el top 10 va en 3 columnas para que
+   las 10 nombradas y «Otros» quepan sin scroll interno. */
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas{
+  grid-template-columns:1fr 1fr 1fr}
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas .desglose-fila{
+  grid-template-columns:minmax(4.6rem,44%) 1fr auto;gap:.35rem}
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas .desglose-pista{
+  height:8px}
+.dashboard-lienzo .resumen-grafico{font-size:.86em}/* Guía ancha y baja sobre el contexto; minimizada es una
+   pastilla opaca sobre el contexto {padding:.5rem .75rem}
+
+/* Resumen del gráfico entero, sin tope de alto ni scroll
+   interno que lo corte a media frase; encoge la lista/gráfico. */
+.dashboard-lienzo .resumen-grafico,
+.dashboard-lienzo.compacto .resumen-grafico{
+  max-height:none;overflow:visible}
+.dashboard-lienzo .desglose-lista{min-height:0}
+/* Traer es menú de acciones proporcionado y anclado a su
+   botón; el select destino no impone su ancho de contenido. */
+#menu-dashboard-traer{width:min(340px,calc(100vw - 16px));
+  min-width:0;max-width:min(340px,calc(100vw - 16px))}
+#menu-dashboard-traer label{min-width:0;width:100%}
+#menu-dashboard-traer select{width:100%;min-width:0;max-width:100%}
+#menu-dashboard-editar{width:min(340px,calc(100vw - 16px));
+  min-width:0;max-width:min(340px,calc(100vw - 16px))}/* Botones de la guía en dos filas como mucho (la propuesta
+   elegida ancho completo) {display:grid;
+  grid-template-columns:repeat(3,1fr);gap:.4rem}
+
+/* ===== · estado filtros/recálculo ===== */
+/* Chip ámbar: ámbar oscuro var(--kaifer-warning) sobre
+   crema var(--kaifer-warning-bg) = 6,30:1; texto «Filtro activo», no
+   solo color; × con objetivo de 24×24 px (WCAG 2.5.8). */
+.chip-cruce{display:inline-flex;gap:.35rem;align-items:center;
+  background:var(--kaifer-warning-bg);color:var(--kaifer-warning);border:2px solid var(--kaifer-accent);
+  border-radius:999px;padding:.15rem .35rem .15rem .8rem;
+  font-weight:600}
+.chip-cruce-quitar{min-width:24px;min-height:24px;padding:0 .3rem;
+  border:0;border-radius:999px;background:transparent;color:var(--kaifer-warning);
+  font-size:1.05rem;font-weight:800;line-height:1;cursor:pointer}
+.chip-cruce-quitar:hover{background:var(--kaifer-warning)}
+.chip-cruce-quitar:focus-visible{outline:3px solid var(--kaifer-warning);
+  outline-offset:1px}
+/* El mensaje del dashboard flota sobre el lienzo: aparecer un
+   error no desplaza las piezas ni la nota. */
+#mensaje-informes.exito,#mensaje-informes.fallo,
+#mensaje-informes.aviso-msg{position:fixed;left:50%;bottom:1rem;
+  transform:translateX(-50%);z-index:60;margin:0;
+  width:max-content;max-width:min(92vw,44rem);
+  box-shadow:0 .5rem 1.5rem var(--sombra)}
+
+/* Elegido fuerte con borde ámbar y resto atenuado sin
+   desaparecer; el texto y aria-pressed lo dicen también. */
+.fila-con-filas{display:flex;align-items:center;gap:.3rem}
+.fila-con-filas>.desglose-fila,.fila-con-filas>.anillo-fila{
+  flex:1 1 auto;min-width:0}
+.fila-con-filas.cruce-elegida,.mapa-fila.cruce-elegida{
+  outline:2px solid var(--kaifer-accent);outline-offset:-2px;border-radius:.35rem;
+  background:var(--kaifer-warning-bg);color:var(--kaifer-warning)}
+.fila-con-filas.cruce-atenuada,.mapa-fila.cruce-atenuada{opacity:.45}
+.fila-con-filas.cruce-atenuada:focus-within,
+.mapa-fila.cruce-atenuada:focus-within{opacity:1}
+/* «Otros» del top 10 es botón que filtra el resto agrupado y
+   entra en como una fila más:
+   atenuada con otra elegida, ámbar cuando es la elegida. */
+button.desglose-otros{cursor:pointer;border:0;border-radius:.35rem;
+  background:transparent;color:inherit;font:inherit;text-align:left;
+  flex:1 1 auto;min-width:0}
+button.desglose-otros:hover{
+  background:color-mix(in srgb,var(--flujo) 12%,transparent)}
+.desglose-otros.cruce-atenuada{opacity:.45}
+.desglose-otros.cruce-elegida{outline:2px solid var(--kaifer-accent);
+  outline-offset:-2px;border-radius:.35rem;
+  background:var(--kaifer-warning-bg);color:var(--kaifer-warning)}
+.boton-filas{min-height:32px;padding:.15rem .5rem;font-size:.85em;
+  flex:0 0 auto}
+/* Chip en la barra sin alto nuevo: con chip, la barra se
+   compacta y sigue en una fila a 1366; el lienzo no baja. */
+.dashboard-filtros.con-chip{gap:.15rem .25rem;font-size:.84rem;
+  flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.dashboard-filtros.con-chip [data-filtro-panel]{
+  width:7.4rem;min-width:7.4rem}
+.dashboard-filtros.con-chip [data-comparar-modo]{
+  width:6.6rem;min-width:6.6rem;max-width:6.6rem}
+.dashboard-filtros.con-chip .filtro-rango input{width:2.3rem}
+.dashboard-filtros.con-chip .comparar-dashboard{margin-left:0}
+.dashboard-filtros.con-chip .chip-cruce{white-space:nowrap;
+  padding:.1rem .3rem .1rem .6rem}
+/* Teclado del gráfico: visible solo al recibir el foco, sin
+   robar alto en reposo; objetivos de 44 px al aparecer. */
+.cruce-teclado{height:0;overflow:hidden}
+.cruce-teclado:focus-within{height:auto;overflow:visible;
+  display:flex;flex-wrap:wrap;gap:.3rem;padding:.3rem 0}
+.cruce-teclado-opcion{display:inline-flex;gap:.2rem;align-items:center}
+.cruce-teclado .boton{min-height:44px}
+/* Detalle flotante opaco grande, pedido por la persona. */
+#dialogo-detalle-cifra{width:min(920px,94vw);
+  max-height:min(88vh,760px);overflow:auto}
+#dialogo-detalle-cifra .tabla-envoltura{max-height:46vh;overflow:auto}
+/* Ventana flotante «Exportar esta vista
+   como documento». Opaca, con variables de tema (claro/oscuro) y
+   sin scroll horizontal a 320: opciones en tarjetas, incluye y
+   confirmaciones en llano, trabajando/cancelable. añade el
+   lenguaje de compartir y el nombre de archivo previsto, sin
+   esencia visual nueva. */
+#dialogo-exportar-panel{width:min(750px,94vw);
+  max-height:min(90vh,820px);overflow:auto;
+  background:var(--superficie);color:var(--tinta);
+  border:2px solid var(--flujo);border-radius:var(--radio);
+  box-shadow:0 18px 50px rgb(0 0 0 / .35);padding:1.2rem 1.3rem}
+#dialogo-exportar-panel h2{margin:.1rem 0 .4rem;font-size:1.3rem}
+.exportar-opciones{display:grid;gap:.55rem;margin:.7rem 0;border:0;
+  padding:0;min-width:0}
+.exportar-opciones legend{font-weight:700;margin-bottom:.35rem}
+.exportar-opcion{display:flex;gap:.6rem;align-items:flex-start;
+  border:1.5px solid var(--linea);border-radius:var(--radio);
+  padding:.65rem .8rem;background:var(--lienzo);cursor:pointer;
+  min-height:44px;box-sizing:border-box}
+.exportar-opcion:has(input:checked){border-color:var(--flujo);
+  outline:2px solid var(--flujo);outline-offset:-2px}
+.exportar-opcion.no-disponible{opacity:.72;cursor:not-allowed}
+.exportar-opcion input{margin-top:.25rem;flex:0 0 auto}
+.exportar-opcion b{display:block}
+.exportar-opcion span{color:var(--tinta-suave,var(--tinta));
+  font-size:.92em}
+.exportar-incluye{border:1.5px solid var(--linea);
+  border-radius:var(--radio);padding:.65rem .8rem;margin:.6rem 0;
+  background:var(--lienzo)}
+.exportar-incluye h3{margin:.1rem 0 .35rem;font-size:1rem}
+.exportar-incluye ul{margin:.2rem 0 .2rem 1.1rem;padding:0}
+.exportar-aviso{border:2px solid var(--aviso);
+  border-radius:var(--radio);padding:.65rem .8rem;margin:.6rem 0}
+.exportar-error{border:2px solid var(--error-borde,var(--kaifer-danger));
+  border-radius:var(--radio);padding:.65rem .8rem;margin:.6rem 0;
+  font-weight:600}
+.exportar-confirmar{display:flex;gap:.55rem;align-items:flex-start;
+  margin:.55rem 0;min-height:44px;cursor:pointer}
+.exportar-confirmar input{margin-top:.2rem;flex:0 0 auto}
+#dialogo-exportar-panel .campo-titulo{display:grid;gap:.3rem;
+  font-weight:600;margin:.6rem 0}
+#dialogo-exportar-panel .campo-titulo input{width:100%;
+  box-sizing:border-box;min-height:44px}
+.exportar-estado{font-weight:600;margin:.6rem 0}
+.exportar-nombre-previsto{margin:.1rem 0 .6rem;overflow-wrap:anywhere}
+.exportar-nombre-previsto code{font-weight:700}
+/* El pie de la ventana (estado trabajando, error y botones) se
+   queda a la vista aunque el «qué incluye» desplace: cancelar no
+   puede quedar bajo el scroll. */
+.exportar-pie{position:sticky;bottom:-1.2rem;
+  background:var(--superficie);padding:.5rem 0 1.2rem;
+  margin-top:.4rem;border-top:1.5px solid var(--linea)}
+@media (min-width:640px){
+  .exportar-opciones{grid-template-columns:1fr 1fr}
+  .exportar-opciones legend{grid-column:1/-1}
+  .exportar-incluye{font-size:.94em;line-height:1.38}
+}
+@media (max-width:480px){
+  #dialogo-exportar-panel{padding:.9rem .8rem}
+  #dialogo-exportar-panel .fila-botones .boton{flex:1 1 auto}
+}
+
+/* Editor flotante «Avisarme cuando…».
+   Opaco, frase por piezas subrayadas como la muestra, propuesta y
+   dónde avisar en filas llanas; variables de tema (claro/oscuro)
+   y sin scroll horizontal a 320. El centro de avisos es: aquí
+   no se finge ningún botón de centro. */
+#dialogo-aviso-editor{width:min(680px,94vw);
+  max-height:min(92vh,860px);overflow:auto;
+  background:var(--superficie);color:var(--tinta);
+  border:2px solid var(--flujo);border-radius:var(--radio);
+  box-shadow:0 18px 50px rgb(0 0 0 / .35);padding:1.1rem 1.2rem;
+  box-sizing:border-box}
+#dialogo-aviso-editor h2{margin:.1rem 0 .4rem;font-size:1.3rem}
+#dialogo-aviso-editor h3{margin:.9rem 0 .35rem;font-size:1rem}
+.aviso-frase{font-size:1.12rem;line-height:2.1;margin:.5rem 0;
+  overflow-wrap:anywhere}
+.aviso-frase select,.aviso-frase input{font:inherit;font-weight:700;
+  background:var(--lienzo);color:var(--tinta);
+  border:0;border-bottom:3px solid var(--flujo);border-radius:4px;
+  padding:.15rem .35rem;min-height:44px;max-width:100%;
+  box-sizing:border-box}
+.aviso-frase input[type="number"]{width:7.5rem}
+.aviso-frase input[type="text"]{width:min(14rem,80vw)}
+.aviso-fila{display:flex;flex-wrap:wrap;gap:.5rem 1rem;
+  align-items:center;margin:.45rem 0}
+.aviso-fila label{display:inline-flex;gap:.4rem;align-items:center;
+  min-height:44px;cursor:pointer}
+.aviso-fila input[type="time"],.aviso-fila select{
+  min-height:44px;font:inherit;background:var(--lienzo);
+  color:var(--tinta);border:1.5px solid var(--linea);
+  border-radius:6px;padding:.2rem .4rem;box-sizing:border-box}
+.aviso-editor-caja{border:1.5px solid var(--linea);
+  border-radius:var(--radio);padding:.65rem .8rem;margin:.6rem 0;
+  background:var(--lienzo);color:var(--tinta);overflow-wrap:anywhere}
+.aviso-editor-caja p{margin:.25rem 0}
+.aviso-error{border:2px solid var(--error-borde,var(--kaifer-danger));
+  border-radius:var(--radio);padding:.65rem .8rem;margin:.6rem 0;
+  font-weight:600;overflow-wrap:anywhere}
+.aviso-resultado{border:2px solid var(--flujo);
+  border-radius:var(--radio);padding:.65rem .8rem;margin:.6rem 0;
+  font-weight:600;overflow-wrap:anywhere}
+.aviso-reglas{list-style:none;margin:.3rem 0;padding:0;
+  display:grid;gap:.5rem}
+.aviso-reglas li{border:1.5px solid var(--linea);
+  border-radius:var(--radio);padding:.6rem .75rem;
+  background:var(--lienzo);overflow-wrap:anywhere}
+.aviso-reglas .fila-botones{margin-top:.45rem;flex-wrap:wrap}
+.aviso-estado{font-weight:700}
+.aviso-campo-error{color:var(--error-borde,var(--kaifer-danger));
+  font-weight:700;margin:.2rem 0}
+#dialogo-aviso-editor [aria-invalid="true"]{
+  outline:3px solid var(--error-borde,var(--kaifer-danger));outline-offset:1px}
+#dialogo-aviso-editor details{margin:.6rem 0}
+#dialogo-aviso-editor summary{cursor:pointer;min-height:44px;
+  display:flex;align-items:center;font-weight:600}
+/* Entrada «Avisarme cuando…» en la cabecera de la pieza, en
+   flujo y sin tapar la cifra; en edición manda Modificar. */
+.dashboard-lienzo .pieza-dashboard .pieza-cabecera .boton-aviso,
+.capitulo-historia .pieza-dashboard .pieza-cabecera .boton-aviso{
+  position:static;flex:0 0 auto;min-height:36px;
+  padding:.2rem .5rem;font-size:.84rem;font-weight:600}
+.dashboard-lienzo.editando .pieza-dashboard .boton-aviso{display:none}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-aviso{
+  min-height:30px;padding:.1rem .38rem;font-size:.76rem}
+.aviso-creado-nota{border:1.5px solid var(--flujo);
+  border-radius:var(--radio);padding:.45rem .6rem;margin:.3rem 0;
+  font-weight:600;overflow-wrap:anywhere}
+.aviso-pie{position:sticky;bottom:-1.1rem;
+  background:var(--superficie);padding:.5rem 0 1.1rem;
+  margin-top:.4rem;border-top:1.5px solid var(--linea)}
+@media (max-width:480px){
+  #dialogo-aviso-editor{padding:.9rem .8rem}
+  .aviso-frase{font-size:1.02rem;line-height:2}
+  #dialogo-aviso-editor .fila-botones .boton{flex:1 1 auto}
+}
+/* Centro de avisos con
+   tarjetas semáforo en bandas como la muestra, chip en la barra
+   con cuenta verdadera y «Avisos que vigilas». Opaco, variables
+   de tema (claro/oscuro) y sin scroll horizontal a 320. El
+   tarjeta de resumen diario de lo menor, silencio del
+   proyecto e histórico y registro con retención. */
+.chip-avisos{font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.chip-avisos.nivel-verde{background:var(--ok-fondo);color:var(--ok)}
+.chip-avisos.nivel-ambar{background:var(--aviso-fondo);color:var(--aviso-texto,var(--aviso))}
+.chip-avisos.nivel-rojo{background:var(--error-fondo);color:var(--error)}
+#dialogo-centro-avisos{width:min(760px,94vw);
+  max-height:min(92vh,900px);overflow:auto;
+  background:var(--superficie);color:var(--tinta);
+  border:2px solid var(--flujo);border-radius:var(--radio);
+  box-shadow:0 18px 50px rgb(0 0 0 / .35);padding:1.1rem 1.2rem;
+  box-sizing:border-box}
+#dialogo-centro-avisos h2{margin:.1rem 0 .4rem;font-size:1.3rem}
+#dialogo-centro-avisos h3{margin:1rem 0 .4rem;font-size:1rem}
+.centro-aviso-tarjeta{border:2px solid var(--linea);
+  border-radius:var(--radio);padding:.75rem .9rem;margin:.6rem 0;
+  background:var(--lienzo);color:var(--tinta);overflow-wrap:anywhere}
+.centro-aviso-tarjeta.nivel-rojo{border-color:var(--error-borde,var(--kaifer-danger));
+  background:var(--error-fondo)}
+.centro-aviso-tarjeta.nivel-ambar{border-color:var(--aviso);
+  background:var(--aviso-fondo)}
+.centro-aviso-tarjeta.nivel-verde{border-color:var(--ok);
+  background:var(--ok-fondo)}
+.centro-aviso-tarjeta p{margin:.3rem 0}
+.centro-aviso-cabecera{display:flex;flex-wrap:wrap;gap:.4rem .8rem;
+  align-items:baseline}
+.centro-aviso-cabecera strong{font-size:1.05rem}
+.centro-aviso-nivel{font-weight:800}
+.centro-aviso-tarjeta .fila-botones{margin-top:.5rem;flex-wrap:wrap}
+.centro-resumen h4{margin:.7rem 0 .25rem;font-size:.95rem}
+.centro-resumen ul{margin:.2rem 0 .4rem;padding-left:1.2rem}
+.centro-resumen li{margin:.2rem 0;overflow-wrap:anywhere}
+#dialogo-centro-avisos .aviso-fila{display:flex;flex-wrap:wrap;
+  gap:.5rem 1rem;align-items:center;margin:.5rem 0}
+#dialogo-centro-avisos input[type="time"]{max-width:100%}
+.centro-historico-lista{list-style:none;margin:.4rem 0;padding:0}
+.centro-historico-lista li{border:1.5px solid var(--linea);
+  border-radius:var(--radio);padding:.6rem .8rem;margin:.45rem 0;
+  background:var(--lienzo);color:var(--tinta);
+  overflow-wrap:anywhere}
+.centro-historico-lista li:focus-visible{outline:3px solid var(--flujo);
+  outline-offset:2px}
+.centro-historico-lista p{margin:.25rem 0}
+.centro-historico [aria-pressed="true"]{font-weight:800;
+  border-color:var(--flujo)}
+.centro-aviso-vacia{border:1.5px dashed var(--linea);
+  border-radius:var(--radio);padding:.8rem .9rem;margin:.6rem 0;
+  overflow-wrap:anywhere}
+.dashboard-ver-aviso{display:flex;flex-wrap:wrap;gap:.5rem 1rem;
+  align-items:center;border:2px solid var(--flujo);
+  border-radius:var(--radio);padding:.55rem .8rem;margin:.35rem 0;
+  background:var(--superficie);color:var(--tinta);
+  overflow-wrap:anywhere}
+.dashboard-ver-aviso[hidden]{display:none}
+@media (max-width:480px){
+  #dialogo-centro-avisos{padding:.9rem .8rem}
+  #dialogo-centro-avisos .fila-botones .boton{flex:1 1 auto}
+  /* A 320 el pie no flota sobre el centro: con el
+     resultado largo, el pie pegajoso tapaba la declaración
+     inicial. Va en el flujo, al final del diálogo. */
+  #dialogo-centro-avisos .aviso-pie{position:static}
+}
+/* Mini-tendencia y «Antes» entero junto al delta. */
+.mini-tendencia{display:inline-flex;vertical-align:middle;
+  margin:.1rem 0}
+.mini-tendencia svg polyline{fill:none;stroke:var(--flujo);
+  stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mini-tendencia svg circle{fill:var(--flujo)}
+.comparacion-antes{font-weight:600;white-space:nowrap}
+.comparacion-palabra{font-weight:700}
+/* ===== · entera ===== */
+/* El aviso «De la vez anterior» flota opaco abajo, como el
+   banner de error: aparecer al recargar no crece la barra
+   (44→122/127 px, óvalo de 353 px con chip) ni desplaza el
+   lienzo; el texto envuelve entero y «Entendido» lo cierra.
+   Misma pastilla de aviso, sin esencia visual nueva. */
+.dashboard-filtros .aviso-filtros-persistidos{
+  position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);
+  z-index:59;width:max-content;max-width:min(94vw,62rem);
+  flex-wrap:wrap;border-radius:1rem;padding:.45rem .7rem;
+  box-shadow:0 .5rem 1.5rem var(--sombra);line-height:1.25}
+.aviso-filtros-persistidos .aviso-filtros-texto{
+  flex:1 1 16rem;min-width:min(16rem,100%);white-space:normal;
+  overflow-wrap:anywhere}
+/* Con chip, aviso o comparar con campo extra (objetivo
+   u otra categoría) la barra se compacta y sigue en una fila a
+   1366 sin scroll horizontal; la nota de comparar envuelve en
+   su hueco en vez de truncarse. En estrecho envuelve a otra
+   fila: texto entero antes que altura. */
+.dashboard-filtros.con-chip,.dashboard-filtros.con-aviso,
+.dashboard-filtros.con-comparar-extra{
+  flex-wrap:wrap;overflow:visible;gap:.15rem .3rem;font-size:.8rem}
+.dashboard-filtros.con-chip [data-filtro-panel],
+.dashboard-filtros.con-aviso [data-filtro-panel],
+.dashboard-filtros.con-comparar-extra [data-filtro-panel]{
+  width:7.4rem;min-width:7.4rem}
+.dashboard-filtros.con-chip [data-comparar-modo],
+.dashboard-filtros.con-aviso [data-comparar-modo],
+.dashboard-filtros.con-comparar-extra [data-comparar-modo]{
+  width:7.6rem;min-width:7.6rem;max-width:7.6rem}
+.dashboard-filtros.con-chip .filtro-rango input,
+.dashboard-filtros.con-aviso .filtro-rango input,
+.dashboard-filtros.con-comparar-extra .filtro-rango input{
+  width:2.5rem}
+.dashboard-filtros.con-comparar-extra [data-comparar-objetivo]{
+  width:4.6rem}
+.dashboard-filtros.con-comparar-extra [data-comparar-categoria]{
+  max-width:6rem}
+.dashboard-filtros .comparar-dashboard{
+  flex:1 1 15rem;min-width:0;flex-wrap:wrap;margin-left:0}
+.dashboard-filtros .comparar-ayuda{
+  flex:1 1 7.5rem;min-width:0;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.2}
+/* En el equivalente de teclado de barras, dispersión y
+   tendencia: elegida ámbar, resto atenuado (foco lo devuelve),
+   y la tira en una fila desplazable para no aplastar el
+   gráfico ECharts al recibir el foco. (2.4.11): la tira
+   se acota a su pieza y recorta en horizontal; sin acotar, el
+   botón enfocado de mitad de tira («jun 2025») se salía de la
+   pieza y quedaba tapado por la vecina. */
+.cruce-teclado:focus-within{flex-wrap:nowrap;overflow-x:auto;
+  overflow-y:hidden;max-width:100%;width:100%;min-width:0;
+  box-sizing:border-box;scrollbar-width:thin;
+  padding:.25rem .1rem;scroll-padding-inline:7rem}
+.cruce-teclado-opcion{flex:0 0 auto;border-radius:.45rem;
+  padding:.12rem}
+.cruce-teclado-opcion.cruce-elegida{
+  outline:2px solid var(--kaifer-accent);outline-offset:-2px;
+  background:var(--kaifer-warning-bg);color:var(--kaifer-warning)}
+.cruce-teclado-opcion.cruce-atenuada{opacity:.45}
+.cruce-teclado-opcion.cruce-atenuada:focus-within{opacity:1}
+/* La pieza con el foco se pone sobre la vecina;
+   sin esto el chip «jun 2025» de la tira quedaba bajo la pieza
+   del mapa aunque la tira ya se recortaba a su hueco. */
+.dashboard-lienzo .grid-stack-item:focus-within{z-index:40}
+/* A 320 px el chip de alerta de la
+   cabecera y «Avisarme cuando…» se salían de la pantalla con el
+   texto cortado; a 720 los botones del mapa se estrechaban en
+   vertical. Envuelven dentro de su hueco, sin rediseñar la
+   pieza ni tocar las capas translúcidas. */
+@media (max-width:760px){
+  .dashboard-contexto .chip-alerta{white-space:normal;
+    overflow-wrap:anywhere;flex:0 1 auto;max-width:100%}
+  .dashboard-contexto #dashboard-contexto-texto{min-width:0;
+    max-width:100%}
+  .dashboard-lienzo .pieza-dashboard .pieza-cabecera .boton-aviso,
+  .dashboard-lienzo .pieza-dashboard .pieza-cabecera .boton-procedencia{
+    flex:0 1 auto;max-width:100%;white-space:normal;
+    overflow-wrap:anywhere}
+  .dashboard-lienzo .mapa-envoltura{grid-template-columns:minmax(0,1fr);
+    height:auto;flex:1 1 auto}
+  .dashboard-lienzo .desglose-fila.mapa-fila{
+    grid-template-columns:minmax(0,1fr) auto auto;height:auto;
+    min-height:42px;overflow:visible;flex:0 0 auto}
+  .mapa-fila .boton{min-width:44px;white-space:nowrap}
+  .desglose-lista.mapa-tabla{min-width:0;max-width:100%}
+  .dashboard-lienzo .grid-stack-item{max-width:100%}
+  .dashboard-lienzo .pieza-dashboard{max-width:100%}
+}
+
+/* El panel de categorías flota sobre las tarjetas. Sin capa
+   propia en el contexto, las tarjetas GridStack (transformadas y
+   posteriores en el DOM) pintaban encima y se quedaban el clic de
+   la casilla. La pieza destacada por la guía va a 85; guía (90) y
+   desplegables (92) siguen por encima del contexto. */
+.dashboard-contexto{position:relative;z-index:88}
+.filtro-categoria-panel{z-index:89}
+/* El aviso de rango flota opaco abajo, misma familia que el
+   banner de error y «De la vez anterior»: aparecer no crece la
+   barra ni baja el lienzo. Texto entero, role=alert intacto. */
+.dashboard-filtros .filtro-rango-error{position:fixed;left:50%;
+  bottom:1rem;transform:translateX(-50%);z-index:61;
+  width:max-content;max-width:min(94vw,46rem);white-space:normal;
+  background:var(--aviso-fondo);color:var(--aviso-texto);
+  border:1px solid var(--aviso-borde);border-radius:1rem;
+  padding:.45rem .8rem;box-shadow:0 .5rem 1.5rem var(--sombra);
+  line-height:1.3;text-align:center}
+/* Con chip/aviso/comparar-extra la barra sigue en una fila a
+   1366 sin truncar: los anchos salen del texto entero de cada
+   control (periodo «Último (frente al anterior)», comparar
+   «periodo anterior», rango con cifras reales) y el sitio se
+   recupera de huecos y rellenos de la propia barra compacta,
+   no recortando textos. Chip intacto. */
+.dashboard-filtros.con-chip,.dashboard-filtros.con-aviso,
+.dashboard-filtros.con-comparar-extra{
+  gap:.15rem .12rem;font-size:.78rem}
+.dashboard-filtros.con-chip [data-filtro-panel],
+.dashboard-filtros.con-aviso [data-filtro-panel],
+.dashboard-filtros.con-comparar-extra [data-filtro-panel]{
+  width:13.4rem;min-width:13.4rem;max-width:13.4rem}
+/* Sin chip ni aviso tambien entero: «Todo (sin comparacion)»
+   se cortaba a «Todo (sin cor» por el tope antiguo de 8.3rem. */
+.dashboard-filtros [data-filtro-panel]{
+  width:13.4rem;min-width:12.5rem!important;
+  max-width:14rem!important}
+.dashboard-filtros.con-chip [data-comparar-modo],
+.dashboard-filtros.con-aviso [data-comparar-modo],
+.dashboard-filtros.con-comparar-extra [data-comparar-modo]{
+  width:9.6rem;min-width:9.6rem;max-width:9.6rem}
+.dashboard-filtros.con-chip .filtro-rango input,
+.dashboard-filtros.con-aviso .filtro-rango input,
+.dashboard-filtros.con-comparar-extra .filtro-rango input{
+  width:3.6rem}
+.dashboard-filtros.con-chip select,.dashboard-filtros.con-aviso select,
+.dashboard-filtros.con-comparar-extra select{
+  padding:.3rem 1.45rem .3rem .5rem}
+.dashboard-filtros.con-chip .boton,.dashboard-filtros.con-aviso .boton,
+.dashboard-filtros.con-comparar-extra .boton{
+  padding:.35rem .35rem}
+.dashboard-filtros.con-chip .filtro-categoria-boton,
+.dashboard-filtros.con-aviso .filtro-categoria-boton,
+.dashboard-filtros.con-comparar-extra .filtro-categoria-boton{
+  padding:.35rem .35rem}
+.dashboard-filtros.con-chip .filtro-rango,
+.dashboard-filtros.con-chip .comparar-dashboard,
+.dashboard-filtros.con-aviso .filtro-rango,
+.dashboard-filtros.con-aviso .comparar-dashboard,
+.dashboard-filtros.con-comparar-extra .filtro-rango,
+.dashboard-filtros.con-comparar-extra .comparar-dashboard{
+  gap:.12rem}
+.dashboard-contexto:has(.dashboard-filtros.con-chip),
+.dashboard-contexto:has(.dashboard-filtros.con-aviso),
+.dashboard-contexto:has(.dashboard-filtros.con-comparar-extra){
+  padding-left:.3rem;padding-right:.3rem}
+.dashboard-filtros.con-chip .chip-cruce{
+  padding:.1rem .25rem .1rem .5rem;gap:.25rem}
+/* En la barra compacta la palabra «Filtros» cede su sitio a los
+   controles (chip + «Sin filtrar» + comparar no cabían enteros):
+   sigue en el árbol de accesibilidad, solo deja de verse ahí. */
+.dashboard-filtros.con-chip>strong,.dashboard-filtros.con-aviso>strong,
+.dashboard-filtros.con-comparar-extra>strong{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap}
+.dashboard-filtros.con-chip .comparar-dashboard,
+.dashboard-filtros.con-aviso .comparar-dashboard,
+.dashboard-filtros.con-comparar-extra .comparar-dashboard{
+  flex:1 1 auto}
+
+/* Opción elegida: comparar en ventana flotante opaca. La barra
+   guarda el botón-resumen en una fila; el detalle editable flota
+   sobre las piezas (contexto 88, ventana 89 como el panel de
+   categorías, guía 90 encima) sin bajar el lienzo. */
+.comparar-dashboard{position:relative}
+.comparar-resumen{white-space:nowrap}
+.comparar-ventana{position:absolute;right:0;top:calc(100% + .4rem);
+  z-index:89;width:min(92vw,380px);display:grid;gap:.7rem;
+  background:var(--superficie);backdrop-filter:none;
+  -webkit-backdrop-filter:none;border:1px solid var(--linea);
+  border-radius:var(--radio);box-shadow:0 18px 44px rgb(0 0 0 / .25);
+  padding:1rem;text-align:left}
+.comparar-ventana[hidden]{display:none}
+.comparar-ventana-titulo{font-size:1.05rem}
+.comparar-ventana label{display:grid;gap:.3rem;font-weight:600}
+.dashboard-filtros .comparar-ventana select,
+.dashboard-filtros .comparar-ventana input,
+.dashboard-filtros.con-chip .comparar-ventana [data-comparar-modo],
+.dashboard-filtros.con-comparar-extra .comparar-ventana [data-comparar-modo],
+.dashboard-filtros.con-comparar-extra .comparar-ventana [data-comparar-objetivo],
+.dashboard-filtros.con-comparar-extra .comparar-ventana [data-comparar-categoria]{
+  width:100%;min-width:0;max-width:none;box-sizing:border-box}
+.comparar-ventana .comparar-ayuda{white-space:normal;max-width:none}
+.comparar-ventana-botones{display:flex;justify-content:flex-end;gap:.5rem}
+
+/* Objetivo inválido en llano dentro de la ventana de comparar,
+   además del borde y el anuncio. */
+.comparar-ventana .comparar-error{color:var(--peligro,var(--kaifer-danger));
+  font-weight:600;line-height:1.35}
+.dashboard-filtros .comparar-ventana input[aria-invalid="true"]{
+  border:2px solid var(--peligro,var(--kaifer-danger))}
+
+/* en barras/top 10 a ancho completo las filas van en 3
+   columnas, pero la fila pedía width:100% y además su botón
+   «Filas»: cada celda desbordaba sobre la siguiente, la lista
+   tenía scroll horizontal interno y «Filas» tapaba las etiquetas
+   (Zona-2, CLI-02…). La fila encoge dentro de su celda
+   (minmax(0,1fr) y width:auto, el flex manda), la etiqueta
+   recorta con «…» si no cabe y «Filas» queda en su hueco. */
+.fila-con-filas{min-width:0}
+.dashboard-lienzo .desglose-lista .fila-con-filas>.desglose-fila{
+  flex:1 1 auto}
+.fila-con-filas>.desglose-fila,.fila-con-filas>.anillo-fila,
+.fila-con-filas>button.desglose-otros{width:auto;min-width:0}
+.dashboard-lienzo .desglose-lista{overflow-x:hidden}
+.dashboard-lienzo .desglose-lista.dos-columnas{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas{
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas .desglose-fila{
+  grid-template-columns:minmax(0,44%) minmax(0,1fr) auto}
+
+
+/* Con otra categoría puesta,
+   la nota larga de alcance del detalle competía por ancho en la
+   fila de herramientas (columna de ~153 px, ~14 líneas) y la
+   tabla de la pieza, único hijo flexible, quedaba aplastada a
+   ~3 px visibles. La nota larga baja a su propia fila a ancho
+   completo (2-3 líneas, entera y legible) y la tabla recupera
+   el alto; la nota corta no cambia. El alto máximo con scroll
+   propio es solo guardia ante textos aún mayores: nunca vuelve
+   a aplastar la tabla. */
+.dashboard-lienzo .detalle-herramientas:has(.resumen-detalle-largo){
+  flex-wrap:wrap}
+.dashboard-lienzo .detalle-herramientas .resumen-detalle-largo{
+  /* La reserva derecha de la fila (9.5rem para «De dónde sale»)
+     es de la primera fila; la nota, ya debajo, usa también ese
+     ancho y pasa de 4 a 3 líneas, devolviendo alto a la tabla. */
+  flex:0 0 calc(100% + 9.5rem);margin-right:-9.5rem;
+  max-height:5.2em;overflow:auto;line-height:1.25}
+.dashboard-lienzo .pieza-dashboard:fullscreen .resumen-detalle-largo,
+.dashboard-lienzo .pieza-dashboard.vista-ampliada .resumen-detalle-largo{
+  flex-basis:100%;margin-right:0}
+
+
+/* Con resto frente a otra
+   categoría, «Ver todas las filas (16)» sumaba una fila más a las
+   herramientas (buscador / total / ver todas / nota larga) y la
+   tabla volvía a quedar aplastada, solo cabecera. Y al buscar, el
+   total bajaba a su propia fila pegado bajo la caja del buscador,
+   semitapado por arriba (caja de línea de 13 px para la fuente).
+   Con nota larga, el total encoge dentro de la fila del buscador
+   (su texto envuelve entero en 2 líneas con alto de línea
+   legible) y «Ver todas» se queda en esa misma fila: herramientas
+   en 2 filas como en el caso elegida que ya cumplía, y la tabla
+   recupera cabecera + filas. Sin nota larga nada cambia. */
+.dashboard-lienzo .detalle-herramientas:has(.resumen-detalle-largo)
+  .total-visible{flex:1 1 0;min-width:0;line-height:1.4}
+.dashboard-lienzo .detalle-herramientas:has(.resumen-detalle-largo)
+  .pieza-detalle{flex:0 0 auto}
+.dashboard-lienzo .pieza-dashboard:fullscreen
+  .detalle-herramientas:has(.resumen-detalle-largo) .total-visible,
+.dashboard-lienzo .pieza-dashboard.vista-ampliada
+  .detalle-herramientas:has(.resumen-detalle-largo) .total-visible{
+  flex:1 1 auto}
+
+
+/* Parcial vecino orden del detalle con resto puesto: el sufijo
+   «· ordenado por importe de menor a mayor» hacía crecer el total
+   a 3 líneas (herramientas 84 → 100 px) y en primera sesión
+   (pieza 164 px) la tabla volvía a quedar aplastada a 32 px, solo
+   cabecera; buscar + ordenar sumaría otra línea más. Compactar el
+   total no garantiza nada: la raíz es que la envoltura, único hijo
+   flexible con min-height:0, pagaba todo crecimiento de las
+   herramientas sin que nadie detectara recorte. La tabla del
+   detalle gana suelo de cabecera + 1 fila entera en cualquier
+   estado de herramientas (buscar/ordenar/nota larga/primera
+   sesión); si las herramientas crecen, la pieza recorta de verdad
+   y la celda sube lo justo (ajustarCeldaLienzo, panel declarado
+   largo) en vez de aplastar la tabla o recortar nota/total, que
+   se leen enteros. Fuera de edición y de ampliada/pantalla
+   completa, donde ya sobra alto. Sin comparación o con elegida la
+   envoltura ya mide más que el suelo: nada cambia. */
+.dashboard-lienzo:not(.editando)
+  .pieza-dashboard:has(.detalle-herramientas):not(.vista-ampliada):not(:fullscreen)
+  .pieza-cuerpo>.tabla-envoltura{min-height:4rem}
+.dashboard-lienzo.compacto:not(.editando)
+  .pieza-dashboard:has(.detalle-herramientas):not(.vista-ampliada):not(:fullscreen)
+  .pieza-cuerpo>.tabla-envoltura{min-height:3.125rem}
+
+
+/* En la ventana Comparar, modo «periodo anterior» sin
+   chip en la barra, el select de modo medía 126 px y se leía
+   «periodo ante» truncado; con chip u objetivo/categoría medía
+   346 px entero. Causa: las capas históricas de la barra (cuando
+   comparar vivía en ella) fijan [data-comparar-modo] con
+   especificidad 0-3-0 (max-width:7.9rem sin chip; 9.6rem con
+   chip/aviso/extra) y la regla de la ventana C solo tenía 0-2-1: perdía en el estado ordinario y solo
+   ganaba donde había selector reforzado con-chip/con-extra (0-4-0).
+   Con aviso sin chip ni extra quedaba a 9.6rem, también truncado.
+   Los controles de la ventana mandan ahora en todo estado de la
+   barra (0-3-1 gana al 0-3-0 de barra): misma declaración que la
+   ventana ya pretendía, select de modo entero a 346 px a 1366.
+   La ventana sigue min(92vw,380px) opaca y absoluta (capas translúcidas):
+   la barra no cambia de fila ni el lienzo se desplaza, y fuera de
+   la ventana las reglas de barra siguen mandando igual. */
+.dashboard-contexto .dashboard-filtros .comparar-ventana select,
+.dashboard-contexto .dashboard-filtros .comparar-ventana input{
+  width:100%;min-width:0;max-width:none;box-sizing:border-box}
+
+/*El valor del chip va en <strong> dentro del
+   contexto y.dashboard-contexto strong lo pintaba con
+   var(-titulo): en tema oscuro casi blanco sobre el
+   crema var(--kaifer-warning-bg) del chip, «provincia =» sin «Sevilla» visible.
+   El valor hereda el marrón var(--kaifer-warning) del chip en claro y oscuro
+   (misma especificidad, gana por ir después). La fila elegida
+    comparte fondo crema y texto: su strong también hereda. */
+.chip-cruce strong,.cruce-elegida strong{color:inherit}
+
+/* ===== · =====
+   Solo lo mínimo que impide AA; capas translúcidas intactas. */
+html{scroll-padding-top:5.5rem;scroll-padding-bottom:7rem}
+/* título/resumen de error con foco programático se ve. */
+[tabindex="-1"]:focus{outline:3px solid var(--flujo);
+  outline-offset:2px}
+dialog h2[tabindex="-1"]:focus{outline:3px solid var(--flujo);
+  outline-offset:2px}
+/* «Salir» de pantalla completa fijo a la ventana, nunca
+   fuera del viewport por el scroll interno de la pieza. */
+.pieza-dashboard:fullscreen .boton-salir-completa,
+.pieza-dashboard.vista-ampliada .boton-salir-completa{
+  position:fixed;top:1rem;right:1rem;z-index:96;min-height:44px}
+/* P.3/9: las migas del mapa («España») en flujo, nunca absolutas
+   sobre el aviso de fuente tarde.*/
+.dashboard-lienzo .mapa-migas,.dashboard-lienzo.compacto .mapa-migas{
+  position:static;flex-wrap:wrap;margin:.15rem 0}
+.pieza-dashboard .aviso-fuente-tarde{position:relative;z-index:1}
+/* objetivos ≥24 px con separación también en compacto y
+   en pieza estrecha; principales de la barra a 44 px. */
+.dashboard-lienzo .mapa-fila .boton,
+.dashboard-lienzo .mapa-migas .boton,
+.dashboard-lienzo.compacto .mapa-fila .boton,
+.dashboard-lienzo.compacto .mapa-migas .boton{
+  min-width:24px;min-height:24px}
+.dashboard-lienzo .mapa-fila{gap:.35rem}
+.dashboard-lienzo .orden-detalle{min-width:24px;min-height:24px;
+  padding:.15rem .3rem}
+.dashboard-lienzo .buscador-detalle input{min-height:36px;
+  min-width:0;width:100%;box-sizing:border-box}
+.dashboard-lienzo .anillo-fila,.dashboard-lienzo .desglose-fila,
+.dashboard-lienzo.compacto .anillo-fila,
+.dashboard-lienzo.compacto .desglose-fila{min-height:24px}
+.dashboard-lienzo .boton-cifras-exactas,
+.dashboard-lienzo.compacto .boton-cifras-exactas{min-height:24px}
+.chip-cruce-quitar{min-width:24px;min-height:24px}
+#etapa-informes .barra-dashboard .boton,
+.dashboard-barra-edicion .boton{min-height:44px;height:auto}
+.dashboard-filtros button,.dashboard-filtros select,
+.dashboard-filtros input{min-height:24px}
+/* pieza estrecha refluye en vez de cortar cifra/aviso y
+   el buscador nunca colapsa a 0×0; si aun así no cabe, la
+   pieza desplaza su propio contenido (scroll declarado por
+   su barra) sin perder acciones. */
+.pieza-dashboard{container-type:inline-size}
+@container (max-width:320px){
+  .pieza-dashboard .pieza-cabecera{flex-wrap:wrap;row-gap:.25rem}
+  .pieza-dashboard h3{white-space:normal;overflow:visible;
+    text-overflow:clip;padding-right:2.8rem;overflow-wrap:anywhere}
+  .pieza-dashboard .pieza-indicador{display:flex;flex-wrap:wrap;
+    grid-template-columns:none}
+  .pieza-dashboard .indicador-valor{font-size:1.45rem;
+    max-width:100%;overflow-wrap:anywhere}
+  .pieza-dashboard .indicador-comparacion,
+  .pieza-dashboard .indicador-nota{padding-right:0;max-width:100%}
+  .pieza-dashboard .detalle-herramientas{flex-wrap:wrap;
+    padding-right:0}
+  .pieza-dashboard .buscador-detalle{flex:1 1 100%;
+    min-width:0}
+  .pieza-dashboard .mapa-envoltura{grid-template-columns:minmax(0,1fr);
+    height:auto}
+  .pieza-dashboard .mapa-tabla{max-height:none;height:auto;
+    flex:0 0 auto}
+  .pieza-dashboard .desglose-fila.mapa-fila{height:auto;
+    min-height:42px;flex-wrap:wrap}
+  .pieza-dashboard .resumen-grafico{overflow:visible;
+    max-height:none}
+  .pieza-dashboard .fila-con-filas{flex-wrap:wrap}
+  .pieza-dashboard .boton{white-space:normal;
+    overflow-wrap:anywhere}
+}
+.dashboard-lienzo:not(.editando) .pieza-dashboard{overflow:auto;
+  scrollbar-width:thin}
+/* Error de rango entero en viewport, sin salirse por la
+   derecha al recibir el foco. */
+.dashboard-filtros .filtro-rango-error{left:1rem;right:1rem;
+  width:auto;max-width:46rem;margin-inline:auto;transform:none}
+/* P.9/10: zoom 200% y 320 px sin tapar ni cortar. */
+@media (max-width:760px){
+  nav.etapas,body:has(#etapa-informes.visible) nav.etapas{
+    flex-wrap:wrap;overflow-x:visible}
+  nav.etapas button{flex:1 1 auto;min-height:44px;
+    white-space:normal}
+  .barra-dashboard{flex-wrap:wrap;max-width:100%}
+  .barra-dashboard .chip-avisos{flex:1 1 100%;white-space:normal;
+    overflow-wrap:anywhere;text-align:left}
+  .barra-dashboard .boton{flex:0 1 auto;white-space:normal;
+    overflow-wrap:anywhere}
+  #dashboard-paneles{flex:1 1 100%;max-width:100%}
+  .dashboard-contexto{flex-wrap:wrap;white-space:normal;
+    overflow:visible}
+  .dashboard-contexto #dashboard-contexto-texto{flex-wrap:wrap;
+    overflow:visible;min-width:0;max-width:100%}
+  .dashboard-filtros{flex-wrap:wrap;max-width:100%}
+  .dashboard-filtros select{max-width:100%}
+  /* Avisos inferiores en flujo en estrecho: no tapan la última
+     línea ni el foco (antes flotaban sobre el contenido). */
+  #mensaje-informes.exito,#mensaje-informes.fallo,
+  #mensaje-informes.aviso-msg{position:static;transform:none;
+    width:auto;max-width:100%;margin:.4rem 0}
+  .dashboard-filtros .aviso-filtros-persistidos{position:static;
+    transform:none;width:auto;max-width:100%;flex:1 1 100%}
+  .dashboard-filtros .filtro-rango{display:inline-flex;
+    flex-wrap:wrap;align-items:center;gap:.3rem;max-width:100%}
+  .dashboard-filtros .filtro-rango-error{position:static;
+    transform:none;width:auto;max-width:100%;flex:1 1 100%;
+    text-align:left}
+  .desplegable-flotante{max-width:calc(100vw - 1rem)}
+}
+/* ===== · =====
+   Solo lo mínimo que impide AA; capas translúcidas intactas. */
+/* P. / P.9: el chip de avisos envuelve entero.
+   La regla de barra con ID (nowrap, alto fijo) ganaba al reflujo
+   de 320 px y el chip medía 585 px cortado en silencio.*/
+#etapa-informes .barra-dashboard .chip-avisos{
+  white-space:normal;overflow-wrap:anywhere;height:auto;
+  min-height:44px;min-width:0;max-width:100%;flex:0 1 auto;
+  text-align:left}
+@media (max-width:760px){
+  #etapa-informes .barra-dashboard .chip-avisos{flex:1 1 100%}
+}
+/* «De la vez anterior» en flujo a todo ancho: flotaba fijo
+   abajo y tapaba el detalle. Empuja el lienzo, no lo tapa. */
+.dashboard-filtros .aviso-filtros-persistidos{
+  position:static;transform:none;width:auto;max-width:100%;
+  flex:1 1 100%;box-shadow:none}/* Barra de guía minimizada en flujo {
+  position:static;transform:none;width:auto;max-width:100%;
+  margin:.35rem 0;flex-wrap:wrap;border-radius:1rem;
+  box-shadow:none}
+
+/* centro de avisos sin salto al tabular ni foco bajo el
+   pie pegajoso: el diálogo desplaza lo justo con su padding. */
+#dialogo-centro-avisos{scroll-padding-top:.75rem;
+  scroll-padding-bottom:5.5rem}
+/* pieza estrecha (197 px): las acciones de edición
+   envuelven enteras en vez de encoger cortadas («Dup»), con
+   objetivos ≥24 px; el título se lee envuelto sin truncar. */
+@container (max-width:320px){
+  .pieza-dashboard .pieza-barra-edicion{flex-wrap:wrap;
+    max-width:100%}
+  .pieza-dashboard .pieza-barra-edicion .boton,
+  .pieza-dashboard .pieza-barra-edicion .pieza-asa{
+    flex:0 0 auto;min-width:24px;min-height:36px;
+    white-space:normal;overflow-wrap:anywhere}
+  .pieza-dashboard .pieza-barra-edicion input{
+    flex:1 1 100%;min-width:0;max-width:100%}
+  /* El título entero envuelto también editando: el input solo
+     lo truncaba sin salida visible a 197 px. */
+  .dashboard-lienzo.editando .pieza-dashboard .pieza-cabecera h3{
+    display:block;flex:1 1 100%;white-space:normal;
+    overflow:visible;text-overflow:clip;overflow-wrap:anywhere;
+    padding-right:0}
+}
+/* ===== · =====
+   Solo lo mínimo que impide AA; capas translúcidas intactas. */
+/* Ayuda visible de la tira de cruce al recibir el foco. */
+.cruce-teclado-ayuda{flex:1 1 100%;font-size:.85rem;
+  color:var(--tinta-suave)}
+/* P.2/3: diálogos con scroll propio desplazan lo justo al
+   tabular en ciclo: el foco no queda fuera de viewport ni bajo
+   el pie pegajoso (Exportar, editor de aviso; centro ya).*/
+#dialogo-exportar-panel,#dialogo-aviso-editor{
+  scroll-padding-top:.75rem;scroll-padding-bottom:6rem}
+/* P.3/13: error de rango en flujo a todo ancho, como «De la
+   vez anterior»: flotaba fijo abajo y tapaba detalle y
+   semáforo. Empuja el lienzo, espacio reservado, no tapa
+   contenido ni foco.*/
+.dashboard-filtros .filtro-rango-error{
+  position:static;transform:none;width:auto;max-width:100%;
+  flex:1 1 100%;box-shadow:none;text-align:left}
+/* a 320 px los botones ordenar del detalle se ven
+   enteros envolviendo: la tabla envuelve dentro de su zona
+   en vez de sacar Coste/Unidades al scroll interno. Solo la
+   zona de tabla puede desplazar, y lo declara su etiqueta. */
+@media (max-width:480px){
+  .dashboard-lienzo .pieza-cuerpo>.tabla-envoltura{
+    max-width:100%}
+  .dashboard-lienzo .pieza-cuerpo>.tabla-envoltura table.datos{
+    width:100%;min-width:0;table-layout:fixed}
+  .dashboard-lienzo .pieza-cuerpo>.tabla-envoltura th,
+  .dashboard-lienzo .pieza-cuerpo>.tabla-envoltura td{
+    white-space:normal;overflow-wrap:anywhere;
+    word-break:break-word}
+  .dashboard-lienzo .pieza-cuerpo>.tabla-envoltura .orden-detalle{
+    white-space:normal;overflow-wrap:anywhere;
+    word-break:break-word;text-align:left;max-width:100%}
+  .dashboard-lienzo .detalle-herramientas{flex-wrap:wrap;
+    max-width:100%;flex-direction:column;align-items:stretch}
+  .dashboard-lienzo .detalle-herramientas .total-visible{
+    flex:none;white-space:normal}
+  .dashboard-lienzo .detalle-herramientas .buscador-detalle{
+    flex:none;width:100%}
+  .dashboard-lienzo .detalle-herramientas>*{
+    min-width:0;max-width:100%}
+}
+/* ===== · =====
+   Solo lo mínimo que impide AA; capas translúcidas intactas. */
+/* La fila del mapa refluye en su zona y nunca tapa el
+   resumen textual. La envoltura encoge (minmax(0,1fr)) y la
+   tabla del mapa desplaza dentro de su hueco si hay muchos
+   territorios; el resumen va debajo en flujo, entero. El
+   nombre del territorio envuelve entero, sin «Andalu…»
+   truncado en silencio: nombre y cifra en su línea y las
+   acciones Ver/Filtrar/Filas envolviendo en la siguiente.*/
+.dashboard-lienzo .mapa-envoltura,
+.dashboard-lienzo.compacto .mapa-envoltura{
+  flex:0 0 auto;min-height:0;height:auto;
+  grid-template-rows:auto}
+.dashboard-lienzo .mapa-envoltura>*{
+  min-height:0;min-width:0}
+.dashboard-lienzo .pieza-cuerpo>.mapa-envoltura>.mapa-geo,
+.dashboard-lienzo.compacto .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  height:auto;min-height:56px}
+.dashboard-lienzo .mapa-tabla,
+.dashboard-lienzo.compacto .mapa-tabla{
+  height:auto;max-height:7rem;overflow:auto}
+.dashboard-lienzo .desglose-fila.mapa-fila,
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  height:auto;min-height:24px;overflow:visible;flex:0 0 auto;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  grid-template-areas:"nombre valor valor"
+    "ver filtrar filas";align-items:center}
+.dashboard-lienzo .mapa-fila .desglose-nombre{
+  grid-area:nombre;white-space:normal!important;
+  overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere;line-height:1.2}
+.dashboard-lienzo .mapa-fila .desglose-valor{
+  grid-area:valor;white-space:nowrap}
+.dashboard-lienzo .mapa-fila [data-geo-ver]{grid-area:ver}
+.dashboard-lienzo .mapa-fila [data-geo-filtrar]{
+  grid-area:filtrar}
+.dashboard-lienzo .mapa-fila .boton-filas{grid-area:filas}
+.dashboard-lienzo .mapa-fila .boton{
+  min-height:24px;white-space:nowrap;justify-self:start}
+/* P.2/10: buscador de detalle entero a 320 px, con y sin foco.
+   El padding-right heredado de las herramientas (9,5rem para
+   «De dónde sale» flotante de otra época) aplastaba la columna
+   a ~77 px y el buscador nacía cortado por la izquierda
+   («uscar…», outline fuera). En estrecho las herramientas van
+   a ancho completo sin ese hueco y el buscador ocupa su línea
+   entera dentro de la pieza; el resto de controles envuelve
+   debajo, visibles, sin scroll horizontal de página.*/
+@media (max-width:480px){
+  .dashboard-lienzo .pieza-dashboard .detalle-herramientas{
+    padding-right:0;width:100%;box-sizing:border-box}
+  .dashboard-lienzo .detalle-herramientas .buscador-detalle{
+    flex:0 0 auto;width:100%;min-width:0;max-width:100%}
+  .dashboard-lienzo .buscador-detalle input{
+    width:100%;max-width:none;min-width:0;box-sizing:border-box}
+  .dashboard-lienzo .detalle-herramientas .total-visible{
+    width:100%;max-width:100%}
+}
+/* «Ver filas detrás» del
+   indicador va en flujo bajo la cifra, sin flotar: flotando a
+   la derecha se pisaba con «Avisarme cuando…» de la cabecera
+   al envolver esta en «¿Cuántas filas?». Objetivo ≥24 px y
+   ambos accionables enteros, sin tocar las capas translúcidas. */
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra],
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  position:static!important;float:none!important;
+  display:inline-block;clear:both;vertical-align:middle;
+  margin:.3rem .5rem .15rem 0;min-height:32px;
+  padding:.25rem .55rem}
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  min-height:28px;margin-top:.2rem}
+/* La cifra manda en su linea entera y «Ver filas detras» va
+   debajo: en la misma linea el boton tapaba el final de la
+   cifra («541,99 €» quedaba a medias tras el boton). */
+.dashboard-lienzo .pieza-indicador .indicador-valor{
+  display:block}
+.pieza-dashboard:fullscreen .pieza-indicador [data-detalle-cifra],
+.pieza-dashboard.vista-ampliada .pieza-indicador [data-detalle-cifra]{
+  min-height:36px;margin:0 0 0 .6rem}
+@container (max-width:320px){
+  /* Pieza estrecha: nombre y cifra cada uno en su línea
+     entera, acciones envolviendo debajo; nunca el nombre en
+     columna de una letra. */
+  .dashboard-lienzo .desglose-fila.mapa-fila,
+  .dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+    grid-template-areas:"nombre nombre nombre"
+      "valor valor valor" "ver filtrar filas"}
+  .dashboard-lienzo .pieza-dashboard .detalle-herramientas{
+    padding-right:0;width:100%;box-sizing:border-box}
+  .pieza-dashboard .buscador-detalle{
+    flex:0 0 auto;width:100%;min-width:0;max-width:100%}
+  .pieza-dashboard .buscador-detalle input{
+    width:100%;max-width:none;min-width:0;box-sizing:border-box}
+}
+/* ===== (1.4.1/2.5.8) =====
+   Solo lo mínimo que impide AA; capas translúcidas intactas. Leyenda de
+   series en flujo, cabecera y fila del mapa envolviendo
+   enteras sin pisarse ni cortarse, objetivos ≥24 px. */
+.leyenda-series{display:flex;flex-wrap:wrap;gap:.2rem .7rem;
+  max-height:3.4rem;overflow:auto;min-height:0;
+  font-size:.84em;line-height:1.25;margin:.15rem 0}
+.leyenda-serie{display:inline-flex;align-items:center;gap:.35rem;
+  white-space:normal;overflow-wrap:anywhere;min-width:0}
+.dashboard-lienzo .pieza-dashboard .pieza-cabecera .boton,
+.capitulo-historia .pieza-dashboard .pieza-cabecera .boton{
+  flex:0 1 auto;min-width:0;max-width:100%;min-height:24px;
+  white-space:normal;overflow-wrap:anywhere;text-align:center}
+.dashboard-lienzo .desglose-fila.mapa-fila,
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;
+  height:auto;min-height:24px;overflow:visible;flex:0 0 auto}
+.dashboard-lienzo .mapa-fila .desglose-nombre{
+  flex:1 1 7rem;min-width:0;white-space:normal;
+  overflow-wrap:anywhere}
+.dashboard-lienzo .mapa-fila .desglose-valor{flex:0 0 auto}
+.dashboard-lienzo .mapa-fila .boton{
+  flex:0 1 auto;min-width:0;max-width:100%;min-height:24px;
+  white-space:normal;overflow-wrap:anywhere;text-align:center}
+@container (max-width:380px){
+  /* Pieza estrecha tras componer: título en su línea y las
+     acciones envolviendo enteras debajo, nunca cortadas
+     («De dónde sal», «Avisarme cu»). */
+  .pieza-dashboard .pieza-cabecera h3{flex:1 1 100%;
+    white-space:normal;overflow-wrap:anywhere}
+  .pieza-dashboard .pieza-cabecera .boton{flex:1 1 40%;
+    min-height:24px;white-space:normal;overflow-wrap:anywhere}
+  .pieza-dashboard .pieza-cabecera .boton-pieza-completa{
+    flex:0 0 auto}
+}
+/* ===== (1.4.1/2.5.8) =====
+   Solo lo mínimo que impide AA; capas translúcidas intactas. Series con
+   patrón en la leyenda, opciones de la pieza envolviendo
+   enteras en flujo sin solapar el resumen y
+   «Ordenar por…» envolviendo entero en su celda, ≥24 px. */
+.anillo-punto{--patron-serie:rgb(255 255 255/.85)}
+html[data-tema-efectivo="oscuro"] .anillo-punto{
+  --patron-serie:rgb(0 0 0/.55)}
+/* Patrón de la leyenda: mismo dibujo que el tramo (decal),
+   para casar leyenda y segmento en grises sin color. */
+.anillo-punto.serie-0{background-color:var(--serie-0);
+  background-image:repeating-linear-gradient(45deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 5px)}
+.anillo-punto.serie-1{background-color:var(--serie-1);
+  background-image:repeating-linear-gradient(-45deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 5px)}
+.anillo-punto.serie-2{background-color:var(--serie-2);
+  background-image:radial-gradient(circle,
+    var(--patron-serie) 1.2px,transparent 1.7px);
+  background-size:6px 6px}
+.anillo-punto.serie-3{background-color:var(--serie-3);
+  background-image:repeating-linear-gradient(0deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 6px),
+    repeating-linear-gradient(90deg,
+    var(--patron-serie) 0 1.5px,transparent 1.5px 6px)}

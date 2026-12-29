@@ -1,0 +1,613 @@
+
+<!-- Aviso flotante no modal: filas que no han pasado a una salida
+     por valores que no encajan en su columna. Se rellena y se enseña sin
+     robar el foco; Deshacer y Omitir se alcanzan con Tab tras el contenido
+     principal. El contador y la barra van aria-hidden: el anuncio inicial
+     único lo hace anunciar y no se repite cada segundo.-->
+<div class="aviso-no-encajan" id="aviso-no-encajan" role="status"
+     aria-live="polite" hidden>
+  <h2 id="aviso-no-encajan-titulo"></h2>
+  <div id="aviso-no-encajan-texto"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton secundario"
+      id="aviso-no-encajan-deshacer">Quitar la conexión a la salida</button>
+    <button type="button" class="boton secundario" id="aviso-no-encajan-omitir">Omitir</button>
+  </div>
+  <p class="aviso-no-encajan-cuenta" aria-hidden="true">
+    <span id="aviso-no-encajan-cuenta-texto">Este aviso se cierra en 10 s.</span>
+    <span class="aviso-no-encajan-barra"><span
+      id="aviso-no-encajan-barra"></span></span>
+  </p>
+</div>
+
+<!-- Panel inferior de datos: solo con seleccion (sin
+     seleccion no hay panel ni hueco), datos mandan y el error es
+     aviso claro arriba sin vista entera del error. Recogido
+     (titulo y cuentas), vistazo y amplio con botones y asa.-->
+<section id="panel-datos" class="panel-datos recogido" role="region"
+  aria-label="Panel de datos" hidden>
+  <div id="panel-datos-asa" class="panel-datos-asa" role="separator" tabindex="0"
+    aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="92"
+    aria-valuenow="6"
+    aria-label="Altura del panel de datos. Flechas arriba y abajo para ajustarla; Mayús para pasos grandes"
+    title="Arrastra para ajustar la altura del panel"><span aria-hidden="true"></span></div>
+  <div class="panel-datos-barra" id="panel-datos-barra">
+    <p class="panel-datos-resumen" id="panel-datos-resumen"></p>
+    <div class="panel-datos-tamanos" role="group"
+      aria-label="Tamaño del panel de datos">
+      <button type="button" class="boton secundario boton-tamano-panel"
+        data-tamano-panel="recogido" aria-pressed="true">Recogido</button>
+      <button type="button" class="boton secundario boton-tamano-panel"
+        data-tamano-panel="vistazo" aria-pressed="false">Vistazo</button>
+      <button type="button" class="boton secundario boton-tamano-panel"
+        data-tamano-panel="amplio" aria-pressed="false">Amplio</button>
+    </div>
+    <button type="button" class="boton secundario" id="panel-datos-ver">
+      Ver datos <span aria-hidden="true">▴</span></button>
+    <button type="button" class="boton secundario" id="panel-datos-quitar-barra">
+      Quitar selección <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="panel-datos-cabecera" id="panel-datos-cabecera">
+    <button type="button" class="boton secundario" id="panel-datos-volver">
+      <span aria-hidden="true">‹</span> Volver a Trabajo</button>
+    <div class="panel-datos-titulo-bloque">
+      <h2 id="panel-datos-titulo" tabindex="-1">Datos</h2>
+      <span class="suave" id="panel-datos-origen"></span>
+      <span class="distintivo" id="panel-datos-estado" hidden></span>
+      <span class="suave" id="panel-datos-contador" role="status"></span>
+    </div>
+    <div class="panel-datos-controles">
+      <button type="button" class="boton secundario" id="panel-datos-editar" hidden>
+        Editar paso</button>
+      <button type="button" class="boton secundario" id="panel-datos-muestra" hidden>
+        Ver muestra</button>
+      <div class="conmutador-errores" id="panel-datos-conmutador" role="group"
+        aria-label="Qué filas se ven" hidden>
+        <button type="button" id="panel-datos-todas" aria-pressed="true">Todas</button>
+        <button type="button" id="panel-datos-solo-errores" aria-pressed="false">
+          Solo filas con errores</button>
+      </div>
+      <form id="panel-datos-buscar-form" class="panel-datos-buscar" role="search">
+        <label class="solo-lector" for="panel-datos-buscar">Buscar en la tabla</label>
+        <input type="search" id="panel-datos-buscar" placeholder="Buscar en la tabla"
+          autocomplete="off">
+        <button type="button" class="boton secundario" id="panel-datos-limpiar"
+          hidden>Limpiar</button>
+      </form>
+      <div class="panel-datos-tamanos" role="group"
+        aria-label="Tamaño del panel de datos">
+        <button type="button" class="boton secundario boton-tamano-panel"
+          data-tamano-panel="recogido" aria-pressed="true">Recogido</button>
+        <button type="button" class="boton secundario boton-tamano-panel"
+          data-tamano-panel="vistazo" aria-pressed="false">Vistazo</button>
+        <button type="button" class="boton secundario boton-tamano-panel"
+          data-tamano-panel="amplio" aria-pressed="false">Amplio</button>
+      </div>
+      <button type="button" class="boton secundario" id="panel-datos-ampliar">
+        Ampliar <span aria-hidden="true">⤢</span></button>
+      <button type="button" class="boton secundario" id="panel-datos-cerrar"
+        aria-label="Cerrar el panel de datos y dejarlo recogido abajo">
+        Cerrar <span aria-hidden="true">✕</span></button>
+      <button type="button" class="boton secundario" id="panel-datos-quitar">
+        Quitar selección <span aria-hidden="true">✕</span></button>
+    </div>
+  </div>
+  <p class="panel-datos-errores" id="panel-datos-errores" role="alert" hidden></p>
+  <p class="panel-datos-cuentas" id="panel-datos-cuentas" role="status" hidden></p>
+  <div class="panel-datos-cuerpo" id="panel-datos-cuerpo"></div>
+  <div class="panel-datos-pie" id="panel-datos-pie">
+    <div class="panel-datos-paginacion">
+      <label for="panel-datos-tamano">Filas por página</label>
+      <select id="panel-datos-tamano" aria-label="Filas por página">
+        <option value="15">15</option>
+        <option value="50">50</option>
+        <option value="100" selected>100</option>
+        <option value="500">500</option>
+      </select>
+      <button type="button" class="boton secundario" id="panel-datos-anterior">
+        ← Anterior</button>
+      <span id="panel-datos-pagina-texto" role="status">Página 1 de 1</span>
+      <button type="button" class="boton secundario" id="panel-datos-siguiente">
+        Siguiente →</button>
+      <form id="panel-datos-ir-form" class="panel-datos-ir">
+        <label for="panel-datos-ir">Ir a la página</label>
+        <input id="panel-datos-ir" type="number" min="1" inputmode="numeric">
+        <button type="submit" class="boton secundario">Ir</button>
+      </form>
+    </div>
+    <div class="panel-datos-totales">
+      <label for="panel-datos-columna-total">Totales de</label>
+      <select id="panel-datos-columna-total" aria-label="Totales de"></select>
+      <span id="panel-datos-totales-texto" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<dialog class="capa-formulario" id="dialogo-nodo" aria-labelledby="dialogo-nodo-titulo">
+  <div class="titulo-dialogo-nodo">
+    <span class="disco-editor" id="dialogo-nodo-disco"
+      aria-hidden="true">Σ</span>
+    <div class="titulos-editor">
+      <h2 id="dialogo-nodo-titulo">Editar paso</h2>
+      <p class="ayuda-breve-editor" id="dialogo-nodo-ayuda-breve"></p>
+    </div>
+    <button type="button" class="boton secundario"
+      id="nodo-descripcion-boton">Ver ayuda completa</button>
+  </div>
+  <p class="hoja-editor-movil"><strong>Editar paso.</strong> Esta hoja
+    modal tapa los datos mientras editas: no se ven detrás. La previa
+    exacta va al pie, todavía no aplicado, sobre Cancelar / Aplicar
+    paso.</p>
+  <section class="columnas-entran-editor" id="columnas-entran-editor"
+    aria-label="Columnas que le entran" hidden></section>
+  <p class="suave" id="dialogo-nodo-descripcion" hidden></p>
+  <div class="aviso-caja" id="dialogo-nodo-retirado" hidden></div>
+  <section class="ejemplo-union" id="dialogo-nodo-ejemplo-union"
+    aria-label="Para qué sirve unir dos tablas, con un ejemplo" hidden>
+    <h3>Para qué sirve, con un ejemplo</h3>
+    <p>Completa una tabla con datos que ya tienes en otra, sin
+      teclearlos ni copiarlos a mano pedido a pedido. Tus pedidos saben
+      el importe, pero no cómo se llama el cliente ni su teléfono; eso
+      está en tu tabla de clientes. Como las dos tablas comparten el
+      <strong>cliente</strong>, la unión busca el cliente de cada pedido
+      y le añade su nombre y su teléfono a esa fila. Si un teléfono
+      cambia, lo cambias una vez en clientes y sale bien en todos sus
+      pedidos.</p>
+    <div class="ejemplo-union-tablas">
+      <figure>
+        <figcaption>Tu tabla de pedidos</figcaption>
+        <table>
+          <thead><tr><th scope="col">pedido</th>
+            <th scope="col" class="clave-compartida">cliente</th>
+            <th scope="col">importe</th></tr></thead>
+          <tbody>
+            <tr><td>P-1</td><td class="clave-compartida">C-7</td>
+              <td>120,00 €</td></tr>
+            <tr><td>P-2</td><td class="clave-compartida">C-9</td>
+              <td>45,00 €</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <span class="ejemplo-union-flecha" aria-hidden="true">+</span>
+      <figure>
+        <figcaption>Tu tabla de clientes</figcaption>
+        <table>
+          <thead><tr><th scope="col" class="clave-compartida">cliente</th>
+            <th scope="col">nombre</th><th scope="col">teléfono</th></tr></thead>
+          <tbody>
+            <tr><td class="clave-compartida">C-7</td><td>Ana Ruiz</td>
+              <td>600 111 222</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <span class="ejemplo-union-flecha" aria-hidden="true">→</span>
+      <figure>
+        <figcaption>Pedidos ya completados</figcaption>
+        <table>
+          <thead><tr><th scope="col">pedido</th>
+            <th scope="col" class="clave-compartida">cliente</th>
+            <th scope="col">importe</th><th scope="col">nombre</th>
+            <th scope="col">teléfono</th></tr></thead>
+          <tbody>
+            <tr><td>P-1</td><td class="clave-compartida">C-7</td>
+              <td>120,00 €</td><td>Ana Ruiz</td><td>600 111 222</td></tr>
+            <tr><td>P-2</td><td class="clave-compartida">C-9</td>
+              <td>45,00 €</td>
+              <td class="sin-pareja">(vacío)</td>
+              <td class="sin-pareja">(vacío)</td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+    <p>El pedido P-2 no empareja con ningún cliente, porque C-9 no está
+      en tu tabla de clientes. Qué pasa con él lo eliges abajo, en «Qué
+      filas se quedan»: con <strong>«todas las de la principal»</strong>
+      (la de partida, como en la tabla de arriba) el pedido se queda y
+      el nombre y el teléfono salen vacíos, para que veas que ese
+      cliente falta en tu lista; con <strong>«solo las que coinciden en
+      las dos»</strong> ese pedido no sale; con <strong>«todas las de
+      las dos»</strong> se quedan también los clientes sin pedidos, con
+      el pedido y el importe vacíos. Y las opciones «solo las… sin
+      coincidencia» dejan justo las filas que no emparejan, para
+      cazarlas.</p>
+    <p class="suave">Esto es la unión que en otros programas se llama
+      JOIN; aquí solo tienes que decir qué columna coincide en las dos
+      tablas y qué columnas de la otra quieres traer.</p>
+  </section>
+  <form id="formulario-nodo" novalidate>
+    <section class="resumen-error-editor" id="resumen-error-editor"
+      aria-label="Lo que falta para aplicar el paso" hidden>
+      <h3 id="resumen-error-titulo">Falta completar el paso</h3>
+      <div id="resumen-error-detalle"></div>
+      <p>No se ha aplicado nada.</p>
+    </section>
+    <ol class="pasos-editor" id="pasos-editor"
+      aria-label="Pasos de este editor"></ol>
+    <div class="campo" id="campo-nombre-editor" hidden>
+      <label for="nodo-nombre" id="nodo-nombre-etiqueta">Nombre del paso</label>
+      <input type="text" id="nodo-nombre" aria-describedby="error-nodo-nombre nodo-nombre-ayuda">
+      <p class="ayuda" id="nodo-nombre-ayuda" hidden></p>
+      <p class="error-campo" id="error-nodo-nombre" role="alert" hidden></p>
+    </div>
+    <div id="nodo-parametros"></div>
+    <p class="frase-paso" id="nodo-frase" hidden></p>
+    <section class="previa-impacto" id="nodo-previa"
+      aria-label="Previa al pie: tabla resultante" hidden>
+      <h3>Previa al pie — tabla resultante</h3>
+      <div id="nodo-previa-resumen" aria-live="polite"></div>
+      <div id="nodo-previa-detalle"></div>
+    </section>
+    <div class="mensaje" id="mensaje-nodo" role="status"></div>
+    <div class="pie-editor botones-dialogo-nodo">
+      <p class="solo-completo" id="solo-completo-editor">Solo se
+        guarda completo: no se puede dejar un paso a medio hacer.</p>
+      <button type="button" class="boton secundario" id="nodo-ver-datos">Ver datos</button>
+      <button type="button" class="boton secundario" id="nodo-cerrar">Cancelar</button>
+      <button type="submit" class="boton" id="nodo-guardar">Aplicar paso</button>
+      <p class="porque-aplicar" id="porque-aplicar" hidden></p>
+    </div>
+    <div class="zona-quitar-paso">
+      <p>Quitar este paso lo saca del lienzo con sus conexiones.
+        Puedes deshacerlo con Ctrl+Z.</p>
+      <button type="button" class="boton secundario quitar-neutro boton-quitar-paso"
+        id="nodo-quitar">× Quitar paso</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-proyecto" aria-labelledby="dialogo-proyecto-titulo">
+  <h2 id="dialogo-proyecto-titulo">Editar proyecto</h2>
+  <form id="formulario-renombrar" novalidate>
+    <div class="campo">
+      <label for="renombrar-nombre">Nombre del proyecto</label>
+      <input type="text" id="renombrar-nombre" name="nombre" required>
+    </div>
+    <div class="campo">
+      <label for="renombrar-descripcion">Descripción (opcional)</label>
+      <input type="text" id="renombrar-descripcion" maxlength="300">
+    </div>
+    <div class="mensaje" id="mensaje-renombrar" role="status"></div>
+    <div class="fila-botones">
+      <button type="submit" class="boton">Guardar</button>
+      <button type="button" class="boton secundario" id="renombrar-cancelar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="propiedades-proyecto capa-formulario" id="dialogo-propiedades-proyecto"
+  aria-labelledby="dialogo-propiedades-titulo">
+  <h2 id="dialogo-propiedades-titulo">Propiedades del proyecto</h2>
+  <p class="suave" id="propiedades-resumen"></p>
+  <p class="calidad-resultado" id="propiedades-calidad"></p>
+  <div class="elementos-defecto" id="propiedades-elementos"></div>
+  <div class="mensaje" id="mensaje-propiedades" role="status"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton secundario" id="propiedades-exportar">Exportar proyecto…</button>
+    <button type="button" class="boton secundario" id="propiedades-archivar">Archivar</button>
+    <button type="button" class="boton" id="propiedades-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-duplicar" aria-labelledby="dialogo-duplicar-titulo">
+  <h2 id="dialogo-duplicar-titulo">Duplicar proyecto</h2>
+  <p id="duplicar-texto"></p>
+  <form id="formulario-duplicar">
+    <div class="campo">
+      <label><input type="radio" name="duplicar-modo" value="con-datos" checked>
+        Con los datos cargados</label>
+      <p class="ayuda">La copia lleva las fuentes con sus filas y los resultados tal cual están ahora: salidas y piezas al día, sin re-ejecutar.</p>
+    </div>
+    <div class="campo">
+      <label><input type="radio" name="duplicar-modo" value="solo-pasos">
+        Solo los pasos, sin datos</label>
+      <p class="ayuda">La copia conserva el lienzo y las fuentes registradas, sin filas: cada fuente se recarga cuando toque. Útil para el mes siguiente sin arrastrar los datos de este.</p>
+    </div>
+    <p class="suave">Nunca se copian contraseñas ni claves: no se guardan en el proyecto.</p>
+    <div class="mensaje" id="mensaje-duplicar" role="status"></div>
+    <div class="fila-botones">
+      <button type="submit" class="boton">Duplicar</button>
+      <button type="button" class="boton secundario" id="duplicar-cancelar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="capa-confirmar" id="dialogo-eliminar-proyecto" aria-labelledby="dialogo-eliminar-titulo">
+  <h2 id="dialogo-eliminar-titulo">Eliminar proyecto</h2>
+  <p id="eliminar-texto"></p>
+  <div class="mensaje" id="mensaje-eliminar" role="status"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton boton-seguro" id="eliminar-cancelar">Cancelar</button>
+    <button type="button" class="boton peligro" id="eliminar-confirmar">Eliminar el proyecto</button>
+  </div>
+</dialog>
+
+<dialog class="capa-grande" id="dialogo-plantillas" aria-labelledby="dialogo-plantillas-titulo">
+  <div class="dialogo-cabecera">
+    <h2 id="dialogo-plantillas-titulo">¿Qué quieres resolver?</h2>
+    <button type="button" class="boton secundario" id="plantillas-cerrar">Cerrar</button>
+  </div>
+  <p class="suave"><strong>1 · Generales primero</strong>, para cualquier
+    negocio; <strong>2 · Por sector después</strong>, cuando lo general
+    no basta y tu negocio tiene nombre para eso. Al elegir una de tu
+    sector, unas preguntas simples la dejan con tus nombres (puedes
+    saltarlas).</p>
+  <div class="catalogo-cuadrado">
+    <nav class="menu-categorias" id="menu-categorias-plantillas"
+      aria-label="Categorías de plantillas">
+      <h3>Tipo de negocio</h3>
+      <button type="button" data-categoria-plantilla="General"
+        class="categoria-general activa" aria-pressed="true">⭐ General</button>
+      <button type="button" data-categoria-plantilla="" aria-pressed="false">Ver todas</button>
+    </nav>
+    <div class="catalogo-derecha">
+      <div class="filtros-plantillas">
+        <div class="campo">
+          <label for="buscar-plantilla">Busca con tus palabras</label>
+          <input type="search" id="buscar-plantilla"
+            placeholder="Ej.: juntar, repetidos">
+        </div>
+        <div class="campo">
+          <label for="ritmo-plantilla">Cada cuánto</label>
+          <select id="ritmo-plantilla"><option value="">Da igual</option></select>
+        </div>
+      </div>
+      <select id="sector-plantilla" hidden aria-hidden="true" tabindex="-1">
+        <option value="General" selected>General</option><option value="">Ver todas</option>
+      </select>
+      <div id="pregunta-plantillas" class="pregunta-plantillas" hidden aria-live="polite"></div>
+      <div id="plantilla-detalle" hidden aria-live="polite"></div>
+      <h3 id="titulo-recomendadas">1 · Generales — para cualquier negocio</h3>
+      <div class="lista-plantillas" id="plantillas-recomendadas" aria-live="polite"></div>
+      <div class="ver-mas-plantillas" id="ver-mas-plantillas"></div>
+      <h3 id="titulo-todas-plantillas">2 · Por sector — con el nombre de tu sector</h3>
+      <div class="chips-sector-plantillas" id="chips-sector-plantillas"></div>
+      <div class="lista-plantillas" id="plantillas-dialogo" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="mensaje" id="mensaje-plantillas" role="status"></div>
+</dialog>
+
+<dialog class="capa-confirmar" id="dialogo-confirmar-cierre-plantillas"
+  aria-labelledby="confirmar-cierre-plantillas-titulo">
+  <h2 id="confirmar-cierre-plantillas-titulo">¿Seguro que quieres cerrar?</h2>
+  <p class="suave">Se cerrará el cuadro de plantillas sin crear
+    ningún proyecto.</p>
+  <label class="casilla-aviso">
+    <input type="checkbox" id="plantillas-no-volver-avisar">
+    No volver a mostrar este aviso
+  </label>
+  <div class="fila-botones">
+    <button type="button" class="boton boton-seguro" id="plantillas-cancelar-cierre">Seguir aquí</button>
+    <button type="button" class="boton secundario" id="plantillas-confirmar-cierre">Sí, cerrar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-importar" aria-labelledby="dialogo-importar-titulo">
+  <h2 id="dialogo-importar-titulo">Revisar el proyecto a importar</h2>
+  <div id="revision-importar" aria-live="polite"></div>
+  <p class="suave">Todavía no se ha creado nada. Si lo importas, se creará un
+    proyecto nuevo con este contenido; tus proyectos actuales no se tocan.</p>
+  <div class="mensaje" id="mensaje-importar" role="status"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="importar-confirmar">Importar</button>
+    <button type="button" class="boton secundario" id="importar-cancelar">Cancelar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-exportar-proyecto" aria-labelledby="dialogo-exportar-titulo">
+  <h2 id="dialogo-exportar-titulo">Exportar proyecto</h2>
+  <p id="exportar-texto"></p>
+  <form id="formulario-exportar-proyecto">
+    <div class="campo">
+      <label><input type="radio" name="exportar-modo" value="solo-pasos" checked>
+        Solo los pasos, sin datos</label>
+      <p class="ayuda">El archivo lleva las fuentes registradas, el lienzo, las
+        salidas, los informes, los paneles del Dashboard y las marcas
+        de personales, pero ninguna fila. Al importarlo en otro
+        equipo, cada fuente se recarga cuando toque y las cifras del
+        panel se recalculan.</p>
+    </div>
+    <div class="campo">
+      <label><input type="radio" name="exportar-modo" value="con-datos">
+        Con los datos cargados</label>
+      <p class="ayuda">El archivo lleva también las filas cargadas de cada
+        fuente, tal cual están ahora, incluidas personas si las hay:
+        guárdalo como una llave.</p>
+    </div>
+    <div class="aviso-caja" id="exportar-aviso-datos" hidden>Atención: el
+      archivo llevará las filas de tus datos. Guárdalo y compártelo solo con
+      quien pueda ver esos datos.</div>
+    <p class="suave">Nunca se exportan contraseñas ni claves: no se guardan en
+      el proyecto. Los paneles y las marcas de personales sí viajan;
+      las fotos históricas, la actividad, el registro y los resultados
+      no, porque son historia de este equipo. Las programaciones
+      viajan pausadas: nada empieza a ejecutarse solo por importar
+      el archivo, y importar crea un proyecto nuevo sin pisar
+      ninguno.</p>
+    <div class="mensaje" id="mensaje-exportar-proyecto" role="status"></div>
+    <div class="fila-botones">
+      <button type="submit" class="boton" id="exportar-descargar">Descargar archivo</button>
+      <button type="button" class="boton secundario" id="exportar-proyecto-cancelar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="capa-grande" id="dialogo-historial" aria-labelledby="dialogo-historial-titulo">
+  <h2 id="dialogo-historial-titulo">Historial del proyecto</h2>
+  <div id="contenido-historial" aria-live="polite"></div>
+  <div class="mensaje" id="mensaje-historial" role="status"></div>
+  <div class="fila-botones">
+    <button type="button" class="boton secundario" id="historial-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-historial-gestos" aria-labelledby="dialogo-historial-gestos-titulo">
+  <h2 id="dialogo-historial-gestos-titulo">Historial de gestos de la mesa</h2>
+  <p class="suave" id="historial-gestos-nota">Lo que has hecho en la mesa
+    en esta sesión, ahora y antes. Volver a un punto anterior lo aplica
+    y puedes rehacer el camino. Se guardan los últimos 50 gestos; al
+    abrir otro proyecto empieza de nuevo. No es el historial del
+    proyecto (ejecuciones y cargas), que vive en Proyectos.</p>
+  <p class="suave" id="historial-gestos-senalado" hidden></p>
+  <ol class="lista-gestos" id="lista-gestos"></ol>
+  <div class="fila-botones">
+    <button type="button" class="boton secundario" id="historial-gestos-cerrar">Cerrar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-eleccion" aria-labelledby="dialogo-eleccion-titulo"
+        aria-describedby="dialogo-eleccion-texto eleccion-marcadas">
+  <h2 id="dialogo-eleccion-titulo">Elige qué cargar</h2>
+  <p class="suave" id="dialogo-eleccion-texto"></p>
+  <div class="lista-eleccion" id="eleccion-opciones" role="group"
+    aria-label="Opciones para cargar"></div>
+  <p class="suave eleccion-marcadas" id="eleccion-marcadas"
+    aria-live="polite" hidden></p>
+  <div class="fila-botones fila-botones-eleccion">
+    <button type="button" class="boton secundario" id="eleccion-cancelar">Cancelar</button>
+    <button type="button" class="boton" id="eleccion-aceptar" hidden>Aceptar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-grande" id="dialogo-ancho-fijo" aria-labelledby="dialogo-ancho-titulo"
+        aria-describedby="dialogo-ancho-texto">
+  <h2 id="dialogo-ancho-titulo">Define las columnas del archivo</h2>
+  <p class="suave" id="dialogo-ancho-texto"></p>
+  <div class="ancho-lineas-envoltura" tabindex="0" role="region"
+    aria-label="Primeras líneas del archivo, tal cual vienen">
+    <pre id="ancho-lineas"></pre>
+  </div>
+  <table class="tabla-ancho">
+    <thead><tr>
+      <th scope="col">Nombre de la columna</th>
+      <th scope="col">Desde la posición</th>
+      <th scope="col">Hasta la posición</th>
+      <th scope="col"><span class="solo-lector">Acciones</span></th>
+    </tr></thead>
+    <tbody id="ancho-columnas"></tbody>
+  </table>
+  <div class="fila-botones">
+    <button type="button" class="boton secundario" id="ancho-anadir">＋ Añadir columna</button>
+  </div>
+  <h3>Vista previa</h3>
+  <p class="suave">Así quedarán las primeras líneas con estas columnas.
+    Las posiciones cuentan desde 1 y los espacios de los extremos se
+    recortan al cargar.</p>
+  <div class="tabla-envoltura tabla-pequena" id="ancho-previa" tabindex="0"
+    role="region" aria-label="Vista previa de las columnas definidas"></div>
+  <p class="error-campo" id="ancho-error" aria-live="polite" hidden></p>
+  <div class="fila-botones">
+    <button type="button" class="boton" id="ancho-cargar">Cargar con estas columnas</button>
+    <button type="button" class="boton secundario" id="ancho-cancelar">Cancelar</button>
+  </div>
+</dialog>
+
+<dialog class="capa-formulario" id="dialogo-ayuda" aria-labelledby="dialogo-ayuda-titulo" aria-describedby="dialogo-ayuda-descripcion dialogo-ayuda-ejemplo">
+  <h2 id="dialogo-ayuda-titulo">Ayuda</h2>
+  <p id="dialogo-ayuda-descripcion"></p>
+  <div class="info-pieza-completa" id="dialogo-ayuda-info" hidden></div>
+  <p class="suave" id="dialogo-ayuda-ejemplo"></p>
+  <div class="fila-botones">
+    <span id="ayuda-acciones-r" hidden><a class="boton secundario" href="https://cran.r-project.org/bin/windows/base/" target="_blank" rel="noopener">Descargar la última versión de R desde CRAN (sitio oficial)</a> <button type="button" class="boton secundario" data-comprobar-r>Comprobar R</button></span>
+    <button type="button" class="boton" id="ayuda-anadir-pieza" hidden>＋ Añadir esta pieza</button>
+    <button type="button" class="boton secundario" id="ayuda-cerrar">Cerrar</button>
+  </div>
+</dialog>
+<!--confirmar/critico/pedir texto en la pagina, sin
+     confirm/prompt nativos. Cancelar seguro principal,
+     primero y con el foco; Escape, atras y margen = cancelar.
+     El critico solo interrumpe si rompe la logica y dice que
+     se ha roto, que no se ha hecho y el paso para salir.-->
+<dialog class="capa-confirmar" id="dialogo-salir-ajustes" role="alertdialog"
+  aria-labelledby="salir-ajustes-titulo"
+  aria-describedby="salir-ajustes-texto">
+  <p class="previa-etiqueta">Cambios sin guardar</p>
+  <h2 id="salir-ajustes-titulo">¿Guardar los cambios antes de salir?</h2>
+  <p id="salir-ajustes-texto"></p>
+  <div class="opciones-salir-ajustes">
+    <button type="button" class="boton boton-seguro" id="salir-ajustes-seguir">
+      <span>Seguir aquí</span>
+      <span class="consecuencia">No sales y sigues ajustando</span></button>
+    <button type="button" class="boton" id="salir-ajustes-guardar">
+      <span>Guardar y salir</span>
+      <span class="consecuencia">Se quedan como los has dejado</span></button>
+    <button type="button" class="boton secundario" id="salir-ajustes-sin-guardar">
+      <span>Salir sin guardar</span>
+      <span class="consecuencia">Vuelven los de antes</span></button>
+  </div>
+  <p class="suave">Nada se guarda a escondidas ni se pierde sin decirlo.</p>
+</dialog>
+<dialog class="capa-confirmar" id="dialogo-confirmar-capa" role="alertdialog"
+  aria-labelledby="confirmar-capa-titulo"
+  aria-describedby="confirmar-capa-texto">
+  <h2 id="confirmar-capa-titulo">Confirmar</h2>
+  <p id="confirmar-capa-texto"></p>
+  <div class="fila-botones">
+    <button type="button" class="boton boton-seguro"
+      id="confirmar-capa-cancelar">Cancelar</button>
+    <button type="button" class="boton"
+      id="confirmar-capa-aceptar">Confirmar</button>
+  </div>
+</dialog>
+<!-- +: duplicado avisa y pregunta; nada se
+     sustituye solo. Cancelar seguro principal, primero y con
+     el foco; sustituir neutro sin mandar, nunca rojo.-->
+<dialog class="capa-confirmar" id="dialogo-duplicado-fuente" role="alertdialog"
+  aria-labelledby="duplicado-fuente-titulo"
+  aria-describedby="duplicado-fuente-texto">
+  <h2 id="duplicado-fuente-titulo">⚠ Este archivo ya está en la mesa</h2>
+  <p id="duplicado-fuente-texto"></p>
+  <div class="opciones-duplicado">
+    <button type="button" class="boton boton-seguro"
+      id="duplicado-cancelar">
+      <span>Cancelar</span>
+      <span class="consecuencia">No entra nada; la rejilla queda como está</span></button>
+    <button type="button" class="boton secundario" id="duplicado-mantener">
+      <span>Mantener los dos</span>
+      <span class="consecuencia" id="duplicado-mantener-nota"></span></button>
+    <button type="button" class="boton secundario quitar-neutro" id="duplicado-sustituir">
+      <span>Sustituir por el nuevo</span>
+      <span class="consecuencia" id="duplicado-sustituir-nota"></span></button>
+  </div>
+</dialog>
+<dialog class="capa-confirmar" id="dialogo-pedir-texto-capa"
+  aria-labelledby="pedir-texto-capa-titulo"
+  aria-describedby="pedir-texto-capa-texto">
+  <h2 id="pedir-texto-capa-titulo">Escribe un valor</h2>
+  <p id="pedir-texto-capa-texto"></p>
+  <form id="formulario-pedir-texto-capa">
+    <div class="campo">
+      <label for="pedir-texto-capa-valor">Valor</label>
+      <input type="text" id="pedir-texto-capa-valor">
+    </div>
+    <div class="fila-botones">
+      <button type="button" class="boton boton-seguro"
+        id="pedir-texto-capa-cancelar">Cancelar</button>
+      <button type="submit" class="boton"
+        id="pedir-texto-capa-aceptar">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="capa-critica" id="dialogo-critico-capa" role="alertdialog"
+  aria-labelledby="critico-capa-titulo"
+  aria-describedby="critico-capa-bloques">
+  <h2 id="critico-capa-titulo">✕ Esto rompería el flujo</h2>
+  <div class="critico-bloques" id="critico-capa-bloques">
+    <section class="critico-bloque roto">
+      <h3>✕ Qué se ha roto</h3>
+      <p id="critico-capa-roto"></p>
+    </section>
+    <section class="critico-bloque">
+      <h3>✓ Qué no se ha hecho</h3>
+      <p id="critico-capa-no-hecho"></p>
+    </section>
+    <section class="critico-bloque">
+      <h3>→ Paso para salir</h3>
+      <p id="critico-capa-salir"></p>
+    </section>
+  </div>
+  <div class="fila-botones">
+    <button type="button" class="boton boton-seguro"
+      id="critico-capa-volver">Volver y corregir</button>
+  </div>
+</dialog>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="informes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <section class="etapa" id="etapa-informes">
+    <p class="pastilla-etapa">5 · Dashboard</p>
+    <div class="titulo-con-ayuda"><h1>Tu panel de resultados</h1></div>
+    <p class="suave" id="informes-resumen-hoy">Solo llega lo conectado a la pieza Salida a Dashboard en 4 · Salida al ejecutar el banco: las cifras exactas mandan, sin piezas de proceso.</p>
+    <div id="aviso-ultima-pasada-dashboard"></div>
+    <div class="barra-dashboard" role="group" aria-label="Paneles del dashboard">
+      <span id="dashboard-paneles"></span>
+      <div class="menu-flotante">
+        <button type="button" class="boton secundario" data-menu-dashboard="editar" aria-expanded="false" aria-haspopup="true">Editar ▾</button>
+        <div class="desplegable-flotante" id="menu-dashboard-editar" hidden>
+          <button type="button" class="boton" id="dashboard-editar" aria-pressed="false">Editar panel</button>
+          <p class="suave">Al editar aparece la barra de edición: mover y
+            redimensionar, cambiar cada pieza con «Editar pieza»,
+            cambiar la vista, guardar y restaurar una versión.</p>
+          <button type="button" class="boton secundario solo-edicion-dashboard" hidden data-accion-panel="duplicar">Duplicar panel</button>
+          <button type="button" class="boton secundario" data-accion-panel="historial">Restaurar una versión pasada…</button>
+          <button type="button" class="boton secundario" data-historico-panel>Histórico del panel (fotos)…</button>
+          <button type="button" class="boton secundario" id="dashboard-panel-blanco">Nuevo panel en blanco</button>
+          <button type="button" class="boton secundario" id="dashboard-borrar-todo">Borrar todo y empezar en blanco</button>
+          <button type="button" class="boton peligro solo-edicion-dashboard" hidden data-accion-panel="borrar">Borrar panel</button>
+        </div>
+      </div>
+      <div class="menu-flotante">
+        <button type="button" class="boton secundario" data-menu-dashboard="calcular" aria-expanded="false" aria-haspopup="true">Calcular ▾</button>
+        <div class="desplegable-flotante" id="menu-dashboard-calcular" hidden>
+          <button type="button" class="boton" id="dashboard-arranque">Componer desde mis salidas</button>
+          <p class="suave">Indicadores, tendencia, desglose, detalle y alertas desde tu salida. Las propuestas se aceptan, se quitan o se cambian.</p>
+          <div id="dashboard-propuestas"></div>
+          <button type="button" class="boton secundario" id="ir-construir-banco">Construir en el banco</button>
+        </div>
+      </div>
+      <div class="menu-flotante">
+        <button type="button" class="boton secundario" data-menu-dashboard="traer" aria-expanded="false" aria-haspopup="true">Traer ▾</button>
+        <div class="desplegable-flotante" id="menu-dashboard-traer" hidden>
+          <button type="button" class="boton secundario solo-edicion-dashboard" hidden data-accion-panel="nuevo">Nuevo panel</button>
+          <button type="button" class="boton secundario" id="dashboard-traer-catalogo">Traer un resultado o una pieza</button>
+          <label><span class="solo-lector">Proyecto destino</span>
+            <select id="dashboard-copiar-destino" aria-label="Proyecto destino de la copia"></select></label>
+          <button type="button" class="boton secundario" data-accion-panel="copiar">Copiar a ese proyecto</button>
+          <button type="button" class="boton secundario" id="modo-presentacion-informes" aria-pressed="false">Modo presentación</button>
+          <button type="button" class="boton secundario" id="imprimir-informes">Imprimir o guardar foto</button>
+        </div>
+      </div>
+      <button type="button" class="boton secundario chip-avisos nivel-verde" id="dashboard-avisos-chip" aria-haspopup="dialog" aria-label="Avisos: ninguno sin ver. Abrir el centro de avisos">Avisos: ninguno sin ver</button>
+      <button type="button" class="boton secundario" id="dashboard-exportar" aria-haspopup="dialog">Exportar</button>
+      <button type="button" class="boton" id="dashboard-ejecutar" hidden>▶ Ejecutar transformación</button>
+      <button type="button" class="boton secundario" id="dashboard-propuestas-boton" hidden>✦ Propuestas según tus datos</button>
+      <button type="button" class="boton secundario" id="dashboard-deshacer" disabled title="Deshace el último cambio de periodo, un filtro o un cruce; la composición guardada no la deshace: para eso, restaura una versión pasada desde «Editar panel» (Ctrl+Z)">Deshacer</button>
+      <button type="button" class="boton secundario" id="dashboard-rehacer" disabled title="Rehacer solo vale editando: devuelve gesto a gesto lo que Deshacer quitó en la sesión (Ctrl+Y)">Rehacer</button>
+      <button type="button" class="ayuda-info ayuda-dashboard" data-ayuda-titulo="Dashboard" data-ayuda-texto="Aquí viven los resultados conectados a «Salida a Dashboard» en Salida al ejecutar el banco, cada uno como tarjeta: cifra, gráfico, mapa o tabla. El título se cambia en la propia tarjeta y la línea «Origen» abre de dónde sale. «+ Añade una pieza» compone el panel y «Editar panel» lo ordena a tu manera. Exportar congela la vista en un archivo para compartir. Los atajos están en Ajustes y ayuda." aria-label="Ayuda: Dashboard">ⓘ Ayuda</button>
+      <button type="button" class="boton secundario" id="dashboard-accesibilidad">Accesibilidad</button>
+      <span class="suave" id="dashboard-guardado"></span>
+      <span class="suave" id="dashboard-una-pantalla" hidden></span>
+    </div>
+    <div class="dashboard-barra-edicion" id="dashboard-barra-edicion" hidden role="group" aria-label="Barra de edición del panel">
+      <strong>Editando: arrastra, cambia el tamaño, quita o cambia el gráfico</strong>
+      <span id="dashboard-estado-sesion">Sin cambios sin guardar</span>
+      <label>Nombre <input type="text" id="dashboard-nombre-panel" maxlength="120"></label>
+      <label>Vista <select id="dashboard-modo" aria-label="Modo de vista del panel">
+        <option value="panel">Panel guiado</option>
+        <option value="historia">Historia (leer y compartir)</option>
+        <option value="mando">Centro de mando</option>
+        <option value="taller">Taller (inspector)</option>
+      </select></label>
+      <label>Zoom <select id="dashboard-zoom" aria-label="Zoom del lienzo">
+        <option value="0.5">50 %</option><option value="0.75">75 %</option>
+        <option value="1">100 %</option><option value="1.25">125 %</option>
+        <option value="1.5">150 %</option>
+      </select></label>
+      <button type="button" class="boton secundario" id="dashboard-anadir">Añadir una pieza</button>
+      <button type="button" class="boton secundario" id="dashboard-propuestas-edicion" hidden>✦ Propuestas</button>
+      <button type="button" class="boton secundario" id="dashboard-restaurar-version">Restaurar una versión…</button>
+      <button type="button" class="boton secundario" id="dashboard-guardar-sesion">Guardar</button>
+      <button type="button" class="boton" id="dashboard-guardar-salir">Guardar y salir</button>
+      <button type="button" class="boton secundario" id="dashboard-salir-sin-guardar">Salir sin guardar</button>
+      <span class="suave">Editar es enseñar distinto, nunca tocar el dato.
+        Deshacer/Rehacer solo en esta sesión (Ctrl+Z/Ctrl+Y); al guardar,
+        restaura una versión pasada.</span>
+    </div>
+    <div class="dashboard-banda-r" id="dashboard-banda-r" role="status" hidden></div>
+    <div class="dashboard-contexto" id="dashboard-contexto" hidden role="region" aria-label="Qué miras, periodo y filtros del panel"><span id="dashboard-contexto-texto"></span><div class="dashboard-filtros" id="dashboard-filtros" hidden role="group" aria-label="Filtros del panel"></div></div>
+    <div class="dashboard-limite" id="dashboard-limite" role="status" hidden></div>
+    <div class="dashboard-ver-aviso" id="dashboard-ver-aviso" role="status" hidden></div>
+    <div id="cabecera-impresion-informes" aria-hidden="true"></div>
+    <div class="mensaje" id="mensaje-informes" role="status" tabindex="-1"></div>
+    <div id="dashboard-lienzo" class="dashboard-lienzo"></div>
+    <section id="dashboard-detalle-inferior" class="vista-detalle-inferior" hidden aria-labelledby="detalle-inferior-titulo">
+      <div class="vista-detalle-cabecera">
+        <h3 id="detalle-inferior-titulo">Detalle</h3>
+        <span class="vista-detalle-cifra" id="detalle-inferior-cifra"></span>
+        <button type="button" class="boton secundario" id="detalle-inferior-cerrar">Cerrar</button>
+      </div>
+      <div id="detalle-inferior-cuerpo"></div>
+    </section>
+    <div class="dashboard-pastilla-enviado" role="group" aria-label="Editar o compartir foto del Dashboard">
+      <button type="button" class="boton" id="dashboard-pastilla-editar" aria-pressed="false">Editar</button>
+      <button type="button" class="boton secundario" id="dashboard-pastilla-compartir" aria-haspopup="dialog">Compartir foto</button>
+    </div>
+    <aside class="dashboard-inspector" id="dashboard-inspector" hidden aria-label="Inspector de la pieza elegida"></aside>
+    <div id="dashboard-copias-conservadas"></div>
+    <!-- «Actualizar ahora» pide la contraseña de una
+         BD de servidor en el momento o con su llave guardada, o, sin
+         ninguna fuente traíble, ofrece ir a Llegada o solo
+         recalcular declarado.-->
+    <dialog class="capa-formulario" id="dialogo-actualizar-ahora" aria-labelledby="titulo-actualizar-ahora">
+      <h2 id="titulo-actualizar-ahora">Actualizar ahora</h2>
+      <div id="actualizar-ahora-cuerpo"></div>
+      <div class="fila-botones">
+        <button type="button" class="boton boton-seguro" id="actualizar-ahora-cancelar">No actualizar nada</button>
+        <button type="button" class="boton" id="actualizar-ahora-confirmar">Traer datos nuevos y recalcular</button>
+        <button type="button" class="boton secundario" id="actualizar-ahora-llegada" hidden>Ir a «2 · Llegada de datos»</button>
+      </div>
+    </dialog>
+    <dialog class="capa-grande" id="dialogo-catalogo-dashboard" aria-labelledby="titulo-catalogo-dashboard">
+      <h2 id="titulo-catalogo-dashboard">Añade una pieza</h2>
+      <p class="suave">Eliges el resultado y cómo verlo: tabla, gráfico, mapa de flujo o indicador en caliente. Con previa antes de añadir; la pieza se añade al pulsar «Añadir pieza».</p>
+      <div class="vista-catalogo">
+        <div><h3>1 · Elige el resultado de lo conectado a la Salida</h3>
+          <div id="catalogo-dashboard-informes" class="vista-resultados"></div></div>
+        <div><h3>2 · ¿Cómo la quieres ver?</h3>
+          <div id="catalogo-vista-tipos" class="vista-tipos"></div></div>
+        <div><h3>Previa</h3>
+          <div id="catalogo-vista-previa" class="vista-previa"></div>
+          <p class="suave" id="catalogo-vista-nota">La pieza se añade y se guarda al pulsar «Añadir pieza». La pieza nace en su hueco de la rejilla ordenada; una pieza grande ocupa dos huecos.</p></div>
+      </div>
+      <div class="fila-botones">
+        <button type="button" class="boton" id="catalogo-vista-anadir">Añadir pieza</button>
+        <button type="button" class="boton secundario" id="catalogo-vista-cancelar">Cancelar</button>
+      </div>
+      <details class="vista-secundaria">
+        <summary>Otras piezas propias (texto, alerta, filtro, espera de R…)</summary>
+        <p class="suave">Puerta secundaria: no son los cuatro tipos de un resultado enviado y no se presentan como resultado de datos. Los gráficos desde tu salida final solo se añaden editando, nunca como nacimiento del Dashboard.</p>
+      <div class="catalogo-dashboard">
+        <div><h3>Ver una cifra</h3><div class="fila-botones">
+          <button type="button" class="boton secundario" data-anadir-propia="indicador">Indicador con comparación</button></div></div>
+        <div><h3>Gráficos desde tus columnas</h3>
+          <p class="suave" id="catalogo-dashboard-graficos-ayuda">Cada gráfico se calcula de tu salida final y sigue los filtros. Si falta una columna compatible, el botón lo dice y no crea una pieza de ejemplo.</p>
+          <div class="fila-botones" id="catalogo-dashboard-graficos">
+          <button type="button" class="boton secundario" data-anadir-grafico="linea">Línea: cómo va en el tiempo</button>
+          <button type="button" class="boton secundario" data-anadir-grafico="barras">Barras: reparto por categoría</button>
+          <button type="button" class="boton secundario" data-anadir-grafico="anillo">Anillo: parte del todo (2 a 6)</button>
+          <button type="button" class="boton secundario" data-anadir-grafico="barras_apiladas">Barras apiladas: composición</button>
+          <button type="button" class="boton secundario" data-anadir-grafico="dispersion">Dispersión: relación entre dos cifras</button>
+          <button type="button" class="boton secundario" data-anadir-grafico="mapa">Mapa: dónde pasa</button>
+          <button type="button" class="boton secundario" data-anadir-grafico="mapa_calor">Mapa de calor: cómo cruzan dos categorías</button>
+          </div><p class="suave" id="catalogo-dashboard-graficos-motivos"></p></div>
+        <div><h3>Ver el detalle</h3><div class="fila-botones">
+          <button type="button" class="boton secundario" data-anadir-propia="tabla">Tabla de detalle</button></div></div>
+        <div><h3>Contraste estadístico con R</h3>
+          <p class="suave" id="catalogo-dashboard-r-nota">El contraste se construye en el banco de «4 · Salida e informes» y se envía aquí. Sin R, el banco queda en gris y no deja hacer nada dentro, sin cifra inventada; el Dashboard sigue perfecto.</p>
+          <div class="fila-botones">
+          <button type="button" class="boton secundario" data-anadir-propia="espera_r">Pieza en espera de R: contraste estadístico</button></div></div>
+        <div><h3>Que me avise</h3><div class="fila-botones">
+          <button type="button" class="boton secundario" data-anadir-propia="alerta">Alerta con semáforo</button></div></div>
+        <div><h3>Contar lo que significa</h3><div class="fila-botones">
+          <button type="button" class="boton secundario" data-anadir-propia="texto">Texto o conclusión</button>
+          <button type="button" class="boton secundario" data-anadir-propia="filtro">Filtro arriba</button></div></div>
+      </div>
+      </details>
+      <form method="dialog"><button type="submit" class="boton secundario">Cerrar</button></form>
+    </dialog>
+    <dialog class="capa-grande" id="dialogo-plantillas-panel" aria-labelledby="titulo-plantillas-panel">
+      <h2 id="titulo-plantillas-panel">Nuevo panel desde plantilla</h2>
+      <p class="suave">Composición de partida en minutos; luego la haces tuya editando.</p>
+      <div id="plantillas-panel-lista"></div>
+      <form method="dialog"><button type="submit" class="boton secundario">Cancelar</button></form>
+    </dialog>
+    <dialog class="capa-grande" id="dialogo-historial-panel" aria-labelledby="titulo-historial-panel">
+      <h2 id="titulo-historial-panel">Historial de versiones del panel</h2>
+      <p class="suave">A partir del segundo guardado, la composición anterior queda aquí para poder volver a ella.</p>
+      <ul class="limpia" id="historial-panel-lista"></ul>
+      <form method="dialog"><button type="submit" class="boton secundario">Cerrar</button></form>
+    </dialog>
+    <dialog class="capa-confirmar" id="dialogo-salir-sin-guardar" aria-labelledby="salir-sin-guardar-titulo">
+      <h2 id="salir-sin-guardar-titulo">Salir sin guardar</h2>
+      <p id="salir-sin-guardar-texto">Salir sin guardar descarta los cambios de esta sesión de edición. ¿Descartarlos?</p>
+      <span class="fila-botones">
+        <button type="button" class="boton boton-seguro" id="salir-sin-guardar-seguir">Seguir editando</button>
+        <button type="button" class="boton secundario quitar-neutro" id="salir-sin-guardar-descartar">Descartar y salir</button>
+      </span>
+    </dialog>
+    <dialog class="capa-confirmar" id="dialogo-confirmar-dashboard" aria-labelledby="confirmar-dashboard-titulo">
+      <h2 id="confirmar-dashboard-titulo">Confirmar</h2>
+      <p id="confirmar-dashboard-texto"></p>
+      <span class="fila-botones">
+        <button type="button" class="boton boton-seguro" id="confirmar-dashboard-cancelar">Cancelar</button>
+        <button type="button" class="boton" id="confirmar-dashboard-aceptar">Confirmar</button>
+      </span>
+    </dialog>
+    <dialog class="capa-grande" id="dialogo-detalle-cifra" aria-labelledby="detalle-cifra-titulo">
+      <h2 id="detalle-cifra-titulo">Filas detrás de la cifra</h2>
+      <p class="suave" id="detalle-cifra-filtros"></p>
+      <div id="detalle-cifra-cuerpo"></div>
+      <form method="dialog"><button type="submit" class="boton secundario">Cerrar</button></form>
+    </dialog>
+    <!-- Exportar/compartir la vista como documento: solo
+         informes HTML, PDF y PNG. Compartir es entregar el
+         archivo local congelado a otra persona: nadie se
+         conecta a tu programa, no hay enlace ni cuenta, y la
+         exportación completada queda registrada en la
+         actividad del proyecto. Las tablas se exportan desde
+         Salida, no desde el Dashboard.-->
+    <dialog class="capa-formulario" id="dialogo-exportar-panel" aria-labelledby="exportar-panel-titulo">
+      <h2 id="exportar-panel-titulo">Exportar esta vista como documento</h2>
+      <p>Archivo local congelado para enviar: quien lo reciba verá
+        esta vista tal cual, con su fecha y su procedencia escritas.
+        Nadie se conecta a tu programa: no hay enlace, ni servidor,
+        ni cuenta.</p>
+      <fieldset class="exportar-opciones">
+        <legend>Formato del documento</legend>
+        <label class="exportar-opcion">
+          <input type="radio" name="exportar-formato" value="pdf" checked>
+          <span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/pdf.svg" alt="" aria-hidden="true" width="28" height="28"></span>
+          <span><b>PDF A4 apaisado + anexo de detalle</b>
+          <span>Cifras y gráficos enteros, sin cortes, y el detalle
+            detrás. Para enviar e imprimir.</span></span>
+        </label>
+        <label class="exportar-opcion">
+          <input type="radio" name="exportar-formato" value="png">
+          <span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/generico.svg" alt="" aria-hidden="true" width="28" height="28"></span>
+          <span><b>Imagen PNG del panel entero</b>
+          <span>En claro, con pie de procedencia. Para pegar en un
+            correo o una presentación.</span></span>
+        </label>
+        <label class="exportar-opcion">
+          <input type="radio" name="exportar-formato" value="html">
+          <span class="icono-formato" aria-hidden="true"><img src="/activos/iconos-formatos/html.svg" alt="" aria-hidden="true" width="28" height="28"></span>
+          <span><b>HTML congelado</b>
+          <span>Un solo archivo que se abre en cualquier navegador,
+            sin ETLMaster y sin red.</span></span>
+        </label>
+      </fieldset>
+      <div class="exportar-incluye" id="exportar-incluye">
+        <h3>Qué incluye</h3>
+        <div id="exportar-incluye-cuerpo">
+          <p>Comprobando qué incluye…</p>
+        </div>
+      </div>
+      <div id="exportar-avisos"></div>
+      <div id="exportar-personales"></div>
+      <label class="campo-titulo" for="exportar-titulo">Título del documento
+        <input type="text" id="exportar-titulo" maxlength="160"
+          autocomplete="off">
+      </label>
+      <p class="exportar-nombre-previsto" id="exportar-nombre-previsto"></p>
+      <p class="exportar-nombre-previsto" id="exportar-destino"></p>
+      <label class="exportar-confirmar" id="exportar-elegir-carpeta-fila" hidden>
+        <input type="checkbox" id="exportar-elegir-carpeta">
+        <span>Elegir la carpeta al guardar (tu navegador
+          recordará la última que elijas en este equipo)</span>
+      </label>
+      <div class="exportar-pie">
+        <p class="exportar-estado" id="exportar-estado"></p>
+        <div class="exportar-error" id="exportar-error" role="alert" tabindex="-1" hidden></div>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="exportar-confirmar" disabled>Exportar PDF</button>
+          <button type="button" class="boton secundario" id="exportar-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="capa-formulario" id="dialogo-aviso-editor" aria-labelledby="aviso-editor-titulo">
+      <h2 id="aviso-editor-titulo" tabindex="-1">Avisarme cuando…</h2>
+      <div id="aviso-editor-cuerpo"></div>
+      <div class="aviso-pie">
+        <div class="aviso-error" id="aviso-editor-error" role="alert" hidden></div>
+        <div class="aviso-resultado" id="aviso-editor-resultado" tabindex="-1" hidden></div>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="aviso-editor-guardar">Crear aviso</button>
+          <button type="button" class="boton secundario" id="aviso-editor-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="capa-grande" id="dialogo-centro-avisos" aria-labelledby="centro-avisos-titulo">
+      <h2 id="centro-avisos-titulo" tabindex="-1">Avisos</h2>
+      <div id="centro-avisos-cuerpo"></div>
+      <div class="aviso-pie">
+        <div class="aviso-error" id="centro-avisos-error" role="alert" hidden></div>
+        <div class="aviso-resultado" id="centro-avisos-resultado" hidden></div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario" id="centro-deshacer-borrado" hidden>Deshacer borrado</button>
+          <button type="button" class="boton secundario" id="centro-avisos-cerrar">Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="dialogo-modificar-pieza" class="inspector-flotante capa-inspector" aria-labelledby="modificar-pieza-titulo">
+      <div class="inspector-cabecera">
+        <h2 id="modificar-pieza-titulo">Editar pieza</h2>
+        <button type="button" class="boton secundario" id="modificar-pieza-cerrar" aria-label="Cerrar el inspector">Cerrar</button>
+      </div>
+      <p class="suave inspector-nota">Ventana flotante sobre el lienzo, con
+        el resultado detrás. Editar es enseñar distinto, nunca tocar el
+        dato. Nada se guarda solo: guarda el panel cuando quieras, en esta
+        sesión de edición.</p>
+      <div id="modificar-pieza-campos"></div>
+      <div id="modificar-pieza-procedencia"></div>
+      <div class="inspector-acciones">
+        <button type="button" class="boton" id="modificar-pieza-guardar">Aplicar a la pieza</button>
+        <button type="button" class="boton secundario" id="modificar-pieza-guardar-panel">Guardar panel</button>
+        <button type="button" class="boton secundario" id="modificar-pieza-deshacer">Deshacer sesión</button>
+      </div>
+      <div class="inspector-panel">
+        <button type="button" class="boton secundario" id="modificar-panel-blanco">Panel en blanco</button>
+        <button type="button" class="boton peligro" id="modificar-borrar-todo">Borrar todo…</button>
+      </div>
+    </dialog>
+    <aside class="dashboard-procedencia-flotante" id="dashboard-procedencia-flotante" hidden role="dialog" aria-labelledby="procedencia-flotante-titulo">
+      <div class="inspector-cabecera" style="display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between">
+        <h3 id="procedencia-flotante-titulo">De dónde sale</h3>
+        <button type="button" class="boton secundario" id="procedencia-flotante-cerrar" aria-label="Cerrar «De dónde sale»">Cerrar</button>
+      </div>
+      <div id="procedencia-flotante-cuerpo"></div>
+    </aside>
+    <div class="tarjeta copia-bd" id="tarjeta-copia-bd" hidden>
+      <div class="titulo-con-ayuda"><h2>Copia fija de hoy a base de datos</h2><button type="button" class="ayuda-info" data-ayuda-titulo="Copia fija de hoy a base de datos" data-ayuda-texto="La copia queda fija tal como está ahora y queda registrada con fecha y destino; el dashboard seguirá recalculándose." aria-label="Ayuda: Copia fija de hoy a base de datos">ⓘ Ayuda</button></div>
+      <p class="suave">Informe: <strong id="copia-bd-informe-nombre"></strong>.</p>
+      <form id="formulario-copia-bd" novalidate>
+        <div class="campo">
+          <label for="copia-bd-tipo">Tipo de base de datos</label>
+          <select id="copia-bd-tipo" name="tipo" required></select>
+        </div>
+        <div id="copia-bd-campos" hidden>
+          <div class="campo" id="copia-bd-archivo-envoltura" hidden>
+            <label for="copia-bd-archivo">Archivo de la base de datos</label>
+            <input type="text" id="copia-bd-archivo"
+              placeholder="Por ejemplo: C:\datos\ventas.db">
+            <p class="ayuda">Ruta completa en tu equipo. Si el archivo no existe, se crea.</p>
+            <div class="campo" id="copia-bd-archivo-contrasena-envoltura" hidden>
+              <label for="copia-bd-archivo-contrasena">Contraseña del archivo (si lleva)</label>
+              <input type="password" id="copia-bd-archivo-contrasena" autocomplete="off">
+              <p class="ayuda">Solo si el archivo lleva contraseña: se pide en el momento, no se guarda y se borra de este campo al terminar. Si no lleva, déjalo vacío.</p>
+            </div>
+          </div>
+          <div id="copia-bd-servidor-envoltura">
+            <div class="campo">
+              <label for="copia-bd-servidor">Servidor</label>
+              <input type="text" id="copia-bd-servidor" placeholder="Por ejemplo: localhost">
+            </div>
+            <div class="campo">
+              <label for="copia-bd-puerto">Puerto</label>
+              <input type="number" id="copia-bd-puerto" min="1" max="65535">
+            </div>
+            <div class="campo">
+              <label for="copia-bd-nombre">Nombre de la base de datos</label>
+              <input type="text" id="copia-bd-nombre">
+            </div>
+            <div class="campo">
+              <label for="copia-bd-usuario">Usuario</label>
+              <input type="text" id="copia-bd-usuario" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="copia-bd-contrasena">Contraseña</label>
+              <input type="password" id="copia-bd-contrasena" autocomplete="off">
+              <p class="ayuda">Solo se usa para conectar: nunca se guarda.</p>
+            </div>
+          </div>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="copia-bd-probar">
+              Probar conexión</button>
+          </div>
+          <div class="mensaje" id="mensaje-copia-bd" role="status"></div>
+          <div class="campo">
+            <label for="copia-bd-tabla-existente">Tabla destino existente</label>
+            <select id="copia-bd-tabla-existente" disabled>
+              <option value="">Primero prueba la conexión</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="copia-bd-tabla-nueva">…o tabla destino nueva</label>
+            <input type="text" id="copia-bd-tabla-nueva"
+              placeholder="Por ejemplo: ventas_por_canal">
+            <p class="ayuda">Si escribes un nombre nuevo, se crea con las columnas del informe.</p>
+          </div>
+          <fieldset>
+            <legend>Qué hacer con las filas del informe</legend>
+            <div class="opcion-radio">
+              <label><input type="radio" name="copia-bd-modo" value="insertar" checked>
+                <span>Insertar las filas
+                  <span class="ayuda">— se añaden a la tabla destino.</span></span></label>
+            </div>
+            <div class="opcion-radio">
+              <label><input type="radio" name="copia-bd-modo" value="actualizar">
+                <span>Actualizar por clave
+                  <span class="ayuda">— si la fila ya existe, se actualiza; si no, se inserta.</span></span></label>
+            </div>
+          </fieldset>
+          <div class="campo" id="copia-bd-clave-envoltura" hidden>
+            <span style="font-weight:600">Columnas clave del informe</span>
+            <p class="ayuda">Marca una o varias columnas. Una fila se considera la misma
+              si coincide en todas las marcadas, por ejemplo el canal.</p>
+            <div class="lista-casillas" id="copia-bd-clave"></div>
+          </div>
+          <div class="fila-botones">
+            <button type="submit" class="boton" id="copia-bd-exportar" disabled>
+              Congelar copia en la base de datos</button>
+            <button type="button" class="boton secundario" id="copia-bd-cancelar">
+              Cancelar</button>
+          </div>
+          <div class="mensaje" id="resultado-copia-bd" role="status"></div>
+        </div>
+      </form>
+    </div>
+    <!-- Compatibilidad: los informes guardados
+         de antes siguen legibles y editables aquí; los nuevos se
+         construyen como piezas del banco en Salida e informes y llegan
+         conectando a la pieza Salida a Dashboard y ejecutando el banco. Este formulario solo se abre al
+         editar un informe ya guardado.-->
+    <div class="tarjeta" id="tarjeta-formulario-informe" hidden>
+      <h2 id="titulo-formulario-informe">Editar informe</h2>
+      <form id="formulario-informe" novalidate>
+        <div class="campo">
+          <label for="informe-nombre">Nombre del informe</label>
+          <input type="text" id="informe-nombre" name="nombre" required
+            placeholder="Por ejemplo: Ventas por canal">
+        </div>
+        <div class="campo">
+          <label for="informe-tipo">Tipo de elemento</label>
+          <select id="informe-tipo">
+            <option value="informe">Informe: agrupar y calcular una medida</option>
+            <option value="estadistica">Resumen estadístico de una columna numérica</option>
+            <option value="r">Mediana por grupo y atípicos (con R)</option>
+          </select>
+          <p class="ayuda" id="informe-tipo-ayuda">Agrupa la salida por uno o más
+            campos y calcula contar, sumar, media, mediana y demás medidas.</p>
+        </div>
+        <div class="campo">
+          <label for="informe-salida">Salida de la que sale</label>
+          <select id="informe-salida" name="salida" required></select>
+        </div>
+        <div class="campo" id="informe-agrupar-envoltura">
+          <span style="font-weight:600" id="informe-agrupar-etiqueta">Agrupar por (uno o más campos, sin máximo)</span>
+          <div class="lista-casillas" id="informe-agrupar"></div>
+        </div>
+        <div class="campo" id="informe-medida-envoltura">
+          <label for="informe-medida">Qué quieres calcular</label>
+          <select id="informe-medida">
+            <option value="contar">Contar filas</option>
+            <option value="sumar">Sumar</option>
+            <option value="media">Media</option>
+            <option value="minimo">Mínimo</option>
+            <option value="maximo">Máximo</option>
+            <option value="distintos">Valores distintos</option>
+            <option value="primero">Primer valor</option>
+            <option value="ultimo">Último valor</option>
+            <option value="mediana">Mediana</option>
+            <option value="percentil_25">Percentil 25 (valor bajo típico)</option>
+            <option value="percentil_75">Percentil 75 (valor alto típico)</option>
+            <option value="percentil_90">Percentil 90 (casi el máximo)</option>
+            <option value="media_ponderada">Media ponderada (según otra columna)</option>
+            <option value="porcentaje">Porcentaje de otra columna</option>
+            <option value="porcentaje_total">Porcentaje del total</option>
+          </select>
+          <p class="ayuda">Sumar, media, mediana, percentiles, media ponderada y porcentaje solo admiten columnas numéricas; el resto puede usar cualquier columna. El percentil 25 es el valor bajo el que queda uno de cada cuatro datos y el 90, el que solo supera uno de cada diez. La media ponderada pesa cada valor según otra columna, por ejemplo precio medio según unidades vendidas.</p>
+        </div>
+        <div class="campo" id="campo-medida-envoltura" hidden>
+          <label for="informe-campo-medida" id="informe-campo-etiqueta">Campo a medir</label>
+          <select id="informe-campo-medida"></select>
+        </div>
+        <div class="campo" id="campo-base-envoltura" hidden>
+          <label for="informe-campo-base">Respecto a qué columna</label>
+          <select id="informe-campo-base"></select>
+          <p class="ayuda">Por ejemplo, coste respecto a ventas: el food cost de cada grupo. Si esa columna suma cero en un grupo, el porcentaje queda vacío.</p>
+        </div>
+        <div class="fila-botones">
+          <button type="submit" class="boton" id="guardar-informe">Guardar cambios</button>
+          <button type="button" class="boton secundario" id="cancelar-edicion-informe">
+            Cancelar edición</button>
+        </div>
+        <div class="mensaje" id="mensaje-formulario-informe" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6 · Programar: pestaña aparte después de
+       Informes. Horario claro en hora del sistema del
+       equipo (la zona la detecta el servidor y
+       la etiqueta la enseña tal cual), activar
+       o pausar, próxima vez visible, historial con resultado y
+       errores en llano y «Ejecutar ahora» para probar. Límite
+       declarado en la propia pestaña: con la aplicación abierta o
+       con el programador en segundo plano sin ventana, un
+       solo programador por base; en servidor, el de la cuenta.-->
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

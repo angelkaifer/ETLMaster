@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 4 112 112" role="img" aria-label="ETLMaster">
+  <!-- Icono ETLMaster: favicon simplificado cuadrado, sin halo,
+       sombra ni brillo; trazos sólidos para lectura a 16 px.
+       Geometría y colores de la marca. -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #38C6DC; }
+      .nodo-anillo { stroke: #F2B04E; }
+      .nodo-punto { fill: #F2B04E; }
+    }
+  </style>
+  <path fill="#007A8C" d="M20 26 C42 26 50 52 60 56 L60 62 C48 58 38 38 20 38 Q14 38 14 32 Q14 26 20 26 Z"/>
+  <path fill="#007A8C" d="M20 54 H60 V66 H20 Q14 66 14 60 Q14 54 20 54 Z"/>
+  <path fill="#007A8C" d="M20 82 C38 82 48 62 60 64 L60 58 C50 68 40 94 20 94 Q14 94 14 88 Q14 82 20 82 Z"/>
+  <path fill="#007A8C" d="M86 55 H104 Q110 55 110 60 Q110 65 104 65 H86 Z"/>
+  <circle class="nodo-anillo" cx="73" cy="60" r="15" fill="none" stroke="#D97706" stroke-width="9"/>
+  <circle class="nodo-punto" cx="73" cy="60" r="5" fill="#D97706"/>
+</svg>

@@ -1,0 +1,1347 @@
+@media (min-width:1101px) and (max-width:1116px){
+  :root:not([data-letra="1.125"]):not([data-letra="1.25"])
+    .barra .proyecto-actual select{
+    max-width:min(360px,calc(100vw - 756px))!important}
+}
+/* Movil: simbolo solo de 32px, lockup oculto; el
+   selector centrado conserva sus margenes. Los selectores
+   repiten:root para ganar a las reglas de tema oscuro. */
+@media (max-width:760px){
+  .barra .logo-etlmaster{min-height:48px;margin-left:.25rem}
+  /* !important: gana a la regla de tema oscuro que muestra
+     el lockup oscuro tambien en movil. */
+  :root .barra .logo-etlmaster img.lockup-etlmaster{
+    display:none!important}
+  :root .barra .logo-etlmaster img.simbolo-etlmaster.marca-claro{
+    display:block}
+  :root[data-tema="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-claro,
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-claro{
+    display:none}
+  :root[data-tema="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-oscuro,
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-oscuro{
+    display:block}
+  .barra .simbolo-etlmaster{height:32px;width:auto}
+}
+/* Acceso: lockup mayor y lema ambar debajo como texto
+   separado, fuera del bloque role=img del logo (la guia de
+   la entrega prohibe subtexto dentro del logo;, mismo visual que en). */
+.acceso-tarjeta .logo-acceso{margin-bottom:.35rem}
+.logo-acceso .lockup-etlmaster{height:56px}
+.acceso-tarjeta .lema-etlmaster{color:var(--kaifer-accent);
+  font-size:.8rem;font-weight:700;margin:0 0 1rem}
+@media (max-width:480px){
+  .logo-acceso .lockup-etlmaster{height:44px}
+  .acceso-tarjeta .lema-etlmaster{font-size:.72rem}
+}
+/* Impresion: lockup claro siempre (sobre papel blanco),
+   tambien con tema oscuro; los selectores repiten los de
+   tema para ganarles por especificidad y orden. */
+@media print{
+  :root .logo-etlmaster img.lockup-etlmaster.marca-claro,
+  :root[data-tema="oscuro"]
+    .logo-etlmaster img.lockup-etlmaster.marca-claro,
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+    .logo-etlmaster img.lockup-etlmaster.marca-claro{
+    display:block!important}
+  :root .logo-etlmaster img.marca-oscuro,
+  :root[data-tema="oscuro"] .logo-etlmaster img.marca-oscuro,
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+    .logo-etlmaster img.marca-oscuro{
+    display:none}
+  :root .logo-etlmaster img.simbolo-etlmaster{display:none}
+}
+
+/* Buscador y Familia de las
+   preguntas visibles en la vista inicial PC 1440x900 claro y oscuro
+   incluso con el aviso de falta R, sin redisenar el banco:
+   solo se compactan y reordenan preguntas y aviso. Las preguntas van
+   primero con cabecera en una fila y etiquetas en linea; el aviso
+   falta R, compacto en una fila estado+acciones con las piezas R
+   debajo, queda entre los filtros y la lista, permanente mientras
+   falte R y con su enlace CRAN y Comprobar R. Pestanas y detalle no
+   bajan el banco. */
+.preguntas-guiadas{padding:.6rem .8rem;margin:.55rem 0}
+.preguntas-cabecera{display:flex;flex-wrap:wrap;gap:.1rem 1rem;
+  align-items:baseline}
+.preguntas-cabecera h3{margin:0}
+.preguntas-cabecera p{margin:0;flex:1 1 300px}
+.preguntas-guiadas .filtros-plantillas{margin:.45rem 0 .15rem;
+  grid-template-columns:minmax(260px,1.4fr) minmax(190px,1fr)}
+.preguntas-guiadas .filtros-plantillas .campo{margin:0}
+.descubrimiento-r{margin:.5rem 0;padding:.55rem .8rem}
+.descubrimiento-r[hidden]{display:none}
+.descubrimiento-r-estado{margin:0!important;padding:.55rem .8rem!important}
+.descubrimiento-r-piezas{margin:.35rem 0 0}
+.descubrimiento-r-accion{margin:.45rem 0 0!important}
+@media (min-width:901px){
+  .preguntas-guiadas .filtros-plantillas .campo{display:flex;
+    align-items:center;gap:.6rem}
+  .preguntas-guiadas .filtros-plantillas label{margin:0;
+    white-space:nowrap}
+  .preguntas-guiadas .filtros-plantillas input,
+  .preguntas-guiadas .filtros-plantillas select{flex:1 1 auto;
+    min-width:0}
+  .descubrimiento-r{display:grid;align-items:center;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"estado accion" "piezas piezas";
+    gap:.35rem 1rem}
+  .descubrimiento-r[hidden]{display:none}
+  .descubrimiento-r-estado{grid-area:estado}
+  .descubrimiento-r-accion{grid-area:accion;margin:0!important;display:flex;
+    flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+  .descubrimiento-r-accion .boton{max-width:350px}
+  .descubrimiento-r-piezas{grid-area:piezas;margin:0}
+}
+@media (max-width:640px){
+  .preguntas-guiadas .filtros-plantillas{grid-template-columns:1fr}
+}
+@media (min-width:901px){
+  /* Extras del detalle en fila: desplegables y avisos de cambios o
+     esquema no bajan el banco ni con cambios sin ejecutar. */
+  .detalle-salida-extras{display:flex;flex-wrap:wrap;
+    gap:.1rem 1.2rem;align-items:flex-start}
+  .detalle-salida-extras details{flex:0 1 auto;margin:.1rem 0}
+  .detalle-salida-extras .aviso-salida{flex:1 1 420px;margin:.2rem 0}
+}
+
+/* DISENO-GRAFICO-FINAL */
+
+/* Dashboard arranque/piezas:
+   solo piezas de datos de lo enviado desde Salida; pastilla
+   flotante casi opaca tras el texto con Editar y Compartir foto,
+   hueco discontinuo de añadir y barra secundaria fina que no
+   compite con las cifras. Objetivos 48, foco visible, AA. */
+#etapa-informes .barra-dashboard{font-size:.92rem;gap:.35rem;padding:.25rem .4rem;
+  border:1px solid var(--linea);border-radius:var(--radio-control);
+  background:var(--superficie)}
+#etapa-informes .barra-dashboard .boton{min-height:48px}
+.dashboard-pastilla-enviado{position:relative;z-index:30;
+  display:flex;gap:.5rem;width:fit-content;max-width:calc(100vw - 2rem);
+  margin:.6rem 0 .2rem auto;padding:.45rem;border-radius:999px;
+  background:color-mix(in srgb,var(--superficie) 94%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15);
+  backdrop-filter:blur(10px) saturate(1.15);
+  border:1px solid var(--linea);box-shadow:0 12px 32px var(--sombra)}
+.dashboard-pastilla-enviado .boton{min-height:48px;border-radius:999px;
+  padding:.55rem 1.15rem;font-weight:700}
+.enviado-hueco-anadir{display:flex;flex-direction:column;gap:.2rem;align-items:flex-start;
+  width:100%;min-height:64px;margin-top:.6rem;padding:.8rem 1rem;text-align:left;
+  border:2px dashed var(--flujo);border-radius:var(--radio);
+  background:transparent;color:var(--tinta);cursor:pointer;font:inherit}
+.enviado-hueco-anadir strong{font-size:1.05rem;color:var(--titulo)}
+.enviado-hueco-anadir span{color:var(--tinta-suave)}
+.enviado-hueco-anadir:focus-visible,.dashboard-pastilla-enviado .boton:focus-visible{
+  outline:3px solid var(--foco);outline-offset:2px}
+.dashboard-lienzo .enviado-grupos{display:flex;flex-direction:column;gap:.55rem;
+  overflow:auto;min-height:0;padding-right:.2rem}
+.dashboard-lienzo .enviado-grupo{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:.1rem .8rem;align-items:baseline}
+.dashboard-lienzo .enviado-grupo-etiqueta{font-weight:600;color:var(--tinta);
+  overflow-wrap:anywhere}
+.dashboard-lienzo .enviado-cifra .enviado-grupo-cifra{
+  font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;line-height:1.05;
+  color:var(--titulo);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dashboard-lienzo .enviado-reparto .enviado-grupo-cifra{
+  font-size:1.15rem;font-weight:700;color:var(--titulo);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.dashboard-lienzo .enviado-barra{grid-column:1/-1;height:.55rem;border-radius:999px;
+  background:var(--pista);overflow:hidden}
+.dashboard-lienzo .enviado-barra-relleno{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--flujo),var(--logo-acento))}
+.dashboard-lienzo .enviado-cifra-unica{display:flex;flex-direction:column;gap:.3rem;
+  justify-content:center;min-height:0}
+.dashboard-lienzo .enviado-cifra-etiqueta{font-weight:600;color:var(--tinta-suave);
+  overflow-wrap:anywhere}
+.dashboard-lienzo .enviado-cifra-grande{
+  font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1;
+  color:var(--titulo);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dashboard-lienzo .enviado-serie{display:flex;flex-direction:column;gap:.35rem;min-height:0;flex:1 1 auto}
+.dashboard-lienzo .enviado-serie svg{width:100%;flex:1 1 0;height:0;min-height:0}
+.dashboard-lienzo .enviado-serie polyline{fill:none;stroke:var(--flujo);
+  stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;
+  stroke-linecap:round}
+.dashboard-lienzo .enviado-serie-extremos{display:flex;justify-content:space-between;
+  gap:1rem;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+.dashboard-lienzo .enviado-tabla-envoltura{overflow:auto;min-height:0}
+.dashboard-lienzo .enviado-tabla{width:100%;border-collapse:collapse;
+  font-variant-numeric:tabular-nums}
+.dashboard-lienzo .enviado-tabla{font-size:1rem}
+.dashboard-lienzo .enviado-tabla th{background:var(--pista);color:var(--titulo)}
+.dashboard-lienzo .pieza-dashboard .enviado-tabla th,
+.dashboard-lienzo .pieza-dashboard .enviado-tabla td,
+.dashboard-lienzo.compacto .pieza-dashboard .enviado-tabla th,
+.dashboard-lienzo.compacto .pieza-dashboard .enviado-tabla td{
+  padding:.55rem .7rem;border-bottom:1px solid var(--linea);text-align:left;
+  font-size:1rem;line-height:1.35}
+.dashboard-lienzo .enviado-tabla td:last-child,.dashboard-lienzo .enviado-tabla th:last-child{
+  text-align:right}
+.dashboard-lienzo .enviado-nota{margin:.35rem 0 0}
+.dashboard-lienzo .aviso-pieza-enviado{color:var(--aviso-texto);margin:.4rem 0}
+.dashboard-lienzo.editando .grid-stack-item:not(:has(.pieza-dashboard.seleccionada))>.ui-resizable-handle{display:none!important}
+.enviado-vacio{max-width:44rem}
+#etapa-informes .barra-dashboard .ayuda-dashboard{width:auto;height:auto;
+  min-width:48px;min-height:48px;border-radius:999px;padding:.55rem .9rem}
+@media (max-width:760px){
+  /* La barra secundaria envuelve en vez de
+     desplazarse de lado cortando a mitad el chip de avisos y
+     «Exportar»; cada control entero, objetivos 48, sin scroll
+     horizontal y las cifras justo debajo. */
+  #etapa-informes .barra-dashboard{flex-wrap:wrap;overflow-x:visible}
+  #etapa-informes .barra-dashboard>*{flex:0 1 auto;max-width:100%}
+  #etapa-informes .barra-dashboard .chip-avisos{flex:0 1 auto}
+  #etapa-informes .barra-dashboard .boton{white-space:normal;
+    overflow-wrap:break-word}
+  .dashboard-pastilla-enviado{margin-left:auto;margin-right:0}
+  .dashboard-pastilla-enviado .boton{min-height:48px}
+  #etapa-informes .barra-dashboard .boton{min-height:48px}
+  /* Con nombres largos y cifras grandes la etiqueta va a
+     todo ancho y parte por palabras (nunca a mitad de palabra
+     por aplastarla la cifra), la cifra debajo manda y la barra
+     cierra el grupo; la pieza crece en el lienzo si recorta
+sin truncados ni scroll horizontal. */
+  .dashboard-lienzo .enviado-grupo{grid-template-columns:minmax(0,1fr);
+    gap:.15rem}
+  .dashboard-lienzo .enviado-grupo-etiqueta,
+  .dashboard-lienzo .enviado-cifra-etiqueta{overflow-wrap:break-word}
+  .dashboard-lienzo .enviado-cifra .enviado-grupo-cifra{
+    font-size:clamp(1.45rem,7.5vw,1.9rem)}
+  .dashboard-lienzo .enviado-reparto .enviado-grupo-cifra{
+    font-size:clamp(1.05rem,5.5vw,1.15rem)}
+  .dashboard-lienzo .enviado-cifra-grande{
+    font-size:clamp(2rem,11vw,2.6rem);overflow-wrap:break-word}
+  .dashboard-lienzo .enviado-tabla td:first-child,
+  .dashboard-lienzo .enviado-tabla th:first-child{
+    overflow-wrap:break-word}
+  .dashboard-lienzo .enviado-tabla td:last-child,
+  .dashboard-lienzo .enviado-tabla th:last-child{white-space:nowrap}
+}
+
+/* Dashboard tipos de pieza: tipo
+   dicho en palabra en cada tarjeta, ventana resultado->tipo con
+   previa, mapa de flujo con cifra en nodo y banda, indicador en
+   caliente, detalle en panel inferior y primeros 5 y «y N más».
+   Objetivos 48, foco visible, AA claro/oscuro, móvil 390. */
+.vista-tipo{display:inline-block;vertical-align:middle;margin-left:.35rem;
+  padding:.12rem .55rem;border:1px solid var(--linea);border-radius:999px;
+  background:var(--pista);color:var(--titulo);font-size:.72rem;
+  font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap}
+.vista-grupo-boton{display:grid;width:100%;min-height:48px;text-align:left;
+  background:transparent;border:0;padding:.25rem .1rem;cursor:pointer;
+  font:inherit;color:inherit;border-radius:var(--radio-control)}
+.vista-grupo-boton:focus-visible,.vista-fila-boton:focus-visible,
+.vista-nodo:focus-visible,.vista-banda:focus-visible,
+.vista-tipo-opcion:focus-visible,.vista-resultado:focus-visible{
+  outline:3px solid var(--foco);outline-offset:2px}
+.vista-fila-boton{min-height:48px;background:transparent;border:0;
+  padding:.2rem .1rem;cursor:pointer;font:inherit;color:inherit;
+  text-align:left;font-weight:600}
+.vista-mas .vista-ver-todos,.vista-tabla-herramientas .boton{min-height:48px}
+.vista-tabla-herramientas{display:flex;flex-wrap:wrap;gap:.5rem;
+  align-items:center;margin-bottom:.5rem}
+.vista-tabla-herramientas .buscador-detalle{flex:1 1 10rem}
+.vista-tabla-herramientas input{min-height:48px;width:100%}
+.vista-flujo{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:.7rem;
+  align-items:start;overflow:auto;min-height:0}
+.vista-flujo-columna{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.vista-flujo-columna h4{margin:0;color:var(--tinta-suave);font-size:.85rem}
+.vista-nodo,.vista-banda{display:flex;flex-direction:column;gap:.1rem;
+  min-height:48px;text-align:left;background:var(--pista);
+  border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.5rem .65rem;cursor:pointer;font:inherit;color:var(--tinta)}
+.vista-banda{background:transparent}
+.vista-nodo-etiqueta{font-weight:700;overflow-wrap:anywhere}
+.vista-nodo-cifra{font-weight:800;color:var(--titulo);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.vista-banda-texto{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vista-catalogo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  align-items:start}
+.vista-catalogo>div:last-child{grid-column:1/-1}
+.vista-resultados{display:flex;flex-direction:column;gap:.45rem}
+.vista-resultado{min-height:48px;text-align:left}
+.vista-resultado[aria-pressed="true"],.vista-tipo-opcion[aria-pressed="true"]{
+  border-color:var(--flujo);box-shadow:inset 0 0 0 2px var(--flujo)}
+.vista-tipos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.vista-tipo-opcion{display:flex;flex-direction:column;gap:.2rem;
+  min-height:48px;text-align:left;background:var(--superficie);
+  border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.6rem .7rem;cursor:pointer;font:inherit;color:var(--tinta)}
+.vista-tipo-opcion:disabled{cursor:not-allowed;opacity:.75}
+.vista-tipo-motivo{color:var(--aviso-texto)}
+.vista-previa-tarjeta{max-height:36vh;overflow:auto}
+#dialogo-catalogo-dashboard .fila-botones{position:sticky;bottom:0;
+  background:var(--superficie);padding:.5rem 0;z-index:2}
+#dialogo-catalogo-dashboard .fila-botones .boton{min-height:48px}
+.vista-secundaria{margin-top:1rem}
+.vista-secundaria summary{min-height:48px;display:flex;align-items:center;
+  cursor:pointer;font-weight:700;color:var(--titulo)}
+.vista-cambiar-tipo{border:1px solid var(--linea);
+  border-radius:var(--radio-control);margin:.7rem 0;padding:.7rem}
+.vista-detalle-inferior{position:sticky;bottom:0;z-index:40;
+  margin-top:.7rem;padding:.8rem 1rem;border:1px solid var(--linea);
+  border-radius:var(--radio) var(--radio) 0 0;background:var(--superficie);
+  box-shadow:0 -12px 32px var(--sombra);max-height:55vh;overflow:auto}
+.vista-detalle-cabecera{display:flex;flex-wrap:wrap;gap:.6rem;
+  align-items:center}
+.vista-detalle-cabecera h3{margin:0;color:var(--titulo)}
+.vista-detalle-cifra{font-size:1.35rem;font-weight:800;color:var(--titulo);
+  font-variant-numeric:tabular-nums}
+.vista-detalle-cabecera .boton{margin-left:auto;min-height:48px}
+@media (max-width:760px){
+  .vista-catalogo{grid-template-columns:1fr}
+  .vista-tipos{grid-template-columns:1fr}
+  .vista-flujo{grid-template-columns:1fr}
+  .vista-tipo{white-space:normal}
+  .vista-detalle-inferior{max-height:65vh}
+}
+
+/* Deshacer/Rehacer en
+   la barra fija de edición; ventana Editar pieza compacta con
+   Cambiar el gráfico y Quitar a la vista y el resto en secciones;
+    forma entera en pieza de alto 4 sin scroll interno. */
+.dashboard-barra-edicion #dashboard-deshacer,
+.dashboard-barra-edicion #dashboard-rehacer{min-height:44px}
+.dashboard-barra-edicion>.suave{flex:1 1 100%;font-size:.86rem}
+#dashboard-nombre-panel{width:11rem}
+#dashboard-modo{width:12rem}
+#dashboard-zoom{width:7rem}
+#dialogo-modificar-pieza.inspector-flotante{padding:.6rem .8rem;
+  width:min(94vw,460px)}
+#dialogo-modificar-pieza .inspector-cabecera h2{font-size:1rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dialogo-modificar-pieza .inspector-cabecera .boton{min-height:40px}
+#dialogo-modificar-pieza .inspector-cabecera{position:sticky;top:-.7rem;
+  z-index:3;background:var(--superficie);padding:.35rem 0 .25rem}
+#dialogo-modificar-pieza .inspector-nota{display:none}
+#dialogo-modificar-pieza .inspector-acciones{margin-top:.5rem}
+.edicion-editar-pieza>p.suave{margin:.1rem 0 .35rem;font-size:.88rem}
+.edicion-editar-pieza fieldset{margin:.3rem 0;padding:.35rem .55rem}
+.edicion-editar-pieza fieldset>p.suave{margin:.1rem 0 .3rem;font-size:.82rem}
+.edicion-formas{grid-template-columns:repeat(4,1fr);gap:.4rem}
+.edicion-forma{min-height:44px;padding:.3rem .3rem;gap:.15rem;font-size:.82rem;
+  align-items:center;text-align:center}
+.edicion-forma strong{line-height:1.15;white-space:nowrap;font-size:.76rem;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.edicion-fila-compartir-quitar .boton{white-space:nowrap;font-size:.88rem}
+.edicion-mini-columnas{height:20px}.edicion-mini-linea{height:20px;width:34px}
+.edicion-mini-reparto{width:20px;height:20px}
+.edicion-tamanos{gap:.4rem}.edicion-tamanos .boton{min-height:44px;flex:1 1 0;
+  padding:.3rem .4rem}
+.edicion-fila-compartir-quitar{display:flex;gap:.5rem}
+.edicion-fila-compartir-quitar fieldset{flex:1 1 0;min-width:0}
+.edicion-fila-compartir-quitar .boton{min-height:44px;width:100%}
+.edicion-seccion{border:1px solid var(--linea);border-radius:var(--radio);
+  margin:.35rem 0;padding:.1rem .6rem}
+.edicion-seccion>summary{min-height:38px;display:flex;align-items:center;
+  cursor:pointer;font-weight:700;color:var(--titulo)}
+.edicion-forma-fila{display:flex;gap:.7rem;align-items:stretch;min-height:0}
+.edicion-forma-fila>.edicion-columnas{flex:0 0 30%;height:auto;min-height:84px}
+.edicion-forma-fila>.edicion-linea{flex:0 0 30%;height:9.5rem;min-height:84px}
+.edicion-forma-fila>.edicion-reparto{flex:0 0 30%;width:auto;height:auto;
+  max-height:132px;margin:auto 0}
+.edicion-forma-fila>.enviado-grupos{flex:1 1 auto;gap:.15rem .6rem;
+  overflow:visible;display:grid;grid-template-columns:1fr 1fr;
+  align-content:start}
+.edicion-forma-fila .enviado-grupo{padding:.08rem .35rem;align-items:center;
+  min-width:0}
+.edicion-forma-fila .enviado-grupo-etiqueta{overflow:hidden;min-width:0;
+  text-overflow:ellipsis;white-space:nowrap;font-size:.85rem}
+.edicion-forma-fila .enviado-grupo-cifra{font-size:.95rem!important;
+  font-weight:700;white-space:nowrap}
+.dashboard-lienzo .vista-mas{display:flex;flex-wrap:nowrap;gap:.35rem;
+  align-items:center;margin:.05rem 0;font-size:.86rem}
+.dashboard-lienzo .vista-mas .vista-ver-todos{flex:none}
+.dashboard-lienzo .vista-mas .vista-ver-todos{min-height:34px;
+  padding:.15rem .6rem}
+.dashboard-lienzo.editando .pieza-dashboard:has(.edicion-forma-fila)
+  .pieza-barra-edicion{gap:.25rem;margin:.02rem 0 .1rem;
+  flex-wrap:nowrap}
+.dashboard-lienzo.editando .pieza-dashboard:has(.edicion-forma-fila)
+  .pieza-barra-edicion .boton{flex:none}
+.dashboard-lienzo .pieza-dashboard:has(.edicion-forma-fila){
+  padding:.35rem .8rem}
+.dashboard-lienzo.editando .pieza-dashboard:has(.edicion-forma-fila)
+  .pieza-barra-edicion input{order:0;flex:1 1 50px;min-width:0;
+  min-height:36px}
+.dashboard-lienzo.editando .pieza-dashboard:has(.edicion-forma-fila)
+  .pieza-barra-edicion .boton{min-height:36px;padding:.1rem .35rem;
+  font-size:.82rem}
+/* Hallazgos vigentes: el dedo
+   en «⠿ mover» arrastra la pieza y no pelea con el scroll de la
+   página (sin touch-action el navegador se quedaba el gesto
+   como scroll y GridStack recibía cancelación); fuera del asa
+   el scroll sigue como siempre. Las asas de esquina ya traen
+   touch-action:none de GridStack. */
+.dashboard-lienzo.editando .pieza-asa{touch-action:none;
+  user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none}
+@media (max-width:760px){
+  .edicion-formas{grid-template-columns:repeat(4,1fr)}
+  .edicion-forma{font-size:.8rem;padding:.35rem .15rem}
+  .edicion-forma strong{white-space:normal}
+  .edicion-fila-compartir-quitar{flex-direction:row}
+  /* Barra de edición móvil en dos filas como mucho, sin
+     tapar media pantalla al bajar: estado + Deshacer/Rehacer
+     arriba y Guardar/Guardar y salir/Salir/Añadir debajo, con
+     objetivos de 44 y letra que cabe a 390. */
+  .dashboard-barra-edicion{gap:.3rem;padding:.4rem .5rem;
+    top:calc(var(--alto-cabecera,7rem) + .25rem)}
+  #dialogo-modificar-pieza.inspector-flotante{max-height:56dvh}
+  .dashboard-barra-edicion>.suave{display:none}
+  .dashboard-barra-edicion input,.dashboard-barra-edicion select{
+    min-height:40px}
+  .dashboard-barra-edicion .boton{padding:.25rem .4rem;
+    min-height:44px;font-size:.84rem;white-space:nowrap;
+    flex:1 1 auto;min-width:0}
+  .dashboard-barra-edicion label,
+  #dashboard-restaurar-version{display:none}
+  .dashboard-barra-edicion strong{display:none}
+  #dashboard-estado-sesion{flex:1 1 100%;font-size:.86rem;
+    line-height:1.2}
+  #dashboard-anadir{order:5}
+  #dashboard-guardar-sesion{order:6}
+  #dashboard-guardar-salir{order:7}
+  #dashboard-salir-sin-guardar{order:8}
+}
+
+/* Movil barra inferior: etapas en barra
+   inferior fija zona pulgar bajo 640 con nombre entero nunca
+   truncado, carril lateral izquierdo 640-1023, banda arriba
+   de siempre desde 1024. Cortes SOLO del marco: el contenido
+   conserva su corte 760 (zonas mixtas 640-760 carril+columna
+   movil y 761-1023 carril+PC estrecho). Cabecera entera 64
+   proyecto centrado etapa debajo en primario, Ayuda/Ajustes
+   con palabra tambien en la mini de 40 al bajar (proyecto y
+   etapa en una linea), barra/carril sin moverse ni colapsarse
+   con la recogida. Banda de aviso ambar bajo la cabecera solo
+   si lo hay, empujando, y en estrecho SUSTITUYE a la pastilla
+   (una sola vez, destino verdadero Llegada/Programar). Pila
+   del pie sobre la barra sin taparla: panel recogido, pastilla
+   Ejecutar, aviso pequeno, mensajes y guia; panel pantalla
+   propia, editor y dialogos tapan la barra como capa superior
+   con su vuelta (Volver/Escape/atras) intacta. Safe-area con
+   viewport-fit=cover. Objetivos 48 tambien con compacta.
+   Choques del mapa: el recorrido manda;
+   el nombre entero real va en dos/tres lineas a 11px en la barra
+   (declarado, nunca truncado ni scroll oculto); a 320 la
+   palabra manda y el icono cede bajo 400, nombre de proyecto
+   largo se acota en el selector como ya hacia. */
+:root{--movil-barra-alto:0px;--movil-carril:0px;
+  --movil-safe:env(safe-area-inset-bottom,0px)}
+.cuenta-servidor[hidden]{display:none!important}
+.nombre-etapa-entero{display:none}
+.etapa-actual-corta{display:none}
+.banda-aviso-movil{display:none}
+@media (max-width:1023px){
+  :root{--movil-carril:112px}
+  /* Marco pegado tambien en intermedia: la mini al bajar se ve
+     y el carril vive bajo la cabecera real (--alto-barra). */
+  header.barra{position:sticky;top:0;z-index:40}
+  .cabecera-fila,body:has(#etapa-informes.visible) .cabecera-fila{
+    min-height:64px;height:64px;padding:.25rem .6rem;gap:.4rem;
+    flex-wrap:nowrap;
+    padding-left:calc(.6rem + env(safe-area-inset-left,0px));
+    padding-right:calc(.6rem + env(safe-area-inset-right,0px))}
+  body.cabecera-recogida .cabecera-fila,
+  body:has(#etapa-informes.visible).cabecera-recogida .cabecera-fila{
+    min-height:40px;height:40px;padding-top:0;padding-bottom:0}
+  /* Simbolo solo en estrecho; bajo 640 ni simbolo: Ayuda manda
+     a la izquierda con su palabra. */
+  .barra .logo-etlmaster{min-height:48px;margin-left:.25rem}
+  :root .barra .logo-etlmaster img.lockup-etlmaster{
+    display:none!important}
+  :root .barra .logo-etlmaster img.simbolo-etlmaster.marca-claro{
+    display:block}
+  :root[data-tema="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-claro,
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-claro{
+    display:none}
+  :root[data-tema="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-oscuro,
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+    .barra .logo-etlmaster img.simbolo-etlmaster.marca-oscuro{
+    display:block}
+  .barra .simbolo-etlmaster{height:32px;width:auto}
+  .palabra-cabecera{display:inline}
+  .barra .boton-cabecera{min-height:48px;min-width:48px;
+    width:auto;padding:.4rem .6rem;font-size:13px;
+    white-space:nowrap}
+  .barra .proyecto-actual label{display:none!important}
+  /* Proyecto centrado el, etapa entera debajo en primario. */
+  .barra .proyecto-actual{flex-direction:column;align-items:center;
+    justify-content:center;gap:0;min-height:48px;
+    min-width:min(196px,calc(100vw - 152px))}
+  .barra .proyecto-actual #selector-proyecto,
+  body:has(#etapa-informes.visible) .barra .proyecto-actual
+    #selector-proyecto{
+    width:100%;max-width:min(340px,calc(100vw - 164px));
+    min-height:32px;height:32px;font-size:13px;text-align:center;
+    padding:.15rem .25rem}
+  .etapa-actual-mini{display:block!important;position:static;
+    margin:0;font-size:12px;line-height:15px;text-align:center;
+    color:var(--kaifer-primary);font-weight:700;white-space:nowrap}
+  .etapa-actual-corta{display:none}
+  /* Mini al bajar: proyecto y etapa corta en una linea, palabra
+     sin icono para que quepa; objetivo tactil 48 con pseudo. */
+  body.cabecera-recogida .barra .proyecto-actual{
+    flex-direction:row;align-items:center;justify-content:center;
+    height:40px;min-height:40px;min-width:0;gap:.35rem}
+  body.cabecera-recogida .barra .proyecto-actual
+    #selector-proyecto{min-height:40px!important;height:40px;
+    width:auto;max-width:calc(100vw - 242px);padding-top:0;
+    padding-bottom:0}
+  /* En Dashboard la regla de informes de arriba gana en
+     especificidad a la recogida: sin esta, el selector
+     crece a su contenido y tapa el nombre de etapa. */
+  body.cabecera-recogida:has(#etapa-informes.visible)
+    .barra .proyecto-actual #selector-proyecto{
+    width:auto;max-width:calc(100vw - 242px)}
+  body.cabecera-recogida .etapa-actual-mini{display:none!important}
+  /* El nombre de etapa nunca se encoge: cede el selector,
+     cuyo tope ya reserva su ancho entero (242). */
+  body.cabecera-recogida .etapa-actual-corta{display:inline;
+    flex:none;color:var(--kaifer-primary);font-weight:700;
+    font-size:12px;white-space:nowrap}
+  body.cabecera-recogida .barra .boton-cabecera{
+    min-height:40px!important;height:40px;position:relative}
+  /* La mini visual sigue en
+     40 pero el objetivo de Ayuda/Ajustes es >=48 de area
+     pulsable real. Pegada arriba no hay sitio hacia arriba
+     (quedaria fuera de pantalla), asi que el area crece 8px
+     hacia abajo sobre la banda, con la fila por encima de
+     ella para que el toque llegue al boton. La franja roba
+     los 8px de arriba de «Ver» bajo Ajustes, y «Ver» los
+     recupera creciendo otros 8 bajo la banda: los tres
+     objetivos quedan en 48 alcanzables sin tapar texto. */
+  body.cabecera-recogida .cabecera-fila{z-index:2}
+  /* -10 y no -8: el pseudo se ancla a la caja de relleno y
+     el borde se come 1px; medido, con -8 la franja real se
+     quedaba en 46,5 y con -10 pasa de 48. */
+  body.cabecera-recogida .cabecera-fila .boton-cabecera::after{
+    content:"";position:absolute;inset:0 0 -10px}
+  /* «Ver» no se encoge con la mini: su objetivo sigue en 48
+     dentro de la banda de 48 tambien recogida. */
+  body.cabecera-recogida .barra .banda-aviso-ver{
+    min-height:48px!important;height:48px;position:relative}
+  body.cabecera-recogida .banda-aviso-ver::after{
+    content:"";position:absolute;inset:0 0 -10px}
+  /* La pastilla cede su sitio a la banda: una sola vez. */
+  .barra .contador-avisos{display:none!important}
+  /* Banda compacta a 48
+     totales con «Ver» de 48: sin relleno vertical ni borde
+     que sumen (el filo va en sombra interior) y texto en dos
+     lineas como mucho a 320, sin tapar el contenido: empuja
+     en el flujo y la primera vista gana los 9px de antes. */
+  .banda-aviso-movil{display:flex;align-items:center;gap:.6rem;
+    min-height:48px;padding:0 .6rem 0 .9rem;
+    background:color-mix(in srgb,var(--kaifer-accent) 18%,
+      var(--kaifer-surface));
+    box-shadow:inset 0 1px 0 var(--kaifer-accent);
+    color:var(--kaifer-text);font-weight:600;font-size:.9375rem;
+    line-height:1.3}
+  .banda-aviso-movil[hidden]{display:none!important}
+  .banda-aviso-texto{flex:1 1 auto;min-width:0;
+    overflow-wrap:anywhere}
+  .banda-aviso-ver{flex:0 0 auto;min-height:48px;min-width:56px;
+    padding:.45rem .9rem;border-radius:999px;font-weight:700;
+    border:1px solid var(--kaifer-accent);
+    background:var(--kaifer-surface);color:var(--kaifer-warning)}
+  .banda-aviso-ver:focus-visible{outline:3px solid
+    var(--kaifer-primary);outline-offset:2px}
+  /* Guardado y cuenta: sitio unico en cabecera sin robar el
+     centro; el guardado transitorio flota bajo la fila. */
+  .guardado-transitorio{position:absolute;top:calc(100% + .35rem);
+    right:.5rem;z-index:41;min-height:48px}
+  .cuenta-servidor #cuenta-correo{display:none}
+  .cuenta-servidor button{min-height:48px;min-width:48px;
+    padding:.4rem .55rem;font-size:13px;white-space:nowrap}
+  /* Nombre entero visible en barra y carril; el corto queda
+     para la banda PC. Nunca truncado: envuelve entero. */
+  nav.etapas .nombre-etapa{display:none}
+  nav.etapas .nombre-etapa-entero{display:block;
+    overflow-wrap:break-word;hyphens:none}
+  .flecha-entre-etapas{display:none}
+  /* La recogida ya no colapsa las etapas en estrecho. */
+  body.cabecera-recogida nav.etapas,
+  body.cabecera-recogida.cabecera-expandida nav.etapas{
+    overflow:visible}
+}
+@media (max-width:399px){
+  /* A 320 la palabra manda y el icono cede (aria intacto)
+     para que el proyecto normal quepa sin solape. */
+  .barra .boton-cabecera{font-size:0;padding:.4rem .5rem}
+  .barra .boton-cabecera .palabra-cabecera{font-size:13px}
+  .barra .proyecto-actual #selector-proyecto{font-size:12px}
+  body.cabecera-recogida .barra .proyecto-actual
+    #selector-proyecto{max-width:calc(100vw - 242px)}
+}
+/* Barra inferior bajo 640: seis en una franja fija, circulito
+   y nombre entero debajo, actual rellena con filo y marca
+   superior, sin scroll horizontal. */
+@media (max-width:639px){
+  :root{--movil-barra-alto:calc(88px + var(--movil-safe));
+    --movil-carril:0px}
+  .barra .logo-etlmaster{display:none}
+  html{scroll-padding-bottom:calc(var(--movil-barra-alto) +
+    var(--alto-panel-datos,0px) + 1rem)}
+  main h1,main h2,main h3{scroll-margin-bottom:calc(
+    var(--movil-barra-alto) + var(--alto-panel-datos,0px) + 1rem)}
+  body{padding-bottom:var(--movil-barra-alto)}
+  body.con-panel-datos{padding-bottom:calc(var(--movil-barra-alto) +
+    var(--alto-panel-datos,0px) + 1rem)}
+  nav.etapas,body:has(#etapa-informes.visible) nav.etapas,
+  body.cabecera-recogida nav.etapas,
+  body.cabecera-recogida.cabecera-expandida nav.etapas{
+    position:fixed;left:0;right:0;bottom:0;z-index:55;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+    min-height:var(--movil-barra-alto);height:auto;
+    padding:.3rem env(safe-area-inset-right,0px)
+      calc(.3rem + var(--movil-safe))
+      env(safe-area-inset-left,0px);
+    background:var(--kaifer-surface);
+    border-top:2px solid var(--kaifer-border);
+    box-shadow:0 -10px 28px -18px var(--sombra);
+    overflow:visible}
+  nav.etapas button,
+  body:has(#etapa-informes.visible) nav.etapas button,
+  body.cabecera-recogida nav.etapas button,
+  body.cabecera-recogida.cabecera-expandida .barra nav.etapas button{
+    min-width:48px!important;min-height:76px!important;
+    height:auto;gap:2px;padding:.35rem .1rem .25rem;
+    border:0;border-radius:0;background:transparent;
+    font-size:11px;line-height:1.15;white-space:normal}
+  nav.etapas button .nombre-etapa-entero{font-size:11px;
+    line-height:1.15}
+  nav.etapas .circulito-etapa{width:24px;height:24px;
+    flex-basis:24px;font-size:.8125rem}
+  nav.etapas button.activa{
+    background:color-mix(in srgb,var(--kaifer-primary) 14%,
+      var(--kaifer-surface));
+    color:var(--kaifer-text);font-weight:700;
+    box-shadow:inset 0 0 0 1px var(--kaifer-primary)}
+  nav.etapas button.activa::after{content:"";position:absolute;
+    top:0;left:18%;right:18%;height:4px;border-radius:0 0 4px 4px;
+    background:var(--kaifer-primary)}
+  /* Pila del pie sobre la barra, sin taparla ni taparse. */
+  .panel-datos.recogido{bottom:var(--movil-barra-alto)}
+  /* La pastilla de Ejecutar vive en el flujo: la pila del pie
+     es solo barra de etapas + panel de datos. */
+  .aviso-no-encajan{bottom:calc(var(--movil-barra-alto) +
+    var(--alto-panel-datos,0px) + .75rem)}
+  #mensaje-informes.exito,#mensaje-informes.fallo,
+  #mensaje-informes.aviso-msg,
+  .dashboard-filtros .aviso-filtros-persistidos{
+    bottom:calc(var(--movil-barra-alto) + 1rem)}
+  .controles-zoom-lienzo{
+    bottom:calc(var(--movil-barra-alto) +
+      var(--alto-panel-datos,0px) + 60px)}
+  .boton-volver-centro{
+    bottom:calc(var(--movil-barra-alto) +
+      var(--alto-panel-datos,0px) + 116px)}
+  #etapa-trabajo{padding-bottom:calc(var(--alto-panel-datos,0px) +
+    var(--movil-barra-alto) + 2rem)}
+}
+/* Carril lateral 640-1023: etapas a la izquierda bajo la
+   cabecera, nombre entero, actual con filo izquierdo; el
+   contenido y la pila del pie respetan su hueco. */
+@media (min-width:640px) and (max-width:1023px){
+  html{scroll-padding-bottom:calc(7rem + var(--movil-safe))}
+  main{margin-left:var(--movil-carril)}
+  .aviso-tema,.aviso-sesion{margin-left:var(--movil-carril)}
+  nav.etapas,body:has(#etapa-informes.visible) nav.etapas,
+  body.cabecera-recogida nav.etapas,
+  body.cabecera-recogida.cabecera-expandida nav.etapas{
+    position:fixed;left:0;top:var(--alto-barra,64px);bottom:0;
+    z-index:55;width:var(--movil-carril);
+    display:flex;flex-direction:column;align-items:stretch;
+    justify-content:flex-start;gap:.25rem;
+    min-height:0;height:auto;padding:.5rem .4rem
+      calc(.5rem + var(--movil-safe));
+    background:color-mix(in srgb,var(--kaifer-primary) 7%,
+      var(--kaifer-surface));
+    border-top:0;border-right:1px solid var(--kaifer-border);
+    overflow-y:auto;overflow-x:hidden}
+  nav.etapas button,
+  body:has(#etapa-informes.visible) nav.etapas button,
+  body.cabecera-recogida nav.etapas button,
+  body.cabecera-recogida.cabecera-expandida .barra nav.etapas button{
+    min-width:48px!important;min-height:64px!important;
+    height:auto;flex:0 0 auto;gap:3px;padding:.45rem .3rem;
+    border:1px solid transparent;border-radius:14px;
+    font-size:13px;line-height:1.2;white-space:normal}
+  nav.etapas button .nombre-etapa-entero{font-size:13px;
+    line-height:1.2}
+  nav.etapas button.activa{background:var(--kaifer-surface);
+    border-color:var(--kaifer-primary);
+    box-shadow:inset 4px 0 0 var(--kaifer-primary),
+      0 2px 8px var(--sombra)}
+  .panel-datos{left:var(--movil-carril)}
+  .pastilla-ejecutar{margin-left:calc(var(--movil-carril) + 1rem);
+    margin-right:1rem}
+  #mensaje-informes.exito,#mensaje-informes.fallo,
+  #mensaje-informes.aviso-msg,
+  .dashboard-filtros .aviso-filtros-persistidos{
+    left:calc(50% + var(--movil-carril) / 2);
+    bottom:calc(1rem + var(--movil-safe));
+    max-width:min(92vw,calc(100vw - var(--movil-carril) - 2rem))}
+  .aviso-no-encajan{bottom:calc(var(--alto-panel-datos,0px) +
+    8.5rem + var(--movil-safe))}
+}
+@media (min-width:640px) and (max-width:760px){
+  /* Panel pantalla propia sigue siendo capa superior entera. */
+  .panel-datos.vistazo,.panel-datos.amplio{left:0}
+  .controles-zoom-lienzo{
+    bottom:calc(var(--alto-panel-datos,0px) + 60px)}
+  .boton-volver-centro{
+    bottom:calc(var(--alto-panel-datos,0px) + 116px)}
+  #etapa-trabajo{padding-bottom:calc(var(--alto-panel-datos,0px) +
+    2rem)}
+}
+
+/* Entrada y Trabajo en movil <=760.
+   Lista manda al entrar, anadir en pantalla entera, llegada
+   zona -> ya en la mesa -> otras formas, datos con vuelta a
+   la pieza y editor modal como hoja declarada.
+   Marco y orden PC (>760) intactos. */
+.boton-anadir-movil,.formatos-zona-movil,.hoja-editor-movil,
+.columnas-entran-editor,.acciones-tarjeta-movil{display:none}
+@media (max-width:760px){
+  .texto-pc{display:none!important}
+  .texto-movil{display:inline!important}
+  body[data-etapa="llegada"] main,body[data-etapa="trabajo"] main{
+    padding:.55rem .7rem 3rem}
+  /* Llegada: orden con flex, sin mover nodos en el DOM
+     (PC conserva mesa+aside y Ya cargados debajo). */
+  #etapa-llegada.visible{display:flex;flex-direction:column}
+  #etapa-llegada .mesa-llegada{display:contents}
+  #etapa-llegada .pastilla-etapa{order:0;margin:.1rem 0 .3rem}
+  #etapa-llegada .titulo-con-ayuda{order:1}
+  #etapa-llegada h1{font-size:1.35rem;line-height:1.15;margin:.1rem 0}
+  #etapa-llegada .subtitulo-llegada{order:2;margin:.15rem 0 .6rem}
+  #guia-plantilla{order:3}
+  #formulario-subida{order:4;cursor:pointer;padding:1rem .9rem .9rem;
+    min-height:0}
+  #formulario-subida .icono-subida{width:52px;height:52px;flex-basis:52px}
+  #formulario-subida h2{font-size:1.45rem;margin:.35rem 0 .15rem}
+  #formulario-subida .tal-cual{margin:.1rem 0 .7rem}
+  .formatos-zona-movil{display:block;margin:.55rem 0 0;font-weight:700;
+    color:var(--flujo-oscuro)}
+  #formulario-subida .frase-carga{margin:.35rem 0 0}
+  #formulario-subida .original-intacto{margin-top:.7rem;padding-top:0}
+  .titulo-ya-cargados{order:5;margin:1.1rem 0 .3rem!important;
+    font-size:1.2rem}
+  .nota-ya-cargados{order:6;margin:.1rem 0 .6rem}
+  #progreso-llegada{order:7}#resumen-fuentes{order:8}
+  #error-fuentes{order:9}#avisos-deshacer-fuentes{order:10}
+  #lista-fuentes{order:11}
+  #etapa-llegada .otras-formas{order:20;margin-top:1.2rem}
+  #etapa-llegada .otras-formas>h2{font-size:1rem;text-transform:none;
+    letter-spacing:0}
+  #etapa-llegada .otras-formas details.tarjeta.fuente-tarjeta>summary{
+    min-height:56px}
+  /* Trabajo: primera vista en pixeles. Titulo y resumen
+     ceden; en lista la cinta vive dentro de Anadir. */
+  #etapa-trabajo .titulo-con-ayuda h1{font-size:1.25rem;margin:.1rem 0}
+  #resumen-lienzo{margin:.15rem 0 .35rem;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .barra-ejecucion{flex-wrap:nowrap;gap:.5rem;padding:.3rem 0;
+    top:var(--alto-cabecera,112px)}
+  .segmentado-vista{flex:1 1 auto}
+  .segmentado-vista button{flex:1 1 0;min-width:0;padding:.5rem .4rem}
+  #boton-ver-lista{order:1}#boton-vista-lienzo{order:2}
+  .boton-anadir-movil{display:inline-flex;align-items:center;
+    justify-content:center;min-height:48px;flex:0 0 auto;
+    padding:.5rem .8rem;font-weight:700}
+  .lista-pasos-trabajo{padding:.65rem}
+  .cabecera-lista-trabajo h2{font-size:1.05rem}
+  .cabecera-lista-trabajo .cuentas-equivalencia{font-size:.9rem}
+  .lista-pasos-trabajo>.suave{display:none}
+  .rejilla-lista-detalle{margin-top:.5rem;gap:.7rem}
+  .fila-tarjeta-lista{flex-wrap:wrap;position:relative}
+  .fila-tarjeta-lista .tarjeta-lista{flex:1 1 100%;min-width:0;
+    padding-right:4.25rem}
+  .fila-tarjeta-lista .tres-puntos-lista{position:absolute;
+    top:.5rem;right:.5rem;width:48px;height:48px}
+  .acciones-tarjeta-movil{display:flex;flex-wrap:wrap;gap:.45rem;
+    flex:1 1 100%;padding:.1rem 0 .35rem}
+  .acciones-tarjeta-movil .boton{min-height:48px;flex:1 1 auto}
+  li.detalle-en-lista{list-style:none}
+  li.detalle-en-lista .detalle-conexion{margin:.2rem 0 .6rem}
+  .boton-anadir-final{width:100%;margin-top:.8rem}
+  /* Anadir pantalla entera: capa sobre barra/carril. */
+  body.anadir-pantalla-movil{overflow:hidden}
+  #panel-pasos.pantalla-movil{position:fixed;inset:0;z-index:130;
+    width:auto;max-height:none;height:100dvh;overflow:auto;
+    border-radius:0;padding:.7rem .8rem calc(1rem + env(safe-area-inset-bottom));
+    background:var(--superficie)}
+  .anadir-movil-cabecera{display:flex;flex-wrap:wrap;gap:.5rem;
+    align-items:center}
+  .anadir-movil-cabecera h2{flex:1 1 100%;font-size:1.45rem;margin:.3rem 0}
+  .anadir-movil-volver{min-height:48px;font-weight:700}
+  .anadir-movil-buscador{width:100%;min-height:52px;font-size:1rem;
+    padding:.6rem .8rem;border:1.5px solid var(--flujo);
+    border-radius:12px;background:var(--superficie);color:var(--tinta)}
+  .anadir-movil-muestra{display:flex;flex-wrap:wrap;gap:.5rem;
+    align-items:center;margin:.7rem 0}
+  .anadir-movil-muestra .selector-muestra{display:flex;gap:.5rem;
+    align-items:center;flex:1 1 auto}
+  .anadir-movil-muestra .selector-muestra select{flex:1 1 auto;
+    width:100%;max-width:none;min-width:11rem;min-height:48px}
+  .anadir-movil-muestra .selector-muestra label{display:none}
+  body.vista-lista-movil .cuentas-lienzo{display:none}
+  .marcas-tarjeta-lista{display:flex;flex-wrap:wrap;gap:.35rem;
+    align-items:center}
+  .marca-seleccionada{text-align:center;line-height:1.25}
+  .familia-movil{border:1.5px solid var(--linea);border-radius:14px;
+    margin:.6rem 0;overflow:hidden;background:var(--superficie)}
+  .familia-movil>button{width:100%;min-height:56px;display:flex;
+    gap:.6rem;align-items:center;text-align:left;padding:.6rem .9rem;
+    background:var(--chip-fondo);color:var(--tinta);border:0;
+    font:inherit;font-weight:800;cursor:pointer}
+  .familia-movil>button .cuenta{margin-left:auto;font-weight:700;
+    color:var(--flujo-oscuro)}
+  .familia-movil .cuerpo-familia-movil{padding:.4rem .7rem .8rem}
+  .familia-movil ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+  #panel-pasos.pantalla-movil .columnas-pasos{grid-template-columns:minmax(0,1fr)}
+  #panel-pasos.pantalla-movil .accion-paso{min-height:56px}
+  /* Editor: modal entero, esencia de hoja declarada. */
+  .hoja-editor-movil{display:block;margin:.35rem 0;padding:.55rem .8rem;
+    border-radius:12px;background:var(--chip-fondo);color:var(--tinta)}
+  .columnas-entran-editor{display:block;margin:.5rem 0;
+    padding:.6rem .8rem;border:1px solid var(--linea);border-radius:12px}
+  .columnas-entran-editor h3{margin:0 0 .35rem;font-size:1rem}
+  .columnas-entran-editor ul{margin:0;padding:0;list-style:none;
+    display:flex;flex-wrap:wrap;gap:.35rem}
+  .columnas-entran-editor li{border:1px solid var(--borde);
+    border-radius:999px;padding:.15rem .6rem;font-size:.92rem;
+    overflow-wrap:anywhere}
+  .hoja-editor-movil{font-size:.86rem;padding:.4rem .6rem;margin:.25rem 0}
+  #dialogo-nodo #nodo-previa{padding:.6rem .7rem}
+  #dialogo-nodo #nodo-previa table{font-size:.88rem}
+  #dialogo-nodo #nodo-previa th,#dialogo-nodo #nodo-previa td{
+    padding:.12rem .4rem}
+  #dialogo-nodo #nodo-previa h3{margin:.15rem 0;font-size:1rem}
+  #dialogo-nodo #nodo-previa p{margin:.2rem 0}
+  #dialogo-nodo #nodo-previa table{font-size:.82rem}
+  .columnas-entran-editor{padding:.45rem .6rem}
+  .columnas-entran-editor h3{font-size:.92rem;margin-bottom:.25rem}
+  .columnas-entran-editor li{font-size:.85rem;padding:.08rem .5rem}
+  #dialogo-nodo{padding:.6rem}
+  #dialogo-nodo .titulos-editor h2{font-size:1.15rem;margin:.1rem 0}
+  #dialogo-nodo .ayuda-breve-editor{font-size:.88rem;margin:.15rem 0}
+  #dialogo-nodo .resumen-error-editor{padding:.45rem .6rem;margin:.3rem 0}
+  #dialogo-nodo .pasos-editor{gap:.35rem;margin:.3rem 0}
+  #dialogo-nodo .solo-completo{font-size:.86rem;margin:.25rem 0}
+  /* Chips enteros en flujo tras el titulo, envolviendo a la
+     siguiente linea: en una sola fila el ultimo se comprimia y
+     se cortaba al borde sin desplazamiento real (importe se
+     leia «impor»). */
+  .columnas-entran-editor ul{display:inline;overflow-x:visible}
+  .columnas-entran-editor li{display:inline-block;white-space:nowrap;
+    max-width:100%;margin:.15rem .2rem .15rem 0;
+    font-size:.82rem;padding:.05rem .45rem}
+  #dialogo-nodo #nodo-previa table{font-size:.78rem}
+  #dialogo-nodo #nodo-previa .nota-previa,
+  #dialogo-nodo #nodo-previa-resumen{font-size:.84rem}
+  #dialogo-nodo .paso-editor-boton{min-height:48px;padding:.35rem .5rem}
+  #dialogo-nodo .paso-editor-boton .marca-paso{width:28px;height:28px}
+  #dialogo-nodo .pie-editor{padding-top:.35rem}
+  #dialogo-nodo .ayuda-breve-editor{font-size:.84rem}
+  .columnas-entran-editor{display:block}
+  .columnas-entran-editor h3{display:inline;white-space:normal;
+    margin:0 .5rem 0 0}
+  /* Pasos del editor en una fila de tres en movil: en dos filas
+     empujaban la previa y Aplicar fuera de la pantalla al crecer
+     los chips y la ficha. Marca y nombre en linea, subtexto
+     envolviendo entero bajo ellos. */
+  #dialogo-nodo .pasos-editor{display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;
+    margin:.25rem 0}
+  #dialogo-nodo .pasos-editor li{flex:none;min-width:0}
+  #dialogo-nodo .paso-editor-boton{width:100%;flex-direction:row;
+    flex-wrap:wrap;align-items:flex-start;padding:.3rem .4rem}
+  #dialogo-nodo .paso-editor-boton strong{flex:1 1 0;min-width:0;
+    font-size:.85rem;overflow-wrap:anywhere}
+  #dialogo-nodo .paso-editor-boton .sub-paso{flex:1 1 100%;
+    font-size:.72rem;overflow-wrap:anywhere}
+  #dialogo-nodo .resumen-error-editor{font-size:.88rem}
+  #dialogo-nodo .resumen-error-editor h3{font-size:.98rem;margin-bottom:.15rem}
+  #dialogo-nodo .solo-completo{font-size:.78rem;line-height:1.15;margin:0}
+  #dialogo-nodo #nodo-previa{padding:.45rem .6rem}
+  #dialogo-nodo .pie-editor{gap:.3rem}
+  .hoja-editor-movil{font-size:.8rem;line-height:1.25;padding:.3rem .5rem}
+  .columnas-entran-editor{padding:.3rem .5rem;margin:.3rem 0}
+  #dialogo-nodo .solo-completo{flex:1 1 100%}
+  #dialogo-nodo .pie-editor .boton{flex:1 1 0;min-width:0;
+    white-space:nowrap;padding:.45rem .25rem;font-size:.92rem}
+  #dialogo-nodo .porque-aplicar{flex:1 1 100%;font-size:.78rem;
+    margin:0;line-height:1.15}
+  #dialogo-nodo .mensaje{margin:0;font-size:.85rem}
+  #dialogo-nodo .solo-completo{order:3}
+  #dialogo-nodo .porque-aplicar{order:4}
+}
+/* Salida, banco R en columna, Dashboard
+   cifras primero, editar Subir/Bajar y asas de dedo, Ajustes
+   en columna, Programar reintentar en tarjeta y atras capa a
+   capa, en contenido <=760 (tambien 640-760 con carril).
+   Marco y orden PC (>760) intactos. */
+.dashboard-lienzo.editando .pieza-barra-edicion
+  .subir-bajar{display:none}
+@media (max-width:760px){
+  body[data-etapa="salida"] main,body[data-etapa="informes"] main,
+  body[data-etapa="programar"] main,
+  body[data-etapa="herramientas"] main{padding:.55rem .7rem 3rem}
+  /* Salida: titulo y resumen ceden; Exportar de la activa y de
+     la siguiente en primera vista, nombre entero. */
+  #etapa-salida h1{font-size:1.25rem}
+  #etapa-salida>.suave{margin:.1rem 0 .25rem;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .salidas-cabecera{margin:.1rem 0 .25rem}
+  .pestana-salida{min-height:0}
+  .pestana-salida.activa{min-height:0}
+  .detalle-salida-activa{padding:.45rem .6rem;gap:.35rem .6rem}
+  /* Banco en dos filas finas también en estrecho: familias con
+     desplazamiento lateral en la segunda fila (Entrada primera),
+     Lienzo/Lista a su derecha y la confirmación en una tercera
+     fila fina abreviada. Barra secundaria envuelta sin
+     desplazamiento lateral; la lista manda y el lienzo queda a
+     un gesto. */
+  .fila-familias-r .chip-grupo{white-space:nowrap;
+    min-height:48px;justify-content:center;text-align:center}
+  .banco-buscador{flex-wrap:nowrap}
+  .banco-buscador .buscador-pasos{flex:1 1 160px;min-width:0}
+  /* La x nativa del campo no tapa el final del texto
+     tecleado: hueco a la derecha dentro del campo, sin
+     cambiar la fila ni el alto. */
+  .banco-buscador input[type=search]{padding-right:2.2rem}
+  .lista-pasos-banco>p.suave{display:-webkit-box;
+    -webkit-line-clamp:1;-webkit-box-orient:vertical;
+    overflow:hidden;margin:.1rem 0}
+  .lista-pasos-banco h3{margin:.1rem 0}
+  /* Tarjeta de pieza compacta en estrecho sin bajar objetivos:
+     la primera entra entera en la primera vista del banco. */
+  .fila-lista-paso{padding:.55rem .6rem}
+  .fila-lista-paso p{margin:.12rem 0;font-size:.94rem;
+    line-height:1.3}
+  .fila-lista-paso .cabecera-lista{gap:.25rem .5rem}
+  #seccion-banco .banco-barra{flex-wrap:wrap;overflow-x:visible}
+  #seccion-banco .banco-barra>*{flex:1 1 auto;min-width:0}
+  #seccion-banco .banco-barra .boton{min-height:48px;
+    white-space:normal}
+  #seccion-banco .banco-barra .campo{flex:1 1 100%}
+  #seccion-banco .banco-barra .campo input{width:100%;
+    min-height:48px;box-sizing:border-box}
+  #seccion-banco.lista .banco-envoltura{display:none}
+  /* En lista no hay lienzo donde flotar: la ventana se adapta a
+     hoja inferior dentro de la pantalla, sobre la navegación,
+     con «Recoger» a la vista; la pista del lienzo no sale. */
+  #seccion-banco.lista .banco-pista-datos{display:none}
+  #seccion-banco.lista .banco-panel{position:fixed;left:.5rem;right:.5rem;
+    top:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));
+    width:auto;max-height:min(64dvh,calc(100dvh - 120px));z-index:70}
+  /* Con la ventana abierta sobre la lista, la lista gana hueco
+     al final: todo su contenido se puede desplazar por encima
+     de la ventana, nada crítico queda tapado sin salida. */
+  body:has(#seccion-banco.lista .banco-panel:not([hidden]))
+    #lista-pasos-banco{padding-bottom:calc(min(64dvh,
+      calc(100dvh - 120px)) + 1rem)}
+  /* La barra secundaria se recoloca tras la lista: no empuja
+     la primera pieza ni se esconde tras el menu. */
+  #banco-gris-envoltura{display:flex;flex-direction:column}
+  #banco-gris-envoltura>*{order:8}
+  #banco-gris-envoltura .banco-cabecera-r{order:1}
+  #banco-sugerida{order:2}
+  #banco-destino-intencion{order:2}
+  #banco-resultados-preguntas{order:3}
+  #banco-gris-envoltura .banco-paleta-envoltura{order:4}
+  #lista-pasos-banco{order:5}
+  #banco-sin-salidas{order:6}
+  #banco-zona{order:7}
+  .fila-familias-r .chip-grupo{padding:.25rem .42rem;
+    font-size:.78rem;line-height:1.15}
+  .lista-pasos-banco{padding:.7rem .6rem}
+  .lista-pasos-banco .acciones-lista{display:grid;
+    grid-template-columns:1fr 1fr;gap:.45rem}
+  /* Sin partir palabras: «Seleccionar y ver datos» parte por
+     los espacios, nunca dentro de «Seleccionar». */
+  .lista-pasos-banco .acciones-lista .boton{min-height:48px;
+    min-width:0;padding:.45rem .35rem;white-space:normal;
+    overflow-wrap:normal;word-break:normal;hyphens:none}
+  /* En estrecho las acciones de la ventana van en una fila
+     compacta, palabras enteras: el alto que ganan va a las
+     filas de la tabla, que se ven al abrir. */
+  .banco-panel .banco-panel-acciones .boton{flex:1 1 4.4rem;
+    padding:.3rem .15rem;font-size:.82rem}
+  .banco-paleta{width:100%;max-height:70dvh;padding:.7rem}
+  .banco-pieza-paleta{min-height:48px}
+  .descubrimiento-r.sin-r{grid-template-columns:1fr}
+  /* Dashboard cifras primero: titulo, resumen y barra
+     secundaria ceden sin esconder ningun control; la primera
+     pieza de cifras entra en primera vista y el resto baja
+     en el orden del usuario en una columna. */
+  #etapa-informes h1{font-size:1.25rem;margin:.1rem 0}
+  #informes-resumen-hoy{margin:.1rem 0 .25rem;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #etapa-informes .pastilla-etapa{margin:.1rem 0}
+  #etapa-informes .barra-dashboard{gap:.35rem;padding:.35rem}
+  #etapa-informes .barra-dashboard .boton{padding:.4rem .6rem}
+  .dashboard-contexto{margin:.3rem 0}
+  /* Cifras exactas todas en la primera vista: la etiqueta sigue a todo ancho como cerro
+       (nombres largos enteros por palabras), pero el
+     grupo se compacta (etiqueta, cifra y barra justas) y la
+     pieza crece en la rejilla movil si su alto guardado no
+     da:
+     ninguna cifra queda tras scroll interno de la tarjeta. */
+  .dashboard-lienzo .pieza-dashboard{padding:.45rem .6rem}
+  .dashboard-lienzo .enviado-grupos{gap:.2rem;overflow:visible}
+  .dashboard-lienzo .enviado-grupo{gap:.05rem}
+  .dashboard-lienzo .enviado-grupo-etiqueta{font-size:.95rem;
+    line-height:1.2}
+  .dashboard-lienzo .vista-grupo-boton{min-height:48px;
+    padding:.1rem}
+  .dashboard-lienzo .enviado-cifra .enviado-grupo-cifra{
+    font-size:1.25rem;line-height:1.1}
+  .dashboard-lienzo .enviado-reparto .enviado-grupo-cifra{
+    font-size:1.05rem}
+  .dashboard-lienzo .enviado-barra{height:.4rem}
+  .dashboard-lienzo .enviado-nota{margin:.2rem 0 0;
+    font-size:.8rem;line-height:1.25}
+  .dashboard-lienzo .aviso-pieza-enviado{margin:.2rem 0;
+    font-size:.8rem;line-height:1.25}
+  #etapa-informes h1{font-size:1.15rem;margin:0}
+  .dashboard-contexto{margin:.15rem 0;font-size:.88rem}
+  .dashboard-lienzo .pieza-cabecera h3{margin:0}
+  #etapa-informes .barra-dashboard{gap:.25rem}
+  #etapa-informes .barra-dashboard .boton{padding:.3rem .5rem;
+    font-size:.88rem}
+  .vista-detalle-inferior{bottom:calc(88px + env(safe-area-inset-bottom));
+    max-height:60dvh}
+  /* Editar: Subir/Bajar en palabra y asas de dedo de verdad
+     (>=48) en la pieza seleccionada, sin tapar titulo ni
+     cifra: la esquina crece hacia fuera del borde. */
+  .dashboard-lienzo.editando .pieza-barra-edicion
+    .subir-bajar{display:inline-flex;min-height:48px;
+    height:auto;align-items:center;padding:.4rem .7rem;
+    font-weight:700}
+  .dashboard-lienzo.editando .pieza-asa{min-height:48px}
+  .dashboard-lienzo.editando .pieza-barra-edicion .boton{
+    min-height:48px;height:auto}
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-handle{
+    touch-action:none}
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-se,
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-sw,
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-ne,
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-nw{
+    width:48px;height:48px}
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-e,
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-w{
+    width:48px}
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-n,
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-s{
+    height:48px}
+  /* Las acciones de la pieza van sobre las asas: el asa
+     oeste de 48 tapaba el centro de «mover» y de «Quitar» y
+     tocar ahi redimensionaba en vez de mover o quitar. La
+     barra no captura el dedo entre botones (pointer-events
+     en los hijos), asi las asas se siguen agarrando por los
+     huecos y por todo el borde fuera de la barra, sin tapar
+     cifra ni titulo. */
+  .dashboard-lienzo.editando .pieza-barra-edicion{
+    position:relative;z-index:30;pointer-events:none}
+  .dashboard-lienzo.editando .pieza-barra-edicion>*{
+    pointer-events:auto}
+  /* Objetivo de dedo 48 sin tapar la cifra: el asa de esquina
+     se ve como tinte suave, no como bloque solido. */
+  .dashboard-lienzo.editando .grid-stack-item>.ui-resizable-se{
+    background:color-mix(in srgb,var(--flujo) 22%,transparent);
+    border-radius:14px 0 0 0}
+  /* Ajustes en columna: buscador arriba, temas del acordeon
+     antes que Dependencias abierta, y el DOM sigue a ese
+     orden en estrecho (Tab y lector van como se ve). Guardar se
+     queda junto al titulo donde lo cerro, tambien el
+     primero en el Tab tras el titulo: ese es el compromiso
+     declarado, no un salto. Banda de capitulos compacta y
+     ninguna tarjeta escondida. */
+  #etapa-herramientas.visible{display:flex;flex-direction:column}
+  #etapa-herramientas>*{order:8}
+  #etapa-herramientas .pastilla-etapa{order:0;align-self:flex-start}
+  #etapa-herramientas .cabecera-ajustes{order:1}
+  #subtitulo-ajustes{order:2;margin:.15rem 0 .3rem}
+  #etapa-herramientas .buscador-ayuda{order:3}
+  #banda-capitulos{order:4;margin:.4rem 0;gap:.35rem}
+  #banda-capitulos button{min-height:48px;padding:.4rem .65rem}
+  #acordeon-ajustes{order:5;margin:.4rem 0}
+  #lista-ajustes-superior{order:6;margin:.4rem 0}
+  #lista-ajustes-inferior{order:7;margin:.4rem 0}
+  /* Programar: el fallo y Reintentar viven en la tarjeta de
+     su programacion; titulo y crear ceden para la primera
+     vista. */
+  #etapa-programar h1{font-size:1.25rem;margin:.1rem 0}
+  #programar-proyecto-actual{margin:.1rem 0 .3rem}
+  .fila-crear-programar{margin:.3rem 0}
+  .fila-crear-programar p{display:none}
+  .programacion .aviso-pasada{margin:.6rem 0 0;padding:.7rem .8rem}
+  .programacion .aviso-pasada h2{font-size:1.02rem;margin:.1rem 0}
+  .programacion .aviso-pasada p{margin:.3rem 0}
+  .programacion .aviso-pasada .fila-botones .boton{flex:1 1 auto}
+  /* Primera vista medida 390x900: ceden titulo, resumen
+     y cabeceras, nunca la accion ni la cifra. */
+  .fila-familias-r .contador-grupo{display:inline;
+    font-size:.82rem;opacity:.85;white-space:nowrap}
+  .fila-familias-r .chip-grupo{gap:.3rem}
+  #etapa-herramientas .pastilla-etapa{margin:.1rem 0}
+  #etapa-herramientas .cabecera-ajustes h1{font-size:1.25rem;
+    margin:.1rem 0}
+  #subtitulo-ajustes{display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  #banda-capitulos button{padding:.3rem .55rem;font-size:.92rem}
+  #etapa-programar .pastilla-etapa{margin:.1rem 0}
+  .programacion{padding:.7rem .8rem}
+  .cabecera-programacion{gap:.6rem}
+  .disco-programacion{width:40px;height:40px;font-size:1.1rem}
+  .programacion h3{margin:.05rem 0 .15rem}
+  .subtitulo-programacion{margin:.05rem 0;font-size:.92rem}
+  .pastilla-programacion{border-radius:16px;padding:.25rem .6rem;
+    margin:.15rem 0;font-size:.92rem}
+  .resumido-programacion{margin:.15rem 0}
+  /* En la tarjeta el fallo se lee y Reintentar entra en
+     primera vista: titulo, botones y despues el que/porque
+     entero (el orden de lectura no cambia). */
+  .programacion .aviso-en-tarjeta{display:flex;
+    flex-direction:column}
+  .programacion .aviso-en-tarjeta h2{order:1}
+  .programacion .aviso-en-tarjeta .fila-botones{order:2;
+    margin:.3rem 0}
+  .programacion .aviso-en-tarjeta p{order:3}
+  /* Dialogos: una columna, objetivos 48 (aqui
+     solo se asegura el ancho a 320 sin solapes). */
+  dialog{max-width:calc(100vw - 1rem);box-sizing:border-box}
+}
+@media print{
+  .boton-anadir-movil,.formatos-zona-movil,.subir-bajar{
+    display:none!important}
+}
+@media print{
+  nav.etapas,.banda-aviso-movil{display:none!important}
+  main,.aviso-tema,.aviso-sesion{margin-left:0}
+  body{padding-bottom:0}
+}
+
+/* Densidad, letra y zoom. Guia visual
+   2.4 manda sobre la nota de la: compacta aprieta aire
+   y fila (rellenos 24/32 -> 12/16) y solo la letra nombrada
+   (datos 15/1,35 -> 13/1,25, KPI 42 -> 40, tarjeta 19 ->
+   17-19); ayuda 15/1,45, cuentas, subtexto, estado y letra
+   de interfaz identicos en las dos densidades, y objetivos
+   >=48 tambien en compacta y movil. Letra y densidad mandos
+   separados con previa de lista y Guardar; densidad del programa entero en este
+   equipo. Zoom 200% por ancho util: <=760 una columna sin
+   desplazamiento de lado; 761-1023 carril + PC estrecho.
+   Tabla ancha en <=760 ficha por fila con conmutador
+   Ficha/Tabla; la tabla lateral solo si se pide, avisada en
+   palabra. El compacto automatico por celda del Dashboard
+   no es la densidad del usuario: vecino declarado, en
+   <=760 sus objetivos suben a 48 igualmente.*/
+:root{--relleno-tarjeta:1.5rem;--hueco-rejilla:1rem;
+  --hueco-grupo:2rem;--hueco-lista:.7rem;
+  --relleno-fila:.75rem .9rem;--relleno-celda:.55rem .75rem}
+:root[data-densidad="compacta"]{--relleno-tarjeta:.75rem;
+  --hueco-rejilla:.5rem;--hueco-grupo:1rem;--hueco-lista:.4rem;
+  --relleno-fila:.45rem .6rem;--relleno-celda:.3rem .55rem}
+/* Tokens del programa entero: tarjetas, listas de Trabajo
+   y del banco, proyectos, salidas, Programar, Ajustes y
+   dialogos leen los mismos tokens. En comoda se conserva el
+   aire cerrado por; compacta aprieta medido. */
+.tarjeta{padding:var(--relleno-tarjeta)}
+.rejilla-proyectos,.lista-acordeones-ajustes,.acordeon-ajustes{
+  gap:var(--hueco-rejilla)}
+#filas-lista-pasos,#filas-lista-banco{display:grid;
+  gap:var(--hueco-lista);list-style:none;margin:0;padding:0}
+.tarjeta-lista{padding:var(--relleno-fila)}
+.fila-lista-paso{padding:var(--relleno-fila)}
+:root[data-densidad="compacta"] .tarjeta-proyecto,
+:root[data-densidad="compacta"] .programacion,
+:root[data-densidad="compacta"] .detalle-salida-activa,
+:root[data-densidad="compacta"] .lista-pasos-trabajo,
+:root[data-densidad="compacta"] .lista-pasos-banco,
+:root[data-densidad="compacta"] .cuerpo-acordeon,
+:root[data-densidad="compacta"] .ficha-fila{padding:.75rem}
+:root[data-densidad="compacta"] dialog{padding:.75rem}
+:root[data-densidad="compacta"] .cabecera-acordeon{
+  padding:.45rem .75rem}
+:root[data-densidad="compacta"] .pestana-salida{
+  padding-top:.35rem;padding-bottom:.35rem}
+:root[data-densidad="compacta"] main section+section{
+  margin-top:var(--hueco-grupo)}
+/* Letra que no se cobra: excepción escrita de la guía. */
+table.datos,table.tabla-resultante,table.tabla-cambios,
+table.previa-antes-despues{font-size:.9375rem;line-height:1.35;
+  font-variant-numeric:tabular-nums}
+:root[data-densidad="compacta"] table.datos,
+:root[data-densidad="compacta"] table.tabla-resultante,
+:root[data-densidad="compacta"] table.tabla-cambios,
+:root[data-densidad="compacta"] table.previa-antes-despues{
+  font-size:.8125rem;line-height:1.25}
+table.datos td{padding:var(--relleno-celda)}
+.ayuda,.ayuda-ajustes,.previa-ayuda{font-size:.9375rem;
+  line-height:1.45}
+/* Sin regla compacta para la ayuda: la de arriba manda en
+   las dos densidades. */
+.dashboard-lienzo .enviado-cifra-grande{font-size:2.625rem;
+  line-height:1.1}
+:root[data-densidad="compacta"] .dashboard-lienzo
+  .enviado-cifra-grande{font-size:2.5rem}
+.titulo-acordeon,.nombre-tarjeta-lista{font-size:1.1875rem;
+  font-weight:700}
+:root[data-densidad="compacta"] .titulo-acordeon,
+:root[data-densidad="compacta"] .nombre-tarjeta-lista{
+  font-size:1.0625rem}
+/* En estrecho manda la misma medida que en ancho: fuera la
+   bajada de toda tabla a 14px en <=700 con comoda y las
+   previas de editor/banco encogidas por ancho. */
+@media (max-width:760px){
+  table.datos,table.tabla-resultante,
+  #dialogo-nodo #nodo-previa table,
+  #previa-pieza-banco table.tabla-resultante{
+    font-size:.9375rem;line-height:1.35}
+  :root[data-densidad="compacta"] table.datos,
+  :root[data-densidad="compacta"] table.tabla-resultante,
+  :root[data-densidad="compacta"] #dialogo-nodo
+    #nodo-previa table,
+  :root[data-densidad="compacta"] #previa-pieza-banco
+    table.tabla-resultante{font-size:.8125rem;line-height:1.25}
+}
+/* Estado en palabra: comoda pastilla, compacta en la
+   linea del subtexto en las listas de piezas, mismo texto.
+   Salidas y Programar conservan su estado. */
+:root[data-densidad="compacta"] .estado-lista,
+:root[data-densidad="compacta"] .banco-estado{
+  background:none;border:0;border-radius:0;padding:0;
+  font-size:.85rem;text-align:left}
+:root[data-densidad="compacta"] .tarjeta-lista{
+  grid-template-columns:auto auto minmax(0,1fr)}
+:root[data-densidad="compacta"] .marcas-tarjeta-lista{
+  grid-column:3;justify-items:start;display:flex;
+  flex-wrap:wrap;gap:.35rem;align-items:center}
+:root[data-densidad="compacta"] .protagonista-lista{
+  grid-template-columns:auto minmax(0,1fr)}
+:root[data-densidad="compacta"] .protagonista-lista
+  .marcas-tarjeta-lista{grid-column:2}
+/* Objetivos >=48 tambien con compacta: el objetivo real,
+   no el dibujo. Excepciones cerradas declaradas: mini visual
+    de 40 con objetivo 48, nombre de etapa 11px en la
+   barra, casilla de 24 con su etiqueta de 48, distintivos
+   no tocables y compacto de celda del Dashboard en PC. */
+button,a.boton,[role="button"],input,select,summary,.boton{
+  min-height:48px!important}
+label:has(>input[type="checkbox"]),
+label:has(>input[type="radio"]){min-height:48px;
+  display:flex;align-items:center;gap:.5rem}
+@media (max-width:760px){
+  .dashboard-lienzo.compacto .pieza-detalle summary,
+  .dashboard-lienzo.compacto .buscador-detalle input,
+  .dashboard-lienzo.compacto .pieza-cabecera
+    .boton-procedencia,
+  .dashboard-lienzo.compacto .pieza-indicador
+    [data-detalle-cifra]{min-height:48px!important}
+  .dashboard-lienzo.compacto .pieza-cabecera
+    .boton-pieza-completa{width:48px;height:48px;
+    min-width:48px;min-height:48px}
+}
+/* Previa de lista: la misma lista comoda/compacta con la
+   letra del borrador, ademas de cifra, ayuda y boton. Nada
+   se aplica fuera de la tarjeta hasta Guardar. */
+.previa-lista{list-style:none;margin:.6rem 0;padding:0;
+  display:grid;gap:.7rem}
+.previa-lista li{display:flex;gap:.6rem;align-items:center;
+  flex-wrap:wrap;background:var(--superficie);
+  border:1px solid var(--linea);border-radius:12px;
+  padding:.75rem .9rem}
+.previa-lista .disco-previa{flex:0 0 auto;width:48px;
+  height:48px;border-radius:50%;display:grid;
+  place-items:center;background:var(--chip-fondo);
+  color:var(--flujo-oscuro);font-weight:700}
+.previa-lista .textos-previa{flex:1 1 10rem;min-width:0;
+  display:grid;gap:.1rem}
+.previa-lista .nombre-previa{font-weight:700;
+  font-size:1.1875em;color:var(--titulo)}
+.previa-lista .que-previa{color:var(--tinta-suave)}
+.previa-lista .estado-previa{display:inline-flex;
+  padding:.28rem .65rem;border-radius:999px;font-weight:700;
+  font-size:.85em;background:var(--ok-fondo);
+  color:var(--ok);border:1px solid var(--ok)}
+.previa-lista .estado-previa.espera{background:var(--aviso-fondo);
+  color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.previa-letra[data-densidad-previa="compacta"]{padding:.75rem}
+.previa-letra[data-densidad-previa="compacta"] .previa-lista{
+  gap:.4rem}
+
+/* De una pasada: cuenta entera, tarta etiquetada y filtro de
+   corte ya calculado en la propia tarjeta. */
+.enviado-cuenta{margin:.35rem 0}
+.pastilla-cuenta{display:inline-flex;padding:.22rem .7rem;
+  border-radius:999px;font-weight:700;font-size:.88rem;
+  background:var(--ok-fondo);color:var(--ok);
+  border:1px solid var(--ok)}
+.filtro-corte{display:flex;align-items:center;gap:.6rem;
+  flex-wrap:wrap;margin:.2rem 0 .6rem}
+.filtro-corte-etiqueta{font-weight:700;color:var(--titulo)}
+.filtro-corte-select{min-height:48px;max-width:100%;
+  padding:.5rem .8rem;border-radius:10px;font:inherit;
+  color:var(--tinta);background:var(--superficie);
+  border:1px solid var(--linea)}
+.filtro-corte-select:focus-visible{outline:3px solid var(--foco);
+  outline-offset:2px}
+.tarta-envoltura{display:flex;gap:1.2rem;align-items:center;
+  flex-wrap:wrap}
+.tarta-svg{flex:1 1 340px;min-width:min(340px,100%);
+  max-width:560px;height:auto}
+.tarta-etiqueta{font-size:15px;font-weight:700;fill:var(--titulo)}
+.tarta-porcentaje{font-size:14px;fill:var(--tinta-suave);
+  font-variant-numeric:tabular-nums}
+.tarta-guia{fill:none;stroke:var(--tinta-suave);stroke-width:1.2}
+.tarta-leyenda{flex:1 1 260px;min-width:min(260px,100%);
+  list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.tarta-leyenda li{margin:0}
+.tarta-leyenda-fila{display:grid;width:100%;min-height:48px;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:.6rem;align-items:center;padding:.45rem .6rem;
+  border:0;border-radius:10px;background:transparent;
+  color:var(--tinta);font:inherit;text-align:left;cursor:pointer}
+.tarta-leyenda-fila:hover{background:var(--pista)}
+.tarta-leyenda-fila:focus-visible{outline:3px solid var(--foco);
+  outline-offset:2px}
+.tarta-punto{width:14px;height:14px;border-radius:4px;flex:none}
+.tarta-leyenda-nombre{font-weight:600;overflow-wrap:anywhere}
+.tarta-leyenda-porcentaje{color:var(--tinta-suave);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.tarta-leyenda-cifra{font-weight:700;color:var(--titulo);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:760px){
+  .tarta-envoltura{flex-direction:column;align-items:stretch}
+  .tarta-svg{flex:none;width:100%;max-width:none}
+  .tarta-leyenda{flex:none;width:100%}
+  .filtro-corte-select{flex:1 1 12rem}
+}
+.dashboard-lienzo:not(.editando) .enviado-grupos{
+  overflow:visible}
+
+/* Botón de forma sin truncar, tarta junto a su
+   leyenda sin hueco, KPI centrado en su tarjeta y nota de corte
+   separada de la etiqueta. */
+.edicion-forma strong{white-space:normal;overflow:visible;
+  text-overflow:clip;overflow-wrap:anywhere}
+.tarta-envoltura{gap:.8rem;max-width:920px}
+.tarta-svg{flex:1 1 380px;max-width:560px}
+.tarta-leyenda{flex:1 1 260px;max-width:430px}
+.dashboard-lienzo .kpi-cifra{flex:1 1 auto;justify-content:center}
+.dashboard-lienzo .filtro-corte + .enviado-nota{margin:.1rem 0 .7rem}
+.dashboard-lienzo .banda-cifra-sola{margin-top:.35rem}
+@media (max-width:760px){
+  .tarta-svg{max-width:none}
+}

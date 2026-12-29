@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="herramientas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <section class="etapa" id="etapa-herramientas">
+    <p class="pastilla-etapa">Ajustes y ayuda</p>
+    <div class="cabecera-ajustes">
+      <div class="titulo-con-ayuda"><h1>Ajustes</h1><button type="button" class="ayuda-info" data-ayuda-titulo="Ajustes y ayuda" data-ayuda-texto="Abre un tema cada vez: los demás quedan recogidos. Tema, letra y densidad se ven en su previa y nada se guarda hasta pulsar «Guardar cambios». Restablecer solo toca la apariencia. El buscador y los capítulos enseñan solo lo que buscas, sin salir de aquí." aria-label="Ayuda: Ajustes y ayuda">ⓘ Ayuda</button></div>
+      <div class="acciones-ajustes">
+        <span id="ajustes-guardado-aviso" role="status" hidden></span>
+        <button type="button" class="boton" id="ajustes-guardar" disabled>Guardar cambios</button>
+        <button type="button" class="boton secundario" id="ajustes-descartar" disabled>Descartar</button>
+      </div>
+    </div>
+    <p class="suave" id="subtitulo-ajustes">Abre un tema cada vez. Nada se guarda hasta pulsar «Guardar cambios».</p>
+    <div class="buscador-ayuda">
+      <label for="buscar-ayuda">¿Qué quieres hacer?
+        <span>Escríbelo en llano</span></label>
+      <div class="buscador-ayuda-fila">
+        <span class="lupa-ayuda" aria-hidden="true">⌕</span>
+        <input type="search" id="buscar-ayuda" autocomplete="off"
+          placeholder="Por ejemplo: instalar R, copia, llave, atajos…"
+          aria-describedby="resultado-ayuda-texto">
+      </div>
+      <p id="resultado-ayuda-texto" role="status">Escribe en llano: te enseño los apartados que encajan.</p>
+      <div class="encajes-ayuda" id="encajes-ayuda"></div>
+    </div>
+    <nav class="banda-capitulos" id="banda-capitulos"
+      aria-label="Filtrar Ajustes y ayuda por capítulo">
+      <button type="button" data-capitulo="todo" class="actual" aria-current="true">Todo <span class="capitulo-actual">· actual</span></button>
+      <button type="button" data-capitulo="ajustes">Ajustes <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="empezar">Empezar <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="traer">Traer datos <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="lienzo">Lienzo <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="salida-r">Salida y R <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="dependencias">Dependencias externas <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="extras">Extras <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="copia">Copia <span class="capitulo-actual" hidden>· actual</span></button>
+      <button type="button" data-capitulo="version">Versión <span class="capitulo-actual" hidden>· actual</span></button>
+    </nav>
+    <div class="lista-acordeones-ajustes" id="lista-ajustes-superior">
+      <div class="tarjeta-acordeon acordeon-dependencias"
+        id="acordeon-dependencias" data-acordeon="dependencias"
+        data-capitulo-bloque="dependencias salida-r">
+        <h2 class="encabezado-acordeon"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-dependencias"
+          aria-expanded="false" aria-controls="panel-dependencias">
+          <span class="disco-acordeon" aria-hidden="true">R+P</span>
+          <span><span class="titulo-acordeon">Dependencias externas</span>
+          <span class="resumen-acordeon" id="resumen-dependencias">Cerrada · comprobando R y Parquet…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-dependencias" role="region" hidden
+          aria-labelledby="boton-acordeon-dependencias">
+      <div class="apartado-dependencia" id="tarjeta-r-ayuda">
+        <div class="cabecera-dependencia"><span class="disco-dependencia" aria-hidden="true">R</span><h2 id="titulo-tarjeta-r" tabindex="-1">R, el lenguaje del banco</h2></div>
+        <p><strong>Opcional y gratuito.</strong> Sin R el banco se vuelve gris; el resto sigue igual.</p>
+        <p id="estado-r" role="status">Comprobando si R está en este equipo…</p>
+        <p class="suave" id="donde-r" hidden></p>
+        <p id="explicacion-descarga-aparte-r"><strong>Se descarga aparte</strong> porque es un programa completo de otro equipo. El enlace va al sitio oficial y tú decides.</p>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="instalar-paquetes-r" hidden>
+            Instalar los paquetes que faltan</button>
+          <a class="boton parejo" id="enlace-r" href="https://cran.r-project.org/bin/windows/base/"
+            target="_blank" rel="noopener">Descargar R · sitio oficial (CRAN)</a>
+        </div>
+        <div class="mensaje" id="mensaje-r" role="status"></div>
+        <div class="guia-r" id="guia-r-manual">
+          <h3>Instalación paso a paso · checklist</h3>
+          <ol class="pasos-guia-r">
+            <li><label><input type="checkbox" data-paso-r><span>
+              <strong>Descarga R</strong> desde
+              <a class="enlace-boton" href="https://cran.r-project.org/bin/windows/base/"
+                target="_blank" rel="noopener">CRAN, «Download R for
+                Windows»</a> y pulsa «base».</span></label></li>
+            <li><label><input type="checkbox" data-paso-r><span>
+              <strong>Instálalo</strong> con doble clic y «Siguiente»
+              en todo; sin cambiar opciones ni ser administrador.</span></label></li>
+            <li><label><input type="checkbox" id="paso-r-comprobado"
+              disabled><span>
+              <strong>«Comprobar R» dice que está</strong>: esta
+              casilla la marca la comprobación, no tú.
+              <span id="estado-paso-r-comprobado">Todavía sin
+              comprobar que R esté.</span></span></label></li>
+          </ol>
+          <p class="suave" id="progreso-guia-r" role="status">0 de 3
+            pasos hechos.</p>
+        </div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario" id="comprobar-r">
+            Comprobar R</button>
+          <span class="nota-comprobar-r">Sin comprobar no se promete nada.</span>
+        </div>
+        <p class="suave" id="explicacion-r">Falta R: no viene incluido y no se instala solo. En Docker debe estar en el contenedor.</p>
+        <div class="criterio-visible" id="verificacion-r" role="status">
+          <p><strong>Descarga oficial de R:</strong> se comprueba con «Comprobar R».</p>
+        </div>
+        <details class="ayuda-ajustes" id="detalle-instala-r">
+          <summary>ⓘ Cómo se instala R</summary>
+          <p class="suave">Descárgalo del sitio oficial e instálalo con «Siguiente» en todo. Después pulsa «Comprobar R».</p>
+        </details>
+      </div>
+          <hr class="linea-dependencias">
+      <div class="apartado-dependencia" id="tarjeta-parquet">
+        <div class="cabecera-dependencia"><span class="disco-dependencia" aria-hidden="true">P</span><h2 id="titulo-tarjeta-parquet" tabindex="-1">Parquet, Feather y ORC</h2></div>
+        <p>Esos formatos necesitan el extra opcional «parquet», gratuito. El resto funciona sin él.</p>
+        <p id="estado-parquet" role="status">Comprobando si el extra
+          Parquet está en este equipo…</p>
+        <p class="suave" id="donde-parquet" hidden></p>
+        <p id="progreso-parquet" role="status" hidden></p>
+        <progress id="barra-parquet" max="100" value="0" hidden
+          aria-label="Progreso de la instalación del extra Parquet"></progress>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="instalar-parquet" hidden>
+            Instalar el extra Parquet</button>
+          <button type="button" class="boton secundario" id="comprobar-parquet">
+            Comprobar de nuevo</button>
+          <a class="enlace-boton" id="enlace-parquet" href="https://pypi.org/project/pyarrow/"
+            target="_blank" rel="noopener">pyarrow en PyPI (sitio oficial)</a>
+        </div>
+        <div class="mensaje" id="mensaje-parquet" role="status"></div>
+        <details class="ayuda-ajustes">
+          <summary>ⓘ Cómo se instala, con tu permiso</summary>
+          <p class="suave">Solo con tu permiso se descarga pyarrow desde PyPI y se comprueba antes de darlo por instalado. En Docker no se ofrece el botón.</p>
+        </details>
+      </div>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" id="tarjeta-extras-resumen"
+        data-acordeon="extras" data-capitulo-bloque="extras">
+        <h2 class="encabezado-acordeon" id="titulo-extras" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-extras"
+          aria-expanded="false" aria-controls="panel-acordeon-extras">
+          <span class="disco-acordeon" aria-hidden="true">E</span>
+          <span><span class="titulo-acordeon">Extras y conexión</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-extras">Comprobando llaves y red local…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-extras" role="region"
+          aria-labelledby="boton-acordeon-extras" hidden>
+          <p><strong>Llaves:</strong> <span id="resumen-llaves">comprobando…</span></p>
+          <p><strong>Red local:</strong> <span id="resumen-red">comprobando
+            el acceso…</span></p>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="ir-extras">
+              Ver llaves y red en su tarjeta</button>
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" id="tarjeta-copia-resumen"
+        data-acordeon="copia" data-capitulo-bloque="copia">
+        <h2 class="encabezado-acordeon" id="titulo-copia-resumen" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-copia"
+          aria-expanded="false" aria-controls="panel-acordeon-copia">
+          <span class="disco-acordeon" aria-hidden="true">C</span>
+          <span><span class="titulo-acordeon">Copia</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-copia">Comprobando tu copia…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-copia" role="region"
+          aria-labelledby="boton-acordeon-copia" hidden>
+          <p id="resumen-copia" role="status">Comprobando tu copia…</p>
+          <div class="fila-botones">
+            <button type="button" class="boton" id="hacer-copia-ahora">
+              Hacer copia ahora</button>
+          </div>
+          <p class="suave">Descarga la copia existente; no va cifrada.</p>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon caja-version" id="tarjeta-version"
+        data-acordeon="version" data-capitulo-bloque="version">
+        <h2 class="encabezado-acordeon" id="titulo-version" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-version"
+          aria-expanded="false" aria-controls="panel-acordeon-version">
+          <span class="disco-acordeon" aria-hidden="true">V</span>
+          <span><span class="titulo-acordeon">Versión</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-version">La versión que tienes instalada.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-version" role="region"
+          aria-labelledby="boton-acordeon-version" hidden>
+          <p class="version-sola">ETLMaster
+            <span id="version-herramientas">0.8.1</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="acordeon-ajustes" id="acordeon-ajustes">
+      <div class="tarjeta-acordeon" data-acordeon="tema"
+        data-capitulo-bloque="ajustes">
+        <h2 class="encabezado-acordeon"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-tema"
+          aria-expanded="false" aria-controls="panel-acordeon-tema">
+          <span class="disco-acordeon" aria-hidden="true">T</span>
+          <span><span class="titulo-acordeon">Tema</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-tema">Ahora: claro siempre.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-tema" role="region"
+          aria-labelledby="boton-acordeon-tema" hidden>
+          <select id="selector-tema" aria-label="Tema de la aplicación" hidden tabindex="-1">
+            <option value="automatico">Automático</option>
+            <option value="claro">Claro</option><option value="oscuro">Oscuro</option>
+          </select>
+          <div class="opciones-tema" role="group" aria-label="Tema">
+            <button type="button" class="opcion-tema" data-tema-opcion="automatico" aria-pressed="false">
+              <span class="miniatura-tema miniatura-automatico" aria-hidden="true"></span>
+              <span class="nombre-opcion-tema">Automático</span>
+              <span class="sub-opcion-tema">sigue a tu equipo</span></button>
+            <button type="button" class="opcion-tema" data-tema-opcion="claro" aria-pressed="true">
+              <span class="miniatura-tema miniatura-claro" aria-hidden="true"><span></span><span></span></span>
+              <span class="nombre-opcion-tema">Claro</span>
+              <span class="sub-opcion-tema">siempre claro</span></button>
+            <button type="button" class="opcion-tema" data-tema-opcion="oscuro" aria-pressed="false">
+              <span class="miniatura-tema miniatura-oscuro" aria-hidden="true"><span></span><span></span></span>
+              <span class="nombre-opcion-tema">Oscuro</span>
+              <span class="sub-opcion-tema">siempre oscuro</span></button>
+          </div>
+          <p class="suave" id="ayuda-tema-ajustes">Automático sigue a tu equipo. <span id="estado-equipo-tema">Ahora: claro.</span></p>
+          <p class="suave" id="estado-movimiento-equipo">Movimiento: sigue a tu equipo.</p>
+          <div class="previa-ajustes" id="previa-tema" data-previa-tema="claro">
+            <div class="previa-cabecera">
+              <span class="previa-etiqueta">Así se verá · previa en esta tarjeta</span>
+              <span class="distintivo-sin-guardar" data-distintivo-sin-guardar hidden>⚠ Cambios sin guardar</span>
+            </div>
+            <p class="previa-cifra">Online&nbsp; 1.375,25&nbsp;€</p>
+            <div class="previa-detalle">
+              <span>Tienda&nbsp; 410,40&nbsp;€</span>
+              <span class="previa-estado" id="previa-tema-estado">Claro · siempre claro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" data-acordeon="letra"
+        data-capitulo-bloque="ajustes">
+        <h2 class="encabezado-acordeon"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-letra"
+          aria-expanded="false" aria-controls="panel-acordeon-letra">
+          <span class="disco-acordeon" aria-hidden="true">Aa</span>
+          <span><span class="titulo-acordeon">Letra y densidad</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-letra">Ahora: letra normal · cómoda.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-letra" role="region"
+          aria-labelledby="boton-acordeon-letra" hidden>
+          <p class="etiqueta-ajuste" id="etiqueta-letra-ajustes">Letra</p>
+          <div class="grupo-opciones grupo-letra" role="group" aria-labelledby="etiqueta-letra-ajustes">
+            <button type="button" id="boton-letra-menos" data-letra-menos aria-label="Letra más pequeña">A−</button>
+            <button type="button" id="boton-letra-mas" data-letra-mas aria-label="Letra más grande">A+</button>
+            <span class="suave" id="estado-letra-ajustes" role="status">Letra normal</span>
+          </div>
+          <p class="etiqueta-ajuste" id="etiqueta-densidad-ajustes">Densidad</p>
+          <div class="grupo-opciones" role="group" aria-labelledby="etiqueta-densidad-ajustes">
+            <button type="button" data-densidad-opcion="comoda" aria-pressed="true">Cómoda</button>
+            <button type="button" data-densidad-opcion="compacta" aria-pressed="false">Compacta</button>
+          </div>
+          <p class="suave">Compacta aprieta el aire y las filas. Los botones y la ayuda no se encogen.</p>
+          <p class="donde-vive-ajustes" id="donde-vive-ajustes">Valen para todo el programa y se guardan en este equipo y navegador.</p>
+          <div class="previa-ajustes previa-letra" id="previa-letra"
+            data-densidad-previa="comoda">
+            <div class="previa-cabecera">
+              <span class="previa-etiqueta">Así se verá · previa en esta tarjeta</span>
+              <span class="distintivo-sin-guardar" data-distintivo-sin-guardar hidden>⚠ Cambios sin guardar</span>
+            </div>
+            <ul class="previa-lista" aria-label="La misma lista de piezas con la letra y la densidad de la previa">
+              <li><span class="disco-previa" aria-hidden="true">1</span>
+                <span class="textos-previa"><span class="nombre-previa">Ventas limpias</span>
+                <span class="que-previa">Quita duplicados y deja la tabla lista</span></span>
+                <span class="estado-previa">✓ Hecha</span></li>
+              <li><span class="disco-previa" aria-hidden="true">2</span>
+                <span class="textos-previa"><span class="nombre-previa">Ventas por canal</span>
+                <span class="que-previa">Suma el importe por canal</span></span>
+                <span class="estado-previa">✓ Seleccionada</span></li>
+              <li><span class="disco-previa" aria-hidden="true">3</span>
+                <span class="textos-previa"><span class="nombre-previa">Salida</span>
+                <span class="que-previa">Entrega el resultado para exportar</span></span>
+                <span class="estado-previa espera">○ Sin ejecutar</span></li>
+            </ul>
+            <p class="previa-cifra">Online&nbsp; 1.375,25&nbsp;€</p>
+            <p class="previa-datos" id="previa-letra-datos">Dato de tabla:
+              canal Online · importe 1.375,25&nbsp;€</p>
+            <div class="previa-detalle">
+              <span>Tienda&nbsp; 410,40&nbsp;€</span>
+              <span class="previa-estado" id="previa-letra-estado">Letra normal · cómoda</span>
+            </div>
+            <p class="previa-ayuda" id="previa-letra-ayuda">Ayuda: esta letra no se encoge.</p>
+            <button type="button" class="previa-objetivo" tabindex="-1"
+              aria-hidden="true">Botón de ejemplo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lista-acordeones-ajustes" id="lista-ajustes-inferior">
+      <div class="tarjeta-acordeon tarjeta-estado" id="tarjeta-proteccion"
+        data-acordeon="proteccion" data-capitulo-bloque="extras">
+        <h2 class="encabezado-acordeon" id="titulo-proteccion" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-proteccion"
+          aria-expanded="false" aria-controls="detalle-proteccion">
+          <span class="disco-acordeon" aria-hidden="true">P</span>
+          <span><span class="titulo-acordeon">Protección de tu panel</span>
+          <span class="resumen-acordeon" id="resumen-corto-proteccion">Comprobando la protección…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-proteccion" role="region"
+          aria-labelledby="boton-acordeon-proteccion" hidden>
+        <div id="proteccion-estado" role="status">Comprobando la
+          protección del proyecto activo…</div>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="revisar-proteccion">
+            Revisar la protección</button>
+          <button type="button" class="boton secundario"
+            id="revisar-personales">Revisar datos personales</button>
+        </div>
+        <div class="mensaje" id="mensaje-proteccion" role="status"></div>
+        <details class="ayuda-ajustes">
+          <summary>ⓘ Qué protege esto y qué no</summary>
+          <p class="suave">Revisa quién entra, qué datos personales se ocultan al compartir y si hay copia. No convierte esto en un servicio público de internet.</p>
+        </details>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon tarjeta-estado" id="tarjeta-llaves-fuentes"
+        data-acordeon="llaves" data-capitulo-bloque="traer extras">
+        <h2 class="encabezado-acordeon" id="titulo-llaves" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-llaves"
+          aria-expanded="false" aria-controls="detalle-llaves">
+          <span class="disco-acordeon" aria-hidden="true">L</span>
+          <span><span class="titulo-acordeon">Llaves de fuentes</span>
+          <span class="resumen-acordeon" id="resumen-corto-llaves">Comprobando tus llaves…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-llaves" role="region"
+          aria-labelledby="boton-acordeon-llaves" hidden>
+        <p id="llaves-declaracion" role="status">Comprobando tus
+          llaves de fuentes…</p>
+        <ul id="llaves-lista"></ul>
+        <div id="llaves-mensaje" class="mensaje" role="status"></div>
+        <p class="suave">Ninguna llave se enseña aquí. Guardada, la pasada automática trae la fuente sola.</p>
+        <details class="ayuda-ajustes">
+          <summary>ⓘ Qué protege esto y qué no</summary>
+          <p class="suave">La llave guardada vive en el llavero de este equipo o cifrada en tu cuenta, nunca en el proyecto. No viaja en copias: al restaurar habrá que volver a meterla.</p>
+        </details>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon tarjeta-estado" id="tarjeta-acceso-modo"
+        data-acordeon="acceso" data-capitulo-bloque="extras">
+        <h2 class="encabezado-acordeon" id="titulo-acceso" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-acceso"
+          aria-expanded="false" aria-controls="detalle-acceso">
+          <span class="disco-acordeon" aria-hidden="true">A</span>
+          <span><span class="titulo-acordeon">Acceso</span>
+          <span class="resumen-acordeon" id="resumen-corto-acceso">Comprobando en qué modo estás…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-acceso" role="region"
+          aria-labelledby="boton-acordeon-acceso" hidden>
+        <p id="declaracion-modo" role="status">Comprobando en qué modo
+          estás…</p>
+        <div id="acceso-estado-detalle" role="status"></div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario"
+            id="ir-cambiar-contrasena" hidden>Cambiar mi
+            contraseña</button>
+        </div>
+        <details class="ayuda-ajustes">
+          <summary>ⓘ Qué protege esto y qué no</summary>
+          <p class="suave">En este equipo protege tu usuario del equipo. Con cuenta en servidor, cada cuenta ve solo lo suyo; sin correo de recuperación.</p>
+        </details>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" id="tarjeta-copia-local"
+        data-acordeon="copia-local" data-capitulo-bloque="copia">
+        <h2 class="encabezado-acordeon" id="titulo-copia-local" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-copia-local"
+          aria-expanded="false" aria-controls="detalle-copia-local">
+          <span class="disco-acordeon" aria-hidden="true">C</span>
+          <span><span class="titulo-acordeon">Copia de seguridad</span>
+          <span class="resumen-acordeon" id="resumen-corto-copia-local">Comprobando tu copia…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-copia-local" role="region"
+          aria-labelledby="boton-acordeon-copia-local" hidden>
+        <p>Lleva tus proyectos y tus datos. No lleva contraseñas ni la conexión de Google.</p>
+        <div id="copia-local-estado" role="status">Comprobando tu
+          copia de seguridad…</div>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="descargar-copia-local">
+            Descargar mi copia de seguridad</button>
+          <label class="boton secundario" for="probar-copia-local">
+            Probar una copia sin tocar lo mío</label>
+          <input type="file" id="probar-copia-local" accept=".zip"
+            class="solo-lector">
+          <label class="boton secundario" for="restaurar-copia-local">
+            Restaurar una copia</label>
+          <input type="file" id="restaurar-copia-local" accept=".zip"
+            class="solo-lector">
+        </div>
+        <div class="mensaje" id="mensaje-copia-local" role="status"></div>
+        <details class="ayuda-ajustes">
+          <summary>ⓘ Qué protege esto y qué no</summary>
+          <p class="suave">La copia no va cifrada: guárdala como una llave. Probarla no toca lo tuyo.</p>
+        </details>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon tarjeta-estado" id="tarjeta-registro"
+        data-acordeon="registro" data-capitulo-bloque="extras">
+        <h2 class="encabezado-acordeon" id="titulo-registro" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-registro"
+          aria-expanded="false" aria-controls="detalle-registro">
+          <span class="disco-acordeon" aria-hidden="true">R</span>
+          <span><span class="titulo-acordeon">Registro: quién hizo qué</span>
+          <span class="resumen-acordeon" id="resumen-corto-registro">Comprobando el registro…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-registro" role="region"
+          aria-labelledby="boton-acordeon-registro" hidden>
+        <div id="registro-resumen" role="status">Comprobando el
+          registro…</div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario"
+            id="ver-registro-entero" aria-expanded="false">
+            Ver el registro entero</button>
+        </div>
+        <div id="registro-entero" hidden></div>
+        <details class="ayuda-ajustes">
+          <summary>ⓘ Qué protege esto y qué no</summary>
+          <p class="suave">Apunta quién hizo qué y cuándo, sin datos personales ni contraseñas. Se conserva 12 meses.</p>
+        </details>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" id="tarjeta-cuenta-servidor"
+        data-acordeon="copia-cuenta" data-capitulo-bloque="copia" hidden>
+        <h2 class="encabezado-acordeon" id="titulo-copia-cuenta" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-copia-cuenta"
+          aria-expanded="false" aria-controls="detalle-copia-cuenta">
+          <span class="disco-acordeon" aria-hidden="true">C</span>
+          <span><span class="titulo-acordeon">Copia de seguridad</span>
+          <span class="resumen-acordeon" id="resumen-corto-copia-cuenta">Comprobando tu copia…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-copia-cuenta" role="region"
+          aria-labelledby="boton-acordeon-copia-cuenta" hidden>
+        <p>Tu cuenta: <strong id="cuenta-correo-ajustes"></strong>. La
+          copia lleva tus proyectos y tus datos, no tu contraseña.</p>
+        <p>La sesión se cierra sola a los 30 minutos sin uso, con aviso
+          antes para seguir dentro.</p>
+        <div id="copia-cuenta-estado" role="status">Comprobando tu
+          copia de seguridad…</div>
+        <div class="fila-botones">
+          <button type="button" class="boton" id="descargar-copia-cuenta">
+            Descargar mi copia de seguridad</button>
+          <label class="boton secundario" for="probar-copia-cuenta">
+            Probar una copia sin tocar lo mío</label>
+          <input type="file" id="probar-copia-cuenta" accept=".zip"
+            class="solo-lector">
+          <label class="boton secundario" for="restaurar-copia-cuenta">
+            Restaurar una copia mía</label>
+          <input type="file" id="restaurar-copia-cuenta" accept=".zip"
+            class="solo-lector">
+        </div>
+        <h3>Cambiar mi contraseña</h3>
+        <p>La nueva: 10 caracteres o más. Se cierran tus demás sesiones.</p>
+        <div class="campo">
+          <label for="contrasena-actual">Contraseña actual</label>
+          <input type="password" id="contrasena-actual" autocomplete="current-password">
+        </div>
+        <div class="campo">
+          <label for="contrasena-nueva">Contraseña nueva</label>
+          <input type="password" id="contrasena-nueva" autocomplete="new-password">
+        </div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario" id="cambiar-contrasena">
+            Cambiar mi contraseña</button>
+        </div>
+        <div class="mensaje" id="mensaje-cuenta" role="status"></div>
+        </div>
+      </div>
+
+      <div class="tarjeta-acordeon" id="tarjeta-admin-servidor"
+        data-acordeon="admin" data-capitulo-bloque="extras" hidden>
+        <h2 class="encabezado-acordeon" id="titulo-admin" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-admin"
+          aria-expanded="false" aria-controls="detalle-admin">
+          <span class="disco-acordeon" aria-hidden="true">Ad</span>
+          <span><span class="titulo-acordeon">Administración del servidor</span>
+          <span class="resumen-acordeon" id="resumen-corto-admin">Cuentas, roles, cuota y bajas.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-admin" role="region"
+          aria-labelledby="boton-acordeon-admin" hidden>
+        <p>Solo para tu cuenta administradora: crear cuentas, roles, cuota y bajas.</p>
+        <p id="admin-registro-estado" role="status"></p>
+        <div id="admin-cuentas" role="status">Cargando cuentas…</div>
+        <h3>Crear una cuenta</h3>
+        <div class="campo"><label for="admin-nuevo-correo">Correo</label>
+          <input type="email" id="admin-nuevo-correo" autocomplete="off"></div>
+        <div class="campo"><label for="admin-nueva-contrasena">Contraseña inicial (10 caracteres o más)</label>
+          <input type="password" id="admin-nueva-contrasena" autocomplete="new-password"></div>
+        <div class="campo"><label for="admin-nuevo-rol">Rol</label>
+          <select id="admin-nuevo-rol"><option value="usuario">Usuario</option>
+          <option value="admin">Administrador</option></select></div>
+        <div class="fila-botones"><button type="button" class="boton" id="admin-crear-cuenta">Crear cuenta</button></div>
+        <h3>Restablecer la contraseña de una cuenta</h3>
+        <p>Sin correo de recuperación: pon una nueva (10 caracteres o más) y dísela por un camino seguro.</p>
+        <div class="campo"><label for="admin-restablecer-correo">Correo de la cuenta</label>
+          <input type="email" id="admin-restablecer-correo" autocomplete="off"></div>
+        <div class="campo"><label for="admin-restablecer-contrasena">Contraseña nueva</label>
+          <input type="password" id="admin-restablecer-contrasena" autocomplete="new-password"></div>
+        <div class="fila-botones"><button type="button" class="boton secundario" id="admin-restablecer">Restablecer contraseña</button></div>
+        <div class="mensaje" id="mensaje-admin" role="status"></div>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" id="tarjeta-red-local"
+        data-acordeon="red-local" data-capitulo-bloque="extras">
+        <h2 class="encabezado-acordeon"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-red-local"
+          aria-expanded="false" aria-controls="detalle-red-local">
+          <span class="disco-acordeon" aria-hidden="true">M</span>
+          <span><span class="titulo-acordeon" id="titulo-red-local" tabindex="-1">Probar en el móvil (red local)</span>
+          <span class="resumen-acordeon" id="resumen-corto-red-local">Comprobando el acceso…</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="detalle-red-local" role="region"
+          aria-labelledby="boton-acordeon-red-local" hidden>
+        <p id="texto-red-local">Solo responde en este equipo. En tu wifi de casa puedes probarlo en el móvil, sin cifrar: nunca en una wifi pública.</p>
+        <p id="estado-red-local" role="status">Comprobando…</p>
+        <p class="suave" id="ayuda-red-local">Para activarlo: <span class="mono">ETLMASTER_RED_LOCAL=1</span> en el <span class="mono">.env</span> y reinicia. Aquí saldrá la dirección para el móvil.</p>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon ayuda-ajustes" id="tarjeta-ayuda"
+        data-acordeon="ayuda"
+        data-capitulo-bloque="empezar traer lienzo extras" tabindex="-1">
+        <h2 class="encabezado-acordeon" id="titulo-ayuda" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-ayuda"
+          aria-expanded="false" aria-controls="panel-acordeon-ayuda">
+          <span class="disco-acordeon" aria-hidden="true">?</span>
+          <span><span class="titulo-acordeon">Ayuda</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-ayuda">Ejemplo, programar, límites, accesibilidad y atajos.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-ayuda" role="region"
+          aria-labelledby="boton-acordeon-ayuda" hidden>
+        <details id="detalle-visita-guiada">
+          <summary><span class="titular-ayuda">Repetir la visita guiada</span><span class="resumen-ayuda">El recorrido completo, paso a paso.</span></summary>
+          <p>La visita guiada enseña el flujo completo sobre las
+            pantallas reales del programa, con su proyecto abierto
+            o con el de ejemplo si todavía no tiene ninguno:
+            Proyectos, Llegada, Trabajo, Salida, Banco de cálculo
+            y Dashboard, con el extra Programar si quiere verlo.
+            Puede repetirla cuando quiera; al terminar verá de
+            nuevo el mensaje final.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="repetir-visita-guiada">
+              Repetir la visita guiada</button>
+          </div>
+        </details>
+        <details id="detalle-ejemplo">
+          <summary><span class="titular-ayuda">Ver el ejemplo</span><span class="resumen-ayuda">El camino completo con datos ficticios.</span></summary>
+          <p>Un proyecto de <strong>ejemplo</strong>, con datos
+            <strong>ficticios</strong> etiquetados como ejemplo, para ver el
+            camino completo sin tocar datos reales. Puedes borrarlo cuando
+            quieras.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="ajustes-ejemplo">
+              Crear el ejemplo con datos ficticios</button>
+          </div>
+          <div class="mensaje" id="mensaje-ajustes-ejemplo" role="status"></div>
+        </details>
+        <details id="detalle-programar-pasada">
+          <summary><span class="titular-ayuda">Programar la pasada: el archivo renovado cada mañana</span><span class="resumen-ayuda">La hora, la mesa de llegada y qué pasa si el archivo se mueve.</span></summary>
+          <p>En «6 · Programar» dejas la hora y, a esa hora, se trae
+            el archivo renovado de cada fuente y se ejecuta el
+            proyecto entero.</p>
+          <p>Cada archivo vive en su mesa de llegada: suéltalo o
+            elígelo allí y el programa guarda solo dónde vive; si se
+            mueve o se renombra, te lo dice y la pasada no se
+            ejecuta a medias.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario"
+              id="ir-programar-ayuda">Ir a 6 · Programar</button>
+          </div>
+        </details>
+                <details id="que-promete-etlmaster">
+          <summary><span class="titular-ayuda">Qué promete ETLMaster (límites honestos)</span><span class="resumen-ayuda">Filas, piezas y paneles que se prometen.</span></summary>
+          <p>Panel con salida de hasta <strong>200.000 filas</strong>
+            entera y con su total exacto, porque es lo medido dentro
+            del tiempo prometido en la aplicación real. Una fila por
+            encima el panel avisa con la cifra real y, sin elegir
+            otra salida, trabaja con una <strong>muestra guardada
+            declarada de 1.000 filas repartidas</strong> (ninguna
+            cifra de la muestra es el total, sin comparación contra
+            la muestra). Puedes <strong>agregar antes de pintar</strong>
+            (recomendada: el total se conserva; el conteo y los
+            valores distintos cuentan grupos, no clientes ni filas)
+            o <strong>seguir con todas asumiendo la espera hasta
+            500.000 filas</strong>; por encima seguir no es seguro,
+            porque el cálculo entero puede dejar la aplicación sin
+            responder, y quedan agregar o muestra. Elegir una salida
+            se puede deshacer o cambiar por otra sin perder la
+            composición ni los filtros.</p>
+          <p>Datos exportables hasta <strong>100.000 filas</strong>,
+            porque es lo que sale entero en un tiempo razonable: por
+            encima, el corte se declara en la ventana y dentro del
+            archivo, nunca en silencio. Hasta <strong>60 piezas por
+            panel</strong>, porque más ya no se lee de un vistazo en
+            una pantalla (la 61 se rechaza en llano: quita una o
+            parte el panel en otro) y <strong>20 paneles por
+            proyecto</strong>, porque más ya no se encuentra el panel
+            que buscas (el 21 se rechaza también al duplicar o
+            copiar: borra uno antes). Histórico de fotos conservado
+            <strong>13 meses</strong>, hasta 200 fotos por panel,
+            porque un año y un mes permite comparar contra el mismo
+            mes del año pasado sin guardar fotos para siempre; fuera
+            de plazo la foto ya no está y se dice por qué. En
+            dispersión y mapa de puntos, muestra repartida de
+            <strong>1.000 puntos</strong> declarada con su total
+            verdadero, porque más puntos se tapan unos a otros y no
+            se distingue nada; con 1.000 puntos o menos entran todos
+            sin declarar muestra.</p>
+          <p>Personas a la vez: en tu equipo, 1 persona; en modo
+            servidor, las cuentas que haya creado quien administra.
+            No se promete una cifra de personas a la vez que no se
+            haya medido.</p>
+          <p><strong>Lo que no se promete:</strong> volumen por
+            encima de 200.000 filas sin aviso ni espera, personas a
+            la vez sin medir, ni programación automática completa
+            todavía: «6 · Programar» ejecuta el proyecto entero a su
+            hora con la aplicación abierta o con el programador en
+            segundo plano en marcha (el arranque automático al iniciar
+            sesión llegará con el instalador), trayendo antes las
+            fuentes necesarias del proyecto o sin ejecutar ni pisar
+            las últimas cifras si alguna no llega; solo deja un archivo fuera si declaras una carpeta destino en esa programación, y nunca envía correo. Superar un límite no borra ni estropea
+            tu panel, tu proyecto ni tus fotos: volver dentro del
+            límite restaura las cifras enteras.</p>
+        </details>
+        <details id="declaracion-accesibilidad">
+          <summary><span class="titular-ayuda">Declaración de accesibilidad (alcance y huecos)</span><span class="resumen-ayuda">Qué se ha recorrido y qué falta.</span></summary>
+          <p><strong>Alcance revisado:</strong> el conjunto de la
+            aplicación —Proyectos, Llegada, Trabajo, Salida,
+            Dashboard, Programar y Ajustes— y el
+            <strong>HTML congelado</strong> que se exporta. Sobre
+            ese alcance se ha recorrido en la aplicación real con
+            el navegador <strong>Chromium</strong>: todo con
+            teclado en orden primero lo fundamental (en Trabajo,
+            la mesa, Ejecutar y Deshacer, los datos de la pieza
+            con vuelta a su origen, las etapas, la cabecera y al
+            final el resto de la etapa; en el resto, el
+            contenido, las etapas y la cabecera), con los dos
+            saltos «Saltar a la mesa» y «Saltar a Ejecutar»
+            siempre a la vista en Trabajo y salida de la página
+            tabulando en los dos extremos, sin trampa; foco
+            primario de doble filo visible parada a parada en
+            claro, oscuro y colores forzados, sin confundirse con
+            la selección ni con el aviso; atajos propios
+            enseñados junto a la acción y en esta Ayuda, sin
+            chocar con el navegador; contraste medido por pares
+            en claro y oscuro, incluido el texto sobre respaldo
+            sólido tras las capas translúcidas y el HTML
+            congelado fijo en claro; objetivos de
+            <strong>48 px o más</strong> también en compacta, con
+            letra grande y en móvil; estados nunca solo por
+            color, con su palabra; y Escape cerrando solo la capa
+            de arriba, devolviendo el foco a quien la abrió. La
+            referencia es WCAG 2.2 nivel AA, y esta declaración
+            dice también lo que falta: no se firma el AA completo
+            mientras queden los huecos de abajo.</p>
+          <p><strong>Lo que falta, sin esconderlo tras un «AA»
+            genérico:</strong></p>
+          <ul>
+            <li><strong>Revisión independiente (criterios 2.4.3,
+              2.4.7, 1.4.3, 2.5.8 y 4.1.2):</strong> la revisión
+              completa del contraste, el foco y el teclado
+              encontró puntos no enteros —respaldo sólido tras el
+              texto en las capas translúcidas, orden sin la cinta
+              de pasos entre la mesa y Ejecutar, salida de la
+              página tabulando, atajo de datos con el panel
+              recogido y esta misma declaración— que se han
+              corregido y recorrido en Chromium al corregirlos,
+              pero no se afirman corregidos ni cerrados hasta que
+              una revisión completa posterior los juzgue de
+              nuevo sobre todo el alcance.</li>
+            <li><strong>Simulación de personas (criterios 2.4.6,
+              3.2.3 y 1.3.1):</strong> las simulaciones con personas
+              de perfiles distintos resolviendo sus tareas todavía
+              no se han hecho. Hasta esa pasada no se afirma que
+              la utilidad para esas personas esté comprobada, solo
+              el recorrido técnico de arriba.</li>
+            <li><strong>Lector de pantalla NVDA en Windows
+              (criterios 4.1.2, 4.1.3, 2.4.6 y 1.3.1):</strong>
+              pendiente de escuchar en un Windows real las tareas
+              núcleo (entrar, filtrar, cruzar, detalle, comparar,
+              componer, exportar, avisos y protección) y el HTML
+              congelado. Los nombres, regiones y anuncios se han
+              comprobado con el árbol de accesibilidad de Chromium,
+              pero eso no sustituye a NVDA: hasta esa pasada
+              no se da por escuchado ni se firma el AA completo
+              del alcance.</li>
+            <li><strong>Fuente tarde con la cadencia vencida
+              (criterios 4.1.3 y 1.4.1):</strong> recorrida en
+              Chromium con el paso del tiempo simulado declarado
+              (cadencia declarada en la propia aplicación y última
+              llegada retrasada en una base de prueba desechable):
+              su anuncio único al entrar, sin repetir al tabular
+              ni al esperar, y el texto visible y el chip sin
+              depender solo del color se recorrieron así; el paso
+              del tiempo real y escucharla con NVDA siguen dentro
+              del hueco de lector de arriba.</li>
+            <li><strong>Visita guiada de primera vez (criterio
+              2.4.11):</strong> al abrir ETLMaster por primera vez
+              la visita guiada recorre las pantallas reales del
+              programa resaltando cada zona; es la excepción para
+              quien no está
+              habituado. «Saltar visita» está siempre visible y
+              lleva al mensaje final, que no se puede cerrar hasta
+              pasados diez segundos. Después no vuelve sola: se
+              repite cuando se quiera desde Ayuda.</li>
+            <li><strong>Pieza muy estrecha al componer (criterio
+              1.4.10):</strong> las acciones envuelven enteras y
+              el título se lee sin truncar; una pieza compuesta
+              muy estrecha puede
+              desplazar su propio contenido por dentro; componer
+              se hace mejor en pantalla grande, sin bloquear
+              mirar ni filtrar.</li>
+            <li><strong>Contraste, foco y teclado del conjunto:</strong> foco primario de doble filo sin
+              confundirse con selección ni aviso, orden de
+              tabulación primero lo fundamental con dos saltos a
+              la vista en Trabajo, atajos propios enseñados sin
+              chocar con el navegador, objetivos de 48 px también
+              en compacta y en móvil, y contraste medido por
+              pares en claro y oscuro, con el texto sobre
+              respaldo sólido tras las capas translúcidas y el
+              HTML congelado incluido, se han
+              recorrido en Proyectos, Llegada, Trabajo, Salida,
+              Dashboard, Programar y Ajustes. NVDA en Windows
+              sigue sin recorrerse: no se firma el AA completo
+              todavía.</li>
+            <li><strong>Lector, movimiento y zoom del conjunto:</strong> los avisos y el guardado se
+              anuncian al lector sin mover el foco y diciendo
+              dónde sigues cuando estás editando, sin pisarse ni
+              anunciarse dos veces; lo que rompe interrumpe con
+              qué se ha roto, qué no se ha hecho y la salida con
+              nombre y el foco ahí; cada gráfico lleva su
+              resumen en llano solo para el lector de pantalla,
+              con las mismas cifras y formato, y las cifras
+              exactas viven en su pieza tabla; el lienzo se lee
+              como lista, cada pieza diciendo de quién recibe y a
+              quién envía; el movimiento sigue a tu equipo —si
+              pides reducirlo, las hojas y la cabecera cambian
+              sin animar y Ajustes lo dice en palabras—; y el
+              zoom al 200 % va en una columna sin desplazamiento
+              de lado y al 400 % en lo esencial con la cifra
+              mandando, recorrido en las seis etapas por ancho
+              útil. Escucharlo con NVDA en un Windows real sigue
+              siendo el hueco de arriba: hasta esa pasada no se
+              firma el AA completo.</li>
+            <li><strong>Recorrido completo del conjunto:</strong> las seis etapas, Ajustes y
+              Ayuda se han recorrido pantalla a pantalla en
+              claro y en oscuro, en PC ancho y en móvil,
+              comprobando que el marco es el mismo en todas:
+              proyecto siempre visible, las seis etapas con su
+              nombre entero, el panel de datos solo cuando hay
+              una pieza elegida y el resumen de avisos solo
+              cuando hay algo que decir. Escucharlo con NVDA en
+              un Windows real sigue siendo el hueco de arriba:
+              hasta esa pasada no se firma el AA completo.</li>
+            <li><strong>Guía visual del conjunto:</strong> los colores y superficies de
+              claro y oscuro, los estados con su icono y su
+              palabra (nunca solo por color, y el rojo solo en
+              error), el contraste medido por pares, el foco
+              visible sin confundirse con la selección, los
+              objetivos de 48 px también en densidad compacta
+              —que aprieta el aire sin tocar la letra de ayuda
+              ni los objetivos—, los diálogos con Cancelar
+              mandando y Escape cerrando solo la capa de arriba
+              devolviendo el foco, y el marco idéntico en todas
+              las pantallas se han recorrido en la aplicación
+              real en claro y oscuro, en PC ancho y en móvil.
+              Escucharlo con NVDA en un Windows real sigue
+              siendo el hueco de arriba: hasta esa pasada no se
+              firma el AA completo.</li>
+          </ul>
+          <p>Declaración actualizada en la versión 0.11.551. Si algo
+            de este alcance no se puede usar con teclado o lector,
+            es un fallo contra esta declaración, no una limitación
+            aceptada.</p>
+        </details>
+        <details id="atajos-teclado">
+          <summary><span class="titular-ayuda">Atajos de teclado, por bancos</span><span class="resumen-ayuda">Las teclas de cada banco.</span></summary>
+          <p class="suave">En Mac, <kbd>⌘</kbd> vale donde dice
+            <kbd>Ctrl</kbd>. Dentro de un campo de texto los atajos no
+            se meten en medio: ahí manda el teclado de escribir.</p>
+          <h3>General</h3>
+          <table><tbody>
+            <tr><td><kbd>Tab</kbd> / <kbd>Mayús</kbd>+<kbd>Tab</kbd></td>
+              <td>Ir al siguiente / anterior control</td></tr>
+            <tr><td><kbd>Enter</kbd> o <kbd>Espacio</kbd></td>
+              <td>Activar el botón o enlace enfocado. El orden de
+              tabulación es primero lo fundamental: en Trabajo,
+              la mesa, Ejecutar y Deshacer, los datos de la pieza
+              y de vuelta a su origen, las etapas, la cabecera y
+              al final el resto de la etapa (la cinta de pasos,
+              la vista Lienzo o Lista y el zoom, que también se
+              alcanzan con <kbd>Ctrl</kbd>+<kbd>K</kbd>); en el
+              resto de etapas, el contenido, las etapas y la
+              cabecera. Los botones «Saltar a la mesa» y «Saltar
+              a Ejecutar» están siempre a la vista en Trabajo.
+              Al llegar al último control, <kbd>Tab</kbd> sale
+              de la página sin dar la vuelta, y en el primero
+              <kbd>Mayús</kbd>+<kbd>Tab</kbd> sale hacia atrás:
+              no hay trampa de teclado</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>6</kbd></td>
+              <td>Ir a la etapa de ese número (el número se ve en
+              la etapa). No es <kbd>Ctrl</kbd>+número a secas
+              porque el navegador lo usa para sus pestañas: si un
+              atajo choca con el navegador, se cambia el atajo y
+              se dice</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd></td>
+              <td>Ejecutar en Trabajo, dicho en el propio botón
+              «Ejecutar (Ctrl+Alt+E)». Fuera de Trabajo lleva a
+              Trabajo sin ejecutar nada</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd></td>
+              <td>Enseñar los datos de la pieza elegida,
+              también si el panel de datos estaba recogido u
+              oculto; con <kbd>Esc</kbd> o «Volver» el foco
+              regresa a esa pieza</td></tr>
+            <tr><td><kbd>?</kbd></td>
+              <td>Abrir esta ayuda de teclado</td></tr>
+            <tr><td><kbd>C</kbd> en una pieza de la mesa</td>
+              <td>Conectar sin ratón: <kbd>Tab</kbd> hasta la
+              pieza destino y <kbd>Enter</kbd>. Cada pieza es una
+              sola parada de <kbd>Tab</kbd>; su menú se abre con
+              <kbd>Mayús</kbd>+<kbd>F10</kbd></td></tr>
+            <tr><td><kbd>Esc</kbd></td>
+              <td>Cerrar la capa superior abierta —menú, diálogo,
+              flotante o vista ampliada— de uno en uno, igual que
+              Cancelar o Cerrar, volviendo el foco a quien lo
+              abrió. Dos excepciones: si Exportar está generando,
+              el primer <kbd>Esc</kbd> cancela la generación y el
+              siguiente cierra; y un editor con cambios sin guardar
+              pregunta antes de tirarlos. En la visita guiada,
+              <kbd>Esc</kbd> salta al mensaje final</td></tr>
+          </tbody></table>
+          <h3>Banco de Trabajo (lienzo de pasos)</h3>
+          <table><tbody>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td>
+              <td>Buscar una acción para añadirla</td></tr>
+            <tr><td><kbd>Mayús</kbd>+<kbd>F10</kbd></td>
+              <td>Menú del nodo enfocado (como clic derecho)</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+              <td>Deshacer / rehacer en el lienzo</td></tr>
+            <tr><td><kbd>Enter</kbd> / <kbd>Espacio</kbd> en un nodo</td>
+              <td>Ver sus datos en el panel de abajo</td></tr>
+            <tr><td><kbd>Flechas</kbd> en un nodo</td><td>Moverlo</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Espacio</kbd></td>
+              <td>Añadir o quitar de la selección múltiple</td></tr>
+            <tr><td><kbd>Supr</kbd></td>
+              <td>Eliminar lo seleccionado, tras confirmar</td></tr>
+            <tr><td><kbd>C</kbd> en un nodo, <kbd>Tab</kbd>,
+              <kbd>Enter</kbd></td>
+              <td>Conectar sin ratón hasta el nodo destino</td></tr>
+            <tr><td><kbd>Flechas</kbd> en el asa del panel de datos</td>
+              <td>Ajustar su altura; con <kbd>Mayús</kbd>, pasos grandes</td></tr>
+            <tr><td><kbd>Escape</kbd> cierra lo que esté abierto, de uno en uno</td>
+              <td>Recoger por niveles: panel, menú, conexión, selección</td></tr>
+          </tbody></table>
+          <h3>Banco de construcción de resultados</h3>
+          <table><tbody>
+            <tr><td><kbd>Esc</kbd></td>
+              <td>Cancelar la conexión que estabas trazando</td></tr>
+            <tr><td><kbd>Mayús</kbd>+<kbd>F10</kbd></td>
+              <td>Menú de la pieza: editar, ver datos, ejecutar hasta
+                aquí, eliminar</td></tr>
+          </tbody></table>
+          <h3>Dashboard</h3>
+          <table><tbody>
+            <tr><td><kbd>E</kbd></td><td>Editar el panel / terminar de editar</td></tr>
+            <tr><td><kbd>+</kbd></td><td>Añadir una pieza (editando)</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
+              <td>Deshacer: en edición, el último cambio de la
+                sesión; fuera, el último cambio de periodo, filtro
+                o cruce</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td>
+              <td>Guardar la sesión de edición (cierra el deshacer)</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td>
+              <td>Duplicar la pieza enfocada (editando)</td></tr>
+            <tr><td><kbd>Supr</kbd></td>
+              <td>Quitar la pieza enfocada (editando)</td></tr>
+            <tr><td><kbd>Esc</kbd></td>
+              <td>Cerrar la capa superior de uno en uno: diálogo,
+              flotante, menú, filtro o vista ampliada, igual que
+              Cancelar; salir de pantalla completa; en la visita
+              guiada, minimizarla sin saltarla</td></tr>
+            <tr><td><kbd>Tab</kbd> hasta una barra, tramo o territorio,
+              <kbd>Enter</kbd> o <kbd>Espacio</kbd></td>
+              <td>Filtrar el resto por eso; otra vez lo quita. En
+              gráficos, los botones de filtrar aparecen al llegar
+              con Tab</td></tr>
+            <tr><td>Botón «Filas» junto a una cifra</td>
+              <td>Bajar a los registros detrás de esa cifra, con
+              buscador y orden; <kbd>Esc</kbd> vuelve a la cifra</td></tr>
+            <tr><td><kbd>Mayús</kbd>+clic en una barra o punto</td>
+              <td>Ver sus filas sin filtrar</td></tr>
+            <tr><td>Comparar en la barra de filtros</td>
+              <td>Periodo anterior, un objetivo u otra categoría,
+              con «Aplicar»</td></tr>
+          </tbody></table>
+        </details>
+        <details id="detalle-avisos">
+          <summary><span class="titular-ayuda">Qué significa cada aviso</span><span class="resumen-ayuda">Cada aviso en llano y qué hacer.</span></summary>
+          <ul>
+            <li><strong>✓ Sin avisos</strong>: el archivo entró tal cual y
+              todos sus valores encajan con el tipo de su columna.</li>
+            <li><strong>⚠ Valores que no encajan</strong>: alguna celda no
+              encaja con el tipo de su columna. Todas las filas están
+              cargadas tal cual; se corrige en Trabajo.</li>
+            <li><strong>⚠ Todavía sin archivo</strong>: ese hueco de la
+              plantilla aún espera su archivo en Llegada.</li>
+            <li><strong>Filas que no pasan a una salida</strong>: el aviso
+              pequeño ofrece Deshacer u Omitir. Si omites o el aviso
+              expira, no queda rastro ni cálculo parcial.</li>
+            <li><strong>Al día</strong>: el resultado corresponde a tus
+              pasos actuales. <strong>Cambios sin ejecutar</strong>: lo que
+              ves es del cálculo anterior; si no ejecutas, nada se rompe y
+              tus pasos quedan guardados. <strong>Sin ejecutar
+              todavía</strong>: aún no hay resultado completo.</li>
+            <li><strong>⚠ Desactualizada</strong>: esas cifras son de la
+              fecha que dice la tarjeta, no la cifra actual.</li>
+            <li id="aviso-falta-r-ayuda"><strong>⏳ En espera: falta R</strong>: el banco
+              entero queda en gris y no deja hacer nada dentro; el resto
+              funciona perfecto sin él, tus salidas se exportan y no se
+              inventa ningún valor. Cada aviso así lleva el enlace oficial de
+              CRAN y «Comprobar R» en el propio aviso:
+              <a class="boton secundario" href="https://cran.r-project.org/bin/windows/base/" target="_blank" rel="noopener">Descargar la última versión de R desde CRAN (sitio oficial)</a> <button type="button" class="boton secundario" data-comprobar-r>Comprobar R</button></li>
+            <li><strong>Error</strong>: algo impide seguir en ese paso; el
+              aviso dice qué hacer y lo guardado de antes no se pierde.</li>
+            <li id="aviso-guardado-ayuda"><strong>Guardado automáticamente en tu equipo</strong>: cada
+              cambio se guarda solo y un aviso corto lo confirma con la
+              hora. Tu trabajo queda en este equipo y puedes cerrar y
+              seguir mañana.</li>
+          </ul>
+        </details>
+        <details id="detalle-formato-libre">
+          <summary><span class="titular-ayuda">Cómo se anota un formato libre (expresión regular)</span><span class="resumen-ayuda">Define tu propia forma de valor.</span></summary>
+          <p>En «Comprobar datos», la opción <strong>formato
+            libre</strong> te deja definir tu propia forma. El patrón
+            se escribe como una <strong>expresión regular</strong>:
+            una anotación corta que describe cómo debe ser el valor
+            <strong>completo</strong>, de principio a fin. No hace
+            falta escribir nada para el principio ni para el final:
+            si el patrón es <code>\d{5}</code>, el valor entero debe
+            ser cinco cifras; «41001» vale y «4100» o «41001A» no.</p>
+          <p><strong>Los símbolos que más se usan:</strong></p>
+          <ul>
+            <li><code>\d</code> — una cifra (0 a 9).</li>
+            <li><code>[A-Z]</code> — una letra mayúscula;
+              <code>[a-z]</code> — una minúscula;
+              <code>[0-9]</code> — una cifra, como <code>\d</code>.</li>
+            <li><code>[AEIOU]</code> — una de las letras entre
+              corchetes; <code>[^0-9]</code> — un carácter que no sea
+              cifra.</li>
+            <li><code>.</code> — cualquier carácter (uno solo). Para
+              un punto de verdad se escribe <code>\.</code></li>
+            <li><code>{5}</code> tras un símbolo — se repite
+              exactamente cinco veces: <code>\d{5}</code> son cinco
+              cifras. <code>{2,4}</code> — entre dos y cuatro veces.</li>
+            <li><code>+</code> — una o más veces
+              (<code>\d+</code>: una cifra o más);
+              <code>*</code> — cero o más veces;
+              <code>?</code> — opcional, cero o una vez.</li>
+            <li>Un guion, una barra o un espacio fuera de los
+              corchetes se escriben tal cual y deben venir en el
+              valor: en <code>[A-Z]{2}-\d{4}</code> el guion es
+              obligatorio.</li>
+            <li><code>(AB|CD)</code> — una de las dos opciones entre
+              paréntesis, separadas por <code>|</code>.</li>
+            <li>Los espacios cuentan: si el valor trae espacios entre
+              grupos, el patrón debe traerlos también
+              (<code>\d{3} \d{3}</code> acepta «612 345»).</li>
+          </ul>
+          <p><strong>Ejemplos completos:</strong></p>
+          <ul>
+            <li><code>\d{5}</code> — cinco cifras, como un código
+              postal: acepta «41001», rechaza «4100» y «41001A».</li>
+            <li><code>[A-Z]{2}-\d{4}</code> — dos mayúsculas, guion y
+              cuatro cifras: acepta «AB-1234», rechaza «ab-1234» y
+              «AB1234».</li>
+            <li><code>\d{2}/\d{2}/\d{4}</code> — la forma de una
+              fecha día/mes/año: acepta «31/12/2026». Ojo: solo
+              mira la forma, no que el día exista; para eso usa la
+              comprobación de fecha.</li>
+            <li><code>[A-Z][a-z]+</code> — una mayúscula seguida de
+              minúsculas: acepta «Sevilla», rechaza «SEVILLA».</li>
+          </ul>
+          <p><strong>Si el patrón no se entiende</strong>, al
+            ejecutar el paso verás un aviso en llano que dice qué
+            patrón es y te pide revisar que los corchetes, las
+            llaves y los paréntesis estén cerrados. Corrige el patrón
+            en la comprobación y vuelve a ejecutar: ningún dato se
+            pierde. Los patrones muy enrevesados que podrían tardar
+            demasiado también se rechazan con su explicación;
+            simplifícalos (casi siempre basta con cifras, letras,
+            corchetes y repeticiones como las de arriba).</p>
+          <p>Una celda vacía no incumple el formato libre, igual que
+            en el resto de comprobaciones: el patrón solo juzga los
+            valores que vienen.</p>
+        </details>
+        </div>
+      </div>
+      <div class="tarjeta-acordeon" id="tarjeta-que-es"
+        data-acordeon="que-es" data-capitulo-bloque="version">
+        <h2 class="encabezado-acordeon" id="titulo-que-es" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-que-es"
+          aria-expanded="false" aria-controls="panel-acordeon-que-es">
+          <span class="disco-acordeon" aria-hidden="true">Q</span>
+          <span><span class="titulo-acordeon">Qué es ETLMaster</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-que-es">Trae, trabaja y exporta tus datos.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-que-es" role="region"
+          aria-labelledby="boton-acordeon-que-es" hidden>
+      <p id="texto-que-es">Trae tus datos, los trabajas en un lienzo y exportas el resultado. Todo en tu equipo, en español llano.</p>
+      <p id="retencion-herramientas">Historial de cargas: se conservan todas.</p>
+      <details><summary class="suave">Opción avanzada: limitar el historial</summary>
+        <p class="suave">Se puede limitar a las N cargas más recientes por fuente.</p></details>
+        </div>
+      </div>
+      <!-- Contenido conservado sin pintar. -->
+      <template id="tarjeta-que-viene-retirada">
+      <div class="tarjeta-acordeon" id="tarjeta-que-viene"
+        data-acordeon="que-viene" data-capitulo-bloque="version">
+        <h2 class="encabezado-acordeon" id="titulo-que-viene" tabindex="-1"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-que-viene"
+          aria-expanded="false" aria-controls="panel-acordeon-que-viene">
+          <span class="disco-acordeon" aria-hidden="true">→</span>
+          <span><span class="titulo-acordeon">Qué viene después</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-que-viene">Programación automática: ya está en «6 · Programar».</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-que-viene" role="region"
+          aria-labelledby="boton-acordeon-que-viene" hidden>
+      <ul>
+        <li id="texto-que-viene-despues">Programación automática: ya está en «6 · Programar».</li>
+      </ul>
+        </div>
+      </div>
+      </template>
+      <div class="tarjeta-acordeon tarjeta-restablecer" data-acordeon="restablecer"
+        data-capitulo-bloque="ajustes">
+        <h2 class="encabezado-acordeon"><button type="button"
+          class="cabecera-acordeon" id="boton-acordeon-restablecer"
+          aria-expanded="false" aria-controls="panel-acordeon-restablecer">
+          <span class="disco-acordeon" aria-hidden="true">!</span>
+          <span><span class="titulo-acordeon">Restablecer todo Ajustes</span>
+          <span class="resumen-acordeon" id="resumen-acordeon-restablecer">Solo la apariencia. Proyectos y datos no se tocan.</span></span>
+          <span class="chevron-acordeon" aria-hidden="true">▾</span>
+        </button></h2>
+        <div class="cuerpo-acordeon" id="panel-acordeon-restablecer"
+          role="region" aria-labelledby="boton-acordeon-restablecer" hidden>
+          <p>Solo la <strong>apariencia</strong>: tema claro, letra normal
+            y densidad cómoda.</p>
+          <p>Nada más se toca: ni proyectos, ni llaves, ni copias.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton peligro"
+              id="ajustes-restablecer">Restablecer apariencia</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

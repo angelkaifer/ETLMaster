@@ -1,0 +1,134 @@
+/* Visita guiada general: anillo y tarjeta anclada sobre las
+   pantallas reales de ETLMaster. El fondo es el programa, atenuado
+   salvo la zona resaltada; sin marco propio. Sigue el tema claro
+   u oscuro del programa. */
+.vg-raiz{position:fixed;inset:0;z-index:140;color:var(--tinta);
+  pointer-events:none;font-family:inherit;line-height:1.55}
+.vg-raiz[hidden]{display:none}
+.vg-raiz *{box-sizing:border-box}
+.vg-raiz button{font:inherit;cursor:pointer;min-height:44px}
+/* Bloqueo transparente: durante la visita no se toca el programa
+   de detrás; el desplazamiento lo hace la propia visita. */
+.vg-raiz .vg-bloqueo{position:fixed;inset:0;pointer-events:auto}
+.vg-raiz .vg-ring{position:fixed;border:3px solid var(--flujo);
+  border-radius:14px;pointer-events:none;z-index:6;
+  box-shadow:0 0 0 9999px var(--velo);
+  transition:top .35s ease,left .35s ease,width .35s ease,
+    height .35s ease}
+.vg-raiz .vg-ring[hidden]{display:none}
+.vg-raiz .vg-card{position:fixed;z-index:8;pointer-events:auto;
+  width:min(370px,calc(100vw - 28px));background:var(--superficie);
+  color:var(--tinta);border:1px solid var(--linea);
+  border-radius:16px;box-shadow:0 18px 44px var(--sombra);
+  padding:18px 18px 14px;transition:top .35s ease,left .35s ease}
+.vg-raiz .vg-card[hidden]{display:none}
+.vg-raiz .vg-tour-meta{font-size:.82rem;color:var(--tinta-suave);
+  font-weight:700;margin:0 0 4px}
+.vg-raiz .vg-tour-title{font-size:1.1rem;font-weight:800;margin:0 0 6px}
+.vg-raiz .vg-tour-text{font-size:1rem;margin:0}
+.vg-raiz .vg-dots{display:flex;gap:5px;margin-top:13px}
+.vg-raiz .vg-dots i{width:22px;height:5px;border-radius:99px;
+  background:var(--linea)}
+.vg-raiz .vg-dots i.vg-on{background:var(--flujo)}
+.vg-raiz .vg-card .vg-row{display:flex;align-items:center;gap:8px;
+  margin-top:14px;flex-wrap:wrap}
+.vg-raiz .vg-card .vg-row .vg-spacer{flex:1}
+.vg-raiz .vg-tour-btn{border:1px solid var(--linea);
+  background:var(--superficie);color:var(--tinta);
+  border-radius:10px;padding:8px 16px;font-weight:600}
+.vg-raiz .vg-tour-btn:hover{border-color:var(--flujo)}
+.vg-raiz .vg-tour-btn.vg-primary{background:var(--boton-fondo);
+  border-color:var(--boton-fondo);color:var(--boton-texto)}
+.vg-raiz .vg-tour-btn:disabled{opacity:.42;cursor:default}
+.vg-raiz .vg-tour-btn.vg-skip{border-color:transparent;
+  color:var(--tinta-suave);text-decoration:underline;
+  text-underline-offset:3px;padding:8px 6px}
+.vg-raiz .vg-tour-btn.vg-skip:hover{color:var(--tinta)}
+.vg-raiz .vg-overlay{position:fixed;inset:0;z-index:50;
+  pointer-events:auto;background:var(--velo);display:grid;
+  place-items:center;padding:18px;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),0px) + 18px)}
+.vg-raiz .vg-overlay[hidden]{display:none}
+.vg-raiz .vg-modal{background:var(--superficie);color:var(--tinta);
+  border:1px solid var(--linea);border-radius:18px;
+  box-shadow:0 18px 44px var(--sombra);padding:26px 28px 22px;
+  max-width:560px;width:100%;max-height:100%;overflow:auto}
+.vg-raiz .vg-modal.vg-wide{max-width:720px}
+/* Bienvenida: cuadrado en el medio de la pantalla (el overlay ya
+   centra). El ancho se acota también por el alto de la ventana
+   para que el cuadrado quepa entero; el texto va centrado en su
+   hueco y los botones al pie, «Ahora no» a la izquierda y
+   «Empezar la visita» a la derecha. */
+.vg-raiz .vg-modal.vg-bienvenida{
+  width:min(480px,100%,calc(100dvh - 36px));max-width:480px;
+  aspect-ratio:1/1;display:flex;flex-direction:column}
+.vg-raiz .vg-modal.vg-bienvenida h2{margin-top:auto}
+.vg-raiz .vg-modal.vg-bienvenida .vg-row{margin-top:auto;
+  padding-top:18px}
+.vg-raiz .vg-modal h2{margin:0 0 10px;font-size:1.3rem;
+  line-height:1.3}
+.vg-raiz .vg-modal p{margin:0 0 10px;font-size:1rem}
+.vg-raiz .vg-modal .vg-row{display:flex;flex-wrap:wrap;gap:10px;
+  align-items:center;margin-top:18px}
+.vg-raiz .vg-modal .vg-row .vg-spacer{flex:1}
+.vg-raiz .vg-modal a{color:var(--flujo-oscuro);font-weight:700;
+  overflow-wrap:anywhere}
+.vg-raiz table.vg-limites{width:100%;border-collapse:collapse;
+  font-size:.93rem;margin:14px 0 6px}
+.vg-raiz table.vg-limites th,.vg-raiz table.vg-limites td{
+  text-align:left;padding:8px 12px;border:1px solid var(--linea);
+  vertical-align:top}
+.vg-raiz table.vg-limites caption{text-align:left;font-weight:800;font-size:1.02rem;padding:0 0 8px}
+.vg-raiz table.vg-limites th{background:var(--lienzo)}
+.vg-raiz table.vg-limites td:first-child{font-weight:700;width:34%}
+.vg-raiz .vg-cuenta{display:flex;align-items:center;gap:12px;
+  flex:1 1 100%}
+.vg-raiz .vg-modal .vg-row.vg-fila-final{margin-top:16px}
+.vg-raiz .vg-cuenta .vg-barra{flex:1;height:7px;border-radius:99px;
+  background:var(--linea);overflow:hidden}
+.vg-raiz .vg-cuenta .vg-barra i{display:block;height:100%;
+  background:var(--aviso);border-radius:99px;width:0%}
+.vg-raiz .vg-cuenta .vg-seg{font-weight:800;
+  font-variant-numeric:tabular-nums;color:var(--tinta-suave);
+  min-width:3.2em;text-align:right}
+.vg-raiz .vg-muted{color:var(--tinta-suave)}
+@media (prefers-reduced-motion:reduce){
+  .vg-raiz .vg-ring,.vg-raiz .vg-card{transition:none}
+}
+@media (max-width:860px){
+  /* Tarjeta fija abajo; la visita desplaza la pantalla real para
+     que la zona resaltada se vea entera por encima de ella. El
+     hueco al pie solo durante la visita deja desplazar hasta
+     las zonas del final de la página sin que la tarjeta las
+     tape, y la tarjeta compacta deja más pantalla a la zona. */
+  body.vg-en-curso main{padding-bottom:340px}
+  .vg-raiz .vg-card{left:14px!important;right:14px;width:auto;
+    top:auto!important;z-index:40;padding:10px 16px 10px;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),0px) + 12px)}
+  .vg-raiz .vg-tour-title{font-size:1.05rem}
+  .vg-raiz .vg-tour-meta{margin-bottom:2px}
+  .vg-raiz .vg-tour-title{margin-bottom:4px}
+  .vg-raiz .vg-tour-text{font-size:.96rem;line-height:1.38}
+  .vg-raiz .vg-dots{margin-top:7px}
+  .vg-raiz .vg-card .vg-row{margin-top:8px}
+  .vg-raiz .vg-overlay{z-index:50;padding:14px;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),0px) + 14px)}
+  .vg-raiz .vg-modal{padding:22px 20px 18px}
+  .vg-raiz table.vg-limites{font-size:.86rem}
+  .vg-raiz table.vg-limites th,.vg-raiz table.vg-limites td{
+    padding:8px}
+  /* La fila de botones del modal queda a la vista sin desplazar:
+     en el mensaje final, «Entendido, empezar» se ve desde que aparece. */
+  .vg-raiz .vg-modal .vg-row{position:sticky;bottom:-18px;
+    background:var(--superficie);padding:12px 0 18px;
+    margin-top:12px;border-top:1px solid var(--linea)}
+  /* La bienvenida es un cuadrado que cabe entero: su fila de
+     botones va al pie del cuadrado, sin pegarse ni deformarlo. */
+  .vg-raiz .vg-modal.vg-bienvenida .vg-row{position:static;
+    background:none;padding:18px 0 0;border-top:none}
+}
+
+/* Durante la visita el panel de datos fijo de abajo se aparta: tapaba
+   el borde inferior de las zonas resaltadas (familias del banco en
+   4.1 móvil). Vuelve solo al cerrar, con la clase de la visita. */
+body.vg-en-curso .panel-datos{display:none}

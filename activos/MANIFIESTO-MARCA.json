@@ -1,0 +1,90 @@
+{
+  "marca": "ETLMaster",
+  "origen": "Logo oficial de ETLMaster, con la letra en trazos Manrope; sin deformar ni recolorear fuera de paleta; rojo solo para error.",
+  "activos": [
+    {
+      "nombre": "lockup-claro",
+      "archivo": "etlmaster-lockup-claro.svg",
+      "uso": "Cabecera y acceso en tema claro (archivo original: etlmaster-lockup-claro-transparente.svg)",
+      "sha256": "45a59bd151bd36c93599078f7063ed0b13ec7681bfe91ad0cecbcc177bc3beef"
+    },
+    {
+      "nombre": "lockup-oscuro",
+      "archivo": "etlmaster-lockup-oscuro.svg",
+      "uso": "Cabecera y acceso en tema oscuro (archivo original: etlmaster-lockup-oscuro-transparente.svg)",
+      "sha256": "417727d65735e85dae7cf0bfd0a1204d8211535d694f60b0a5acad0380ac84c5"
+    },
+    {
+      "nombre": "simbolo-claro",
+      "archivo": "etlmaster-simbolo-claro.svg",
+      "uso": "Símbolo solo, cabecera móvil en tema claro (archivo original: etlmaster-simbolo-claro-transparente.svg)",
+      "sha256": "e122a6889152ffbffaac23b94aa877e943e83c3eb9e4177f158d5d8d2548a4c3"
+    },
+    {
+      "nombre": "simbolo-oscuro",
+      "archivo": "etlmaster-simbolo-oscuro.svg",
+      "uso": "Símbolo solo, cabecera móvil en tema oscuro (archivo original: etlmaster-simbolo-oscuro-transparente.svg)",
+      "sha256": "fa459f82f4ffc65d15427142d2d4b42b7694ca5a051265d9d89020c7aa072766"
+    },
+    {
+      "nombre": "favicon-claro",
+      "archivo": "etlmaster-favicon-claro.svg",
+      "uso": "Favicon simplificado cuadrado, claro",
+      "sha256": "68e513f0fb1416ecb469cdb169f801e40571283504c11e36166a16886b9b476b"
+    },
+    {
+      "nombre": "favicon-oscuro",
+      "archivo": "etlmaster-favicon-oscuro.svg",
+      "uso": "Favicon simplificado cuadrado, oscuro",
+      "sha256": "d254e48cf147e794b4758fa626938240bbe0fd3e59cbf6c26ee6a26b651a8a8e"
+    },
+    {
+      "nombre": "favicon-claro-256",
+      "archivo": "etlmaster-favicon-claro-256.png",
+      "uso": "Favicon PNG 256 claro, para el icono de Windows en vistas grandes",
+      "sha256": "b38acdd8e8f63a07df1c24a899150a73a833dcef1f512ae70349710c48c85a0f"
+    },
+    {
+      "nombre": "favicon-claro-48",
+      "archivo": "etlmaster-favicon-claro-48.png",
+      "uso": "Favicon PNG 48 claro",
+      "sha256": "25ae9928821829160eb1e8534a2e91cbda60c9586e3afa56e7e4dc5ada3eea6c"
+    },
+    {
+      "nombre": "favicon-claro-32",
+      "archivo": "etlmaster-favicon-claro-32.png",
+      "uso": "Favicon PNG 32 claro",
+      "sha256": "b43eb45df8757dd68d2bb1d77e4cfaac4aab1025d6843c4882a1f3e3d4fa25fd"
+    },
+    {
+      "nombre": "favicon-claro-16",
+      "archivo": "etlmaster-favicon-claro-16.png",
+      "uso": "Favicon PNG 16 claro",
+      "sha256": "a806c98298864e85043f582f9c755b7fc8676fe5be3cfbc90c3e31bd48450f1d"
+    },
+    {
+      "nombre": "favicon-oscuro-48",
+      "archivo": "etlmaster-favicon-oscuro-48.png",
+      "uso": "Favicon PNG 48 oscuro",
+      "sha256": "862e82e5c55ba6bdf1e93b1008fa9db5563471cd754aaa67bf4014d1b35c947e"
+    },
+    {
+      "nombre": "favicon-oscuro-32",
+      "archivo": "etlmaster-favicon-oscuro-32.png",
+      "uso": "Favicon PNG 32 oscuro",
+      "sha256": "83fc8ab403df4246f07642fe75b1d137e41fbedbdc962ea51c7b9ffd1dd124c6"
+    },
+    {
+      "nombre": "favicon-oscuro-16",
+      "archivo": "etlmaster-favicon-oscuro-16.png",
+      "uso": "Favicon PNG 16 oscuro",
+      "sha256": "5927c573f62ba701becba2c40bda0ea24e36c1d3ee252cfc9910deda174dbdf2"
+    },
+    {
+      "nombre": "icono",
+      "archivo": "etlmaster-icono.svg",
+      "uso": "Favicon claro con colores oscuros por prefers-color-scheme (composición de las dos variantes, geometría intacta)",
+      "sha256": "5a305a269ba4001c43567682ae55ad1fe23cb6a4e9912600f93de9d851b84aae"
+    }
+  ]
+}

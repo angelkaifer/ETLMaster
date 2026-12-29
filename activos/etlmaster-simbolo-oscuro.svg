@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 120" role="img" aria-label="ETLMaster"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="0.55" stop-color="#38C6DC"/><stop offset="1" stop-color="#0E7490"/></linearGradient>
+ <radialGradient id="halo"><stop offset="0" stop-color="#F2B04E" stop-opacity="0.55"/><stop offset="1" stop-color="#F2B04E" stop-opacity="0"/></radialGradient>
+ <linearGradient id="nodo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCF5C"/><stop offset="1" stop-color="#F2B04E"/></linearGradient>
+ <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0A1F24" flood-opacity="0.22"/></filter>
+ <clipPath id="recorte"><path d="M20 26 C42 26 50 52 60 56 L60 62 C48 58 38 38 20 38 Q14 38 14 32 Q14 26 20 26 Z"/><rect x="14" y="54" width="46" height="12"/><path d="M20 82 C38 82 48 62 60 64 L60 58 C50 68 40 94 20 94 Q14 94 14 88 Q14 82 20 82 Z"/><rect x="86" y="55" width="24" height="10"/><circle cx="73" cy="60" r="17"/></clipPath></defs>
+ <g filter="url(#sombra)">
+ <circle cx="73" cy="60" r="34" fill="url(#halo)"/>
+ <path fill="url(#g)" d="M20 26 C42 26 50 52 60 56 L60 62 C48 58 38 38 20 38 Q14 38 14 32 Q14 26 20 26 Z"/>
+ <path fill="url(#g)" opacity="0.88" d="M20 54 H60 V66 H20 Q14 66 14 60 Q14 54 20 54 Z"/>
+ <path fill="url(#g)" d="M20 82 C38 82 48 62 60 64 L60 58 C50 68 40 94 20 94 Q14 94 14 88 Q14 82 20 82 Z"/>
+ <path fill="url(#g)" d="M86 55 H104 Q110 55 110 60 Q110 65 104 65 H86 Z"/>
+ <path fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" d="M16 29 C38 29 47 50 57 55 M16 57 H57"/>
+ <circle cx="73" cy="60" r="15" fill="none" stroke="url(#nodo)" stroke-width="7.5"/>
+ <circle cx="73" cy="60" r="4.5" fill="url(#nodo)"/>
+ 
+ </g></svg>

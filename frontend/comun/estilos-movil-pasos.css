@@ -1,0 +1,1329 @@
+@media print{.pastilla-ejecutar{display:none}}
+/* Tres puntos visibles en cada paso en movil: el mismo menu del
+   boton derecho, sin gesto oculto. En PC manda el boton derecho. */
+.tres-puntos-nodo{display:none}
+@media (max-width:760px){
+  .nodo .tres-puntos-nodo{display:inline-flex;align-items:center;
+    justify-content:center;position:absolute;top:.35rem;right:.35rem;
+    width:48px;height:48px;min-width:48px;min-height:48px;z-index:4;
+    border:1px solid var(--linea);border-radius:50%;
+    background:var(--superficie);color:var(--titulo);
+    font-size:1.25rem;font-weight:700;cursor:pointer}
+  .nodo .tres-puntos-nodo:focus-visible{
+    outline:3px solid var(--kaifer-accent);outline-offset:2px}
+  .fila-tarjeta-lista{display:flex;gap:.5rem;align-items:stretch}
+  .fila-tarjeta-lista .tarjeta-lista{flex:1 1 auto;min-width:0}
+  .tres-puntos-lista{display:inline-flex;align-items:center;
+    justify-content:center;width:48px;min-width:48px;min-height:48px;
+    border:1px solid var(--linea);border-radius:14px;
+    background:var(--superficie);color:var(--titulo);
+    font-size:1.25rem;font-weight:700;cursor:pointer}
+  .tres-puntos-lista:focus-visible{
+    outline:3px solid var(--kaifer-accent);outline-offset:2px}
+}
+.tres-puntos-lista{display:none}
+@media (max-width:760px){.tres-puntos-lista{display:inline-flex}}
+/* Historial de gestos de la mesa: ahora/antes en llano,
+   distinto del historial del proyecto. */
+.lista-gestos{list-style:none;margin:.8rem 0;padding:0;display:grid;gap:.5rem}
+.lista-gestos li{display:flex;flex-wrap:wrap;gap:.4rem .9rem;
+  align-items:center;padding:.6rem .8rem;border:1px solid var(--linea);
+  border-radius:var(--radio-control);background:var(--superficie)}
+.lista-gestos li.ahora{border-color:var(--flujo);
+  box-shadow:0 0 0 2px var(--flujo)}
+.lista-gestos li.senalado{outline:3px solid var(--kaifer-accent);
+  outline-offset:2px}
+.lista-gestos .cuando-gesto{font-weight:700;color:var(--flujo-oscuro);
+  min-width:3.2rem}
+.lista-gestos .texto-gesto{flex:1 1 240px;overflow-wrap:anywhere}
+.lista-gestos .boton{min-height:48px}
+/* Apartadas al tocar: la cuenta es un boton de verdad. */
+button.apartadas-tocar{min-height:48px;padding:.3rem .8rem;
+  border:1.5px solid var(--aviso-borde);border-radius:999px;
+  background:var(--aviso-fondo);color:var(--aviso-texto);
+  font:inherit;font-weight:700;cursor:pointer}
+button.apartadas-tocar:focus-visible{
+  outline:3px solid var(--kaifer-accent);outline-offset:2px}
+.lista-pasos-trabajo{margin:.6rem 0;padding:1rem;border:1px solid var(--linea);
+  border-radius:var(--radio);background:var(--superficie)}
+.lista-pasos-trabajo h2{margin-top:0}
+.lista-pasos-trabajo ol{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.fila-lista-paso{border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.7rem .85rem}
+.fila-lista-paso[aria-current="true"]{border-color:var(--flujo);
+  box-shadow:0 0 0 2px var(--flujo)}
+.fila-lista-paso .cabecera-lista{display:flex;flex-wrap:wrap;gap:.4rem .7rem;
+  align-items:baseline}
+.fila-lista-paso .orden-lista{font-weight:700;color:var(--flujo-oscuro)}
+.fila-lista-paso .nombre-lista{font-weight:600;color:var(--titulo);overflow-wrap:anywhere}
+.fila-lista-paso p{margin:.25rem 0}
+.fila-lista-paso .acciones-lista{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}
+.fila-lista-paso .acciones-lista .boton{min-height:44px}
+/* Tarjetas + detalle de conexion. Segmentado
+   Lienzo|Lista siempre visible, tarjetas en orden de flujo a la
+   izquierda y detalle RECIBE DE -> seleccionada -> SALE A a la
+   derecha (debajo en estrecho). Foco ambar 3px, seleccion teal
+   con palabra, objetivos 48, rojo solo error.*/
+.segmentado-vista{display:inline-flex;gap:.25rem;padding:.25rem;
+  border:1.5px solid var(--flujo);border-radius:999px;
+  background:var(--superficie)}
+.segmentado-vista button{min-height:48px;min-width:104px;
+  padding:.5rem 1rem;border:0;border-radius:999px;
+  background:transparent;color:var(--tinta);font-weight:700;
+  cursor:pointer}
+.segmentado-vista button[aria-pressed="true"]{
+  background:var(--kaifer-primary);color:var(--kaifer-on-primary)}
+.segmentado-vista button:focus-visible,.lista-pasos-trabajo :focus-visible{
+  outline:3px solid var(--kaifer-accent);outline-offset:2px}
+.lista-pasos-trabajo{background:var(--superficie)}
+.cabecera-lista-trabajo{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;
+  align-items:baseline;justify-content:space-between}
+.cabecera-lista-trabajo h2{margin:0}
+.cuentas-equivalencia{font-weight:700;color:var(--flujo-oscuro);margin:0}
+.aviso-ciclo-lista{margin:.7rem 0;padding:.8rem 1rem;border-radius:14px;
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,var(--kaifer-surface));
+  color:var(--tinta);border:1.5px solid var(--kaifer-accent)}
+.aviso-ciclo-lista p{margin:.2rem 0}
+.rejilla-lista-detalle{display:grid;gap:1.2rem;margin-top:.8rem;
+  grid-template-columns:minmax(min(430px,100%),5fr) minmax(0,7fr);
+  align-items:start}
+.lista-pasos-trabajo ol{margin:0}
+.separador-lista{font-weight:700;color:var(--kaifer-warning);
+  padding:.35rem .2rem 0}
+.tarjeta-lista{--lista-familia:var(--flujo);
+  --lista-familia-fondo:var(--chip-fondo);
+  display:grid;width:100%;text-align:left;cursor:pointer;
+  grid-template-columns:auto auto minmax(0,1fr) auto;
+  gap:.35rem .7rem;align-items:center;min-height:48px;
+  padding:.75rem .9rem;border:1.5px solid var(--linea);
+  border-left:6px solid var(--lista-familia);
+  border-radius:var(--radio);background:var(--superficie);
+  color:var(--tinta);font:inherit}
+.tarjeta-lista.fuente{--lista-familia:var(--familia-fuente-acento);
+  --lista-familia-fondo:var(--familia-fuente-fondo)}
+.tarjeta-lista.salida{--lista-familia:var(--familia-salida-acento);
+  --lista-familia-fondo:var(--familia-salida-fondo)}
+.tarjeta-lista.familia-limpieza{--lista-familia:var(--familia-limpieza-acento);
+  --lista-familia-fondo:var(--familia-limpieza-fondo)}
+.tarjeta-lista.familia-uniones{--lista-familia:var(--familia-uniones-acento);
+  --lista-familia-fondo:var(--familia-uniones-fondo)}
+.tarjeta-lista.familia-operaciones{--lista-familia:var(--familia-operaciones-acento);
+  --lista-familia-fondo:var(--familia-operaciones-fondo)}
+.tarjeta-lista.seleccionada{border-color:var(--kaifer-primary);
+  box-shadow:0 0 0 2px var(--kaifer-primary)}
+.numero-flujo{display:inline-grid;place-items:center;width:32px;height:32px;
+  border-radius:50%;background:var(--lista-familia);
+  color:var(--kaifer-on-primary);font-weight:800}
+.disco-lista{display:inline-grid;place-items:center;width:48px;height:48px;
+  border-radius:50%;background:var(--lista-familia-fondo);
+  color:var(--lista-familia);border:2px solid var(--lista-familia)}
+.disco-lista svg{width:26px;height:26px}
+.textos-tarjeta-lista{min-width:0;display:grid;gap:.12rem}
+.nombre-tarjeta-lista{font-size:1.0625rem;font-weight:700;
+  color:var(--titulo);overflow-wrap:anywhere}
+.nombre-propio-lista{font-weight:600;color:var(--flujo-oscuro);
+  overflow-wrap:break-word}
+.funcion-lista{color:var(--tinta-suave);overflow-wrap:anywhere}
+.conexion-lista{overflow-wrap:anywhere}
+.conexion-lista strong{color:var(--titulo)}
+.marcas-tarjeta-lista{display:grid;gap:.35rem;justify-items:end}
+.estado-lista{display:inline-flex;align-items:center;gap:.3rem;
+  padding:.28rem .65rem;border-radius:999px;font-size:.85rem;
+  font-weight:700;line-height:1.25;white-space:normal;text-align:center;
+  background:color-mix(in srgb,var(--kaifer-success) 14%,var(--kaifer-surface));
+  color:color-mix(in srgb,var(--kaifer-success) 78%,#000000);
+  border:1px solid var(--kaifer-success)}
+:root[data-tema="oscuro"] .estado-lista,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] .estado-lista{
+  color:var(--kaifer-success)}
+.estado-lista.espera,.estado-lista.aviso{
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,var(--kaifer-surface));
+  color:var(--kaifer-warning);border-color:var(--kaifer-accent)}
+.estado-lista.error{
+  background:color-mix(in srgb,var(--kaifer-danger) 12%,var(--kaifer-surface));
+  color:var(--kaifer-danger);border-color:var(--kaifer-danger)}
+.estado-lista.info{
+  background:color-mix(in srgb,var(--kaifer-info) 14%,var(--kaifer-surface));
+  color:var(--kaifer-info);border-color:var(--kaifer-info)}
+.marca-seleccionada{display:inline-flex;padding:.28rem .65rem;
+  border-radius:999px;background:var(--kaifer-primary);
+  color:var(--kaifer-on-primary);font-size:.85rem;font-weight:700}
+.detalle-conexion{border:1.5px solid var(--linea);
+  border-radius:var(--radio);padding:1rem;background:var(--superficie);
+  min-width:0}
+.detalle-conexion h3{margin:0 0 .2rem;font-size:1.2rem}
+.bloque-conexion{margin-top:.8rem;padding:.85rem 1rem;
+  border:1px solid var(--linea);border-radius:var(--radio);
+  background:var(--chip-fondo)}
+.bloque-conexion .etiqueta-bloque{margin:0 0 .5rem;font-size:.82rem;
+  font-weight:800;letter-spacing:.06em;color:var(--flujo-oscuro);
+  text-transform:uppercase}
+.fila-conexion-detalle{display:flex;flex-wrap:wrap;gap:.5rem .8rem;
+  align-items:center;padding:.45rem 0}
+.fila-conexion-detalle+.fila-conexion-detalle{
+  border-top:1px solid var(--linea)}
+.fila-conexion-detalle .quien{min-width:0;flex:1 1 200px}
+.fila-conexion-detalle .quien strong{color:var(--titulo);
+  overflow-wrap:anywhere}
+.detalle-conexion .boton{min-height:48px}
+.flecha-detalle{text-align:center;font-size:1.5rem;line-height:1.2;
+  color:var(--flujo-oscuro);font-weight:800}
+.protagonista-lista{--lista-familia:var(--flujo);
+  --lista-familia-fondo:var(--chip-fondo);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:.4rem .8rem;align-items:center;padding:.9rem 1rem;
+  border:2px solid var(--kaifer-primary);border-radius:var(--radio);
+  background:var(--superficie)}
+.protagonista-lista.fuente{--lista-familia:var(--familia-fuente-acento);
+  --lista-familia-fondo:var(--familia-fuente-fondo)}
+.protagonista-lista.salida{--lista-familia:var(--familia-salida-acento);
+  --lista-familia-fondo:var(--familia-salida-fondo)}
+.protagonista-lista.familia-limpieza{--lista-familia:var(--familia-limpieza-acento);
+  --lista-familia-fondo:var(--familia-limpieza-fondo)}
+.protagonista-lista.familia-uniones{--lista-familia:var(--familia-uniones-acento);
+  --lista-familia-fondo:var(--familia-uniones-fondo)}
+.protagonista-lista.familia-operaciones{--lista-familia:var(--familia-operaciones-acento);
+  --lista-familia-fondo:var(--familia-operaciones-fondo)}
+.protagonista-lista .nombre-tarjeta-lista{font-size:1.25rem}
+.pregunta-conexion{margin-top:.6rem;display:grid;gap:.5rem}
+.pregunta-conexion p{margin:0}
+.opcion-conexion{display:flex;flex-wrap:wrap;gap:.3rem .7rem;
+  align-items:center;width:100%;min-height:48px;text-align:left;
+  padding:.6rem .9rem;border:1.5px solid var(--linea);
+  border-radius:var(--radio-control);background:var(--superficie);
+  color:var(--tinta);font:inherit;cursor:pointer}
+.opcion-conexion strong{color:var(--titulo);overflow-wrap:anywhere}
+.opcion-conexion .suave{overflow-wrap:anywhere}
+.acciones-detalle-lista{display:flex;flex-wrap:wrap;gap:.5rem;
+  margin-top:1rem}
+/* El panel recogido fijo de abajo no debe tapar
+   el control enfocado de la lista: margen de desplazamiento por
+   abajo y por arriba (cabecera+banda fijas) en cada objetivo. */
+.lista-pasos-trabajo button{scroll-margin-top:9rem;
+  scroll-margin-bottom:calc(var(--alto-panel-datos,0px) +
+    var(--movil-barra-alto,0px) + 1rem)}
+.cuentas-detalle-lista{margin-top:.8rem}
+@media (max-width:900px){
+  .rejilla-lista-detalle{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  .segmentado-vista button{min-width:96px;padding:.5rem .7rem}
+  .tarjeta-lista{grid-template-columns:auto minmax(0,1fr);
+    gap:.35rem .55rem;padding:.7rem;align-items:start}
+  .tarjeta-lista .numero-flujo{margin-top:.1rem}
+  .tarjeta-lista .disco-lista{display:none}
+  .tarjeta-lista .numero-flujo{width:28px;height:28px}
+  .marcas-tarjeta-lista{grid-column:2;justify-items:start;
+    display:flex;flex-wrap:wrap}
+  .protagonista-lista{grid-template-columns:auto minmax(0,1fr)}
+  .protagonista-lista .marcas-tarjeta-lista{grid-column:2}
+  .lista-pasos-trabajo{padding:.8rem}
+}
+.zona-quitar-paso{margin-top:1rem;border-top:1px solid var(--aviso-borde);
+  padding-top:.8rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.zona-quitar-paso p{flex:1 1 260px;margin:0;color:var(--tinta-suave)}
+#nodo-guardar{font-weight:700;padding:.65rem 1.6rem}
+.titulo-dialogo-nodo{display:flex;align-items:center;gap:.6rem}
+/* Editor en ventana flotante por pasos, previa-tabla
+   siempre visible al pie sobre los botones, columnas en lista con
+   tipo en llano y buscador, ayuda breve siempre y completa al
+   pedirla, solo se guarda completo y error con resumen arriba.
+   Foco ambar 3px, objetivos 48, rojo solo error.*/
+#dialogo-nodo{max-width:980px;width:calc(100vw - 2rem);
+  height:min(940px,calc(100dvh - 2rem));
+  max-height:calc(100dvh - 2rem);flex-direction:column;
+  overflow:hidden}
+/* Cerrado nunca visible ni en el flujo de la pagina: el display:flex
+   de abierto no debe pisar el display:none del dialog cerrado. */
+#dialogo-nodo:not([open]){display:none!important}
+#dialogo-nodo[open]{display:flex}
+#dialogo-nodo .titulo-dialogo-nodo{flex:none;align-items:flex-start}
+#dialogo-nodo .disco-editor{display:inline-grid;place-items:center;
+  flex:none;width:52px;height:52px;border-radius:50%;
+  background:var(--chip-fondo);color:var(--flujo-oscuro);
+  font-size:1.4rem;font-weight:700}
+#dialogo-nodo .titulos-editor{flex:1 1 auto;min-width:0}
+#dialogo-nodo h2{margin:.1rem 0;font-size:1.45rem;color:var(--titulo);
+  overflow-wrap:anywhere}
+.ayuda-breve-editor{margin:.15rem 0;color:var(--tinta-suave)}
+#nodo-descripcion-boton{flex:none;min-height:48px}
+#dialogo-nodo-descripcion{flex:none;margin:.4rem 0}
+#dialogo-nodo-ejemplo-union{flex:none;max-height:32dvh;overflow:auto}
+#formulario-nodo{display:flex;flex-direction:column;min-height:0;
+  flex:1 1 auto}
+.resumen-error-editor{flex:none;max-height:30dvh;overflow:auto;
+  background:var(--error-fondo);
+  border:1.5px solid var(--error-borde);border-radius:14px;
+  padding:.7rem 1rem;margin:.5rem 0}
+.resumen-error-editor h3{margin:0 0 .3rem;color:var(--error);
+  font-size:1.05rem}
+.resumen-error-editor p{margin:.2rem 0}
+.resumen-error-editor ul{margin:.3rem 0;padding-left:1.2rem}
+.resumen-error-editor button.enlace-falta{background:none;border:0;
+  padding:.35rem 0;min-height:48px;color:var(--error);
+  font:inherit;font-weight:600;text-align:left;cursor:pointer;
+  text-decoration:underline}
+.pasos-editor{flex:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0;
+  padding:0;list-style:none}
+.pasos-editor li{flex:1 1 150px;min-width:150px}
+.paso-editor-boton{display:flex;gap:.55rem;align-items:center;
+  width:100%;min-height:56px;padding:.5rem .7rem;text-align:left;
+  background:var(--superficie);color:var(--tinta);
+  border:1.5px solid var(--linea);border-radius:14px;cursor:pointer;
+  font:inherit}
+.paso-editor-boton .marca-paso{display:inline-grid;place-items:center;
+  flex:none;width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--linea);font-weight:700}
+.paso-editor-boton .textos-paso{min-width:0;display:grid;gap:.05rem}
+.paso-editor-boton strong{color:var(--titulo);overflow-wrap:break-word;
+  word-break:normal;hyphens:none}
+.paso-editor-boton .sub-paso{color:var(--tinta-suave);font-size:.88rem;
+  overflow-wrap:break-word;word-break:normal;hyphens:none}
+.paso-editor-boton.hecho .marca-paso{background:var(--kaifer-primary);
+  border-color:var(--kaifer-primary);color:var(--kaifer-on-primary)}
+.paso-editor-boton.ahora{border-color:var(--kaifer-primary);
+  box-shadow:0 0 0 2px var(--kaifer-primary)}
+.paso-editor-boton.ahora .marca-paso{background:var(--kaifer-primary);
+  border-color:var(--kaifer-primary);color:var(--kaifer-on-primary)}
+.paso-editor-boton.falta{border-color:var(--error-borde)}
+.paso-editor-boton.falta .marca-paso{border-color:var(--error-borde);
+  color:var(--error)}
+#dialogo-nodo :focus-visible{outline:3px solid var(--kaifer-accent);
+  outline-offset:2px}
+#nodo-parametros{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;
+  min-height:0;min-width:0;max-width:100%;padding-right:.6rem;
+  overscroll-behavior:contain}
+#nodo-parametros .boton,#dialogo-nodo .boton{min-height:48px}
+#dialogo-nodo select,#dialogo-nodo input[type=text],
+#dialogo-nodo input[type=number],#dialogo-nodo input[type=search]{
+  min-height:48px}
+#dialogo-nodo .boton-icono-editor{min-width:48px;min-height:48px}
+#dialogo-nodo .casilla-si-no label{min-height:48px}
+.etiqueta-campo{display:block;font-weight:600;margin:.4rem 0 .2rem}
+.seccion-paso-editor{min-width:0;max-width:100%}
+#dialogo-nodo .campo,#dialogo-nodo fieldset,#dialogo-nodo .subcampo,
+#dialogo-nodo .tarjeta-regla{min-width:0;max-width:100%}
+#dialogo-nodo .selector-columnas[aria-invalid="true"]{
+  outline:2px solid var(--error-borde);outline-offset:2px;border-radius:12px}
+#dialogo-nodo .lista-columnas[aria-invalid="true"]{
+  outline:2px solid var(--error-borde);outline-offset:2px}
+.seccion-paso-editor fieldset{min-width:0}
+.seccion-paso-editor>h3{margin:.4rem 0 .2rem;font-size:1.15rem;
+  color:var(--titulo)}
+.seccion-paso-editor fieldset.grupo-param>legend{position:absolute;
+  width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seccion-paso-editor .ayuda-paso-editor{margin:.15rem 0 .5rem;
+  overflow-wrap:anywhere;white-space:normal;max-width:100%;
+  color:var(--tinta-suave)}
+/* Columnas en lista con tipo en llano y buscador. */
+.selector-columnas{margin:.4rem 0;min-width:0;max-width:100%}
+.selector-columnas .buscador-columnas{display:flex;gap:.6rem;
+  align-items:center;flex-wrap:wrap}
+.selector-columnas input[type=search]{flex:1 1 180px;min-width:0;
+  max-width:100%;min-height:48px;
+  padding:.5rem .8rem;border:1.5px solid var(--borde-control);
+  border-radius:var(--radio-control);background:var(--superficie);
+  color:var(--tinta);font:inherit}
+.cuenta-columnas{flex:none;margin:0;color:var(--tinta-suave);font-size:.9rem}
+.lista-columnas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.5rem;margin-top:.5rem;max-height:220px;overflow:auto;
+  padding:.15rem;min-width:0;max-width:100%}
+.fila-columna-editor{display:flex;gap:.55rem;align-items:center;
+  min-width:0;max-width:100%;
+  min-height:52px;padding:.45rem .7rem;border:1.5px solid var(--linea);
+  border-radius:12px;cursor:pointer;background:var(--superficie)}
+.fila-columna-editor input{flex:none;width:22px;height:22px;
+  accent-color:var(--kaifer-primary)}
+.fila-columna-editor .textos-columna{min-width:0;display:grid;gap:.02rem;
+  flex:1 1 auto}
+.fila-columna-editor .nombre-columna{font-weight:700;
+  color:var(--titulo);overflow-wrap:anywhere}
+.fila-columna-editor .tipo-columna{color:var(--tinta-suave);
+  font-size:.88rem}
+.fila-columna-editor.elegida{border-color:var(--kaifer-primary);
+  background:var(--chip-fondo)}
+.papel-columna{flex:none;padding:.22rem .65rem;border-radius:999px;
+  background:var(--kaifer-primary);color:var(--kaifer-on-primary);
+  font-size:.85rem;font-weight:700}
+.sin-columnas-busqueda{grid-column:1/-1;margin:.4rem 0;
+  color:var(--tinta-suave)}
+/* El desplegable sincronizado nunca se ve ni se abre: manda la
+   lista radio con buscador (sin duplicado bajo la lista). */
+select.oculto-columna{display:none!important}
+/* Previa al pie: tabla resultante tal cual quedara, sin total. */
+#nodo-previa{flex:none;min-height:0;min-width:0;max-width:100%;
+  margin:.6rem 0 0;background:var(--ok-fondo);
+  border:1.5px solid var(--ok);border-radius:14px;
+  padding:.6rem .9rem;overflow:visible}
+#nodo-previa h3{margin:0 0 .3rem;color:var(--titulo);font-size:1.05rem}
+#nodo-previa-resumen p{margin:.25rem 0}
+#nodo-previa .previa-etiqueta{color:var(--tinta-suave)}
+.aviso-previa-editor{display:flex;gap:.55rem;align-items:flex-start;
+  background:var(--aviso-fondo);border:1.5px solid var(--aviso-borde);
+  color:var(--aviso-texto);border-radius:12px;padding:.45rem .7rem;
+  margin:.4rem 0}
+.aviso-previa-editor p{margin:0}
+.aviso-previa-editor .avisos-previa p+p{margin-top:.25rem}
+.nota-mas-filas{margin:.35rem 0 0;font-weight:600}
+.lineas-previa{margin:.3rem 0}
+.todavia-previa{font-weight:400}
+.tabla-resultante-envoltura{overflow-x:auto;overflow-y:hidden;margin-top:.45rem;
+  max-width:100%;min-width:0;
+  border:1px solid var(--linea);border-radius:12px;
+  background:var(--superficie)}
+table.tabla-resultante{border-collapse:collapse;width:100%;
+  font-size:.95rem}
+table.tabla-resultante th{text-align:left;padding:.38rem .6rem;
+  background:var(--chip-fondo);color:var(--chip-texto);
+  white-space:nowrap}
+table.tabla-resultante th .tipo-columna{display:inline;margin-left:.4rem;
+  font-weight:400;font-size:.82rem;color:var(--tinta-suave)}
+table.tabla-resultante td{padding:.38rem .6rem;max-width:220px;
+  border-top:1px solid var(--linea);overflow-wrap:break-word}
+table.tabla-resultante td.numero,table.tabla-resultante th.numero{
+  text-align:right}
+.nota-sin-total{margin:.25rem 0;font-weight:700;color:var(--titulo)}
+.pie-editor{flex:none;display:flex;flex-wrap:wrap;gap:.6rem 1rem;
+  align-items:center;margin-top:.7rem}
+/* Pie del editor de pieza R: clase propia, no.pie-editor, para
+   no mezclarlo con el pie del editor de nodos. */
+.pie-pieza-banco{flex:none;display:flex;flex-wrap:wrap;gap:.6rem 1rem;
+  align-items:center;margin-top:.7rem}
+.solo-completo{flex:1 1 260px;margin:0;font-weight:700;
+  color:var(--aviso-texto)}
+#nodo-guardar:disabled{opacity:.45;cursor:not-allowed}
+.porque-aplicar{flex:1 1 100%;margin:0;color:var(--tinta-suave)}
+#mensaje-nodo{flex:none}
+.zona-quitar-paso{flex:none}
+@media (max-width:760px){
+  #dialogo-nodo{width:calc(100vw - .5rem);height:calc(100dvh - .5rem);
+    max-height:calc(100dvh - .5rem);padding:.6rem}
+  #dialogo-nodo .disco-editor{width:38px;height:38px;font-size:1.05rem}
+  .sufijo-ayuda-breve{display:none}
+  #dialogo-nodo .titulos-editor{flex:1 1 auto;min-width:0}
+  #dialogo-nodo h2{font-size:1.15rem;overflow-wrap:anywhere}
+  .ayuda-breve-editor{font-size:.84rem;line-height:1.3;margin:.1rem 0;
+    overflow-wrap:break-word}
+  #nodo-descripcion-boton{max-width:92px;padding:.35rem .45rem;
+    white-space:normal;line-height:1.15;font-size:.86rem}
+  .resumen-error-editor{padding:.55rem .8rem;margin:.4rem 0}
+  .pasos-editor{gap:.4rem;margin:.45rem 0;flex-wrap:wrap}
+  .pasos-editor li{flex:1 1 100px}
+  .paso-editor-boton{padding:.35rem .45rem;gap:.15rem;
+    flex-direction:column;align-items:flex-start;min-height:54px}
+  .paso-editor-boton{min-width:0}
+  .paso-editor-boton strong{font-size:.92rem;overflow-wrap:break-word;
+    word-break:normal;hyphens:none;line-height:1.2}
+  .paso-editor-boton .sub-paso{font-size:.78rem;overflow-wrap:break-word;
+    word-break:normal;hyphens:none;line-height:1.2}
+  .paso-editor-boton .marca-paso{width:24px;height:24px;font-size:.85rem}
+  .lista-columnas{grid-template-columns:1fr;max-height:200px}
+  /* La píldora de papel nunca aplasta el nombre de la columna:
+     en móvil acota su ancho y parte su texto si hace falta. */
+  .papel-columna{max-width:40%;overflow-wrap:anywhere;
+    text-align:center}
+  #nodo-parametros{flex:1 1 auto;min-height:0;padding-right:.2rem}
+  #nodo-previa{flex:none;min-height:0;padding:.45rem .65rem;
+    font-size:.88rem;line-height:1.35;margin-top:.45rem}
+  #nodo-previa h3{font-size:.98rem;margin-bottom:.15rem}
+  #nodo-previa-resumen p{margin:.15rem 0}
+  .lineas-previa{margin:.25rem 0}
+  .aviso-previa-editor{padding:.35rem .55rem;margin:.3rem 0}
+  .tabla-resultante-envoltura{margin-top:.35rem}
+  table.tabla-resultante th,table.tabla-resultante td{
+    padding:.26rem .45rem}
+  .seccion-paso-editor>h3{margin:.25rem 0 .1rem;font-size:1.05rem}
+  .seccion-paso-editor .ayuda-paso-editor{font-size:.85rem;margin-bottom:.35rem}
+  .resumen-error-editor{max-height:20dvh}
+  .fila-condicion,.fila-clave,.fila-orden-param,.fila-operando,
+  .fila-cambio,.fila-calidad{grid-template-columns:minmax(0,1fr)}
+  .porque-aplicar{display:none}
+  .pie-editor{gap:.4rem;margin-top:.45rem}
+  .pie-editor .boton{flex:1 1 0;padding:.45rem .3rem;
+    white-space:nowrap;font-size:.94rem}
+  .lineas-previa{font-size:.85rem}
+  .solo-completo{flex:1 1 100%;font-size:.86rem;line-height:1.3}
+  .fila-condicion,.fila-clave{grid-template-columns:1fr}
+}
+.titulo-dialogo-nodo h2{margin:.2rem 0}
+
+/* Pieza/editor R: ventana como la de los nodos, pasos
+   arriba, previa solo resultado al pie y sin salida en la ventana
+   porque la salida es un nodo. Banco detras atenuado por el velo. */
+#dialogo-pieza-banco{max-width:980px;width:calc(100vw - 2rem);
+  height:min(940px,calc(100dvh - 2rem));
+  max-height:calc(100dvh - 2rem);flex-direction:column;overflow:hidden}
+#dialogo-pieza-banco .paso-editor-boton{min-height:52px;padding:.4rem .65rem}
+#dialogo-pieza-banco .resumen-error-editor{padding:.5rem .85rem;margin:.4rem 0}
+#previa-pieza-banco .aviso-previa-editor{padding:.38rem .6rem;font-size:.92rem}
+#previa-pieza-banco table.tabla-resultante th,
+#previa-pieza-banco table.tabla-resultante td{padding:.3rem .55rem}
+#dialogo-pieza-banco:not([open]){display:none!important}
+#dialogo-pieza-banco[open]{display:flex}
+#dialogo-pieza-banco .titulo-pieza-banco{display:flex;align-items:flex-start;
+  gap:.6rem;flex:none}
+#dialogo-pieza-banco .titulo-pieza-banco h2{margin:.2rem 0}
+#dialogo-pieza-banco .disco-editor{display:inline-grid;place-items:center;
+  flex:none;width:52px;height:52px;border-radius:50%;
+  background:var(--chip-fondo);color:var(--flujo-oscuro);
+  font-size:1.4rem;font-weight:700}
+#dialogo-pieza-banco .titulos-editor{flex:1 1 auto;min-width:0}
+#dialogo-pieza-banco h2{margin:.1rem 0;font-size:1.45rem;color:var(--titulo);
+  overflow-wrap:anywhere}
+#dialogo-pieza-banco .botones-cabecera-editor{flex:none;display:flex;
+  flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+#dialogo-pieza-banco-estado{flex:none;margin:.35rem 0 0}
+#formulario-pieza-banco{display:flex;flex-direction:column;min-height:0;
+  flex:1 1 auto}
+#banco-config{flex:1 3 auto;overflow-y:auto;overflow-x:hidden;
+  min-height:min(140px,20dvh);
+  min-width:0;max-width:100%;padding-right:.6rem;overscroll-behavior:contain}
+/* Sin rendija: la lista de columnas no lleva su propio scroll
+   interno; baja con la zona de parametros y el buscador se queda
+   pegado arriba. La previa cede altura antes que las columnas. */
+#dialogo-pieza-banco .lista-columnas{max-height:none;overflow:visible}
+#dialogo-pieza-banco .selector-columnas .buscador-columnas{
+  position:sticky;top:0;z-index:2;background:var(--superficie);
+  padding:.25rem 0}
+#dialogo-pieza-banco .resumen-error-editor{max-height:15dvh}
+#dialogo-pieza-banco :focus-visible{outline:3px solid var(--kaifer-accent);
+  outline-offset:2px}
+#dialogo-pieza-banco .boton{min-height:48px}
+#dialogo-pieza-banco select,#dialogo-pieza-banco input[type=text],
+#dialogo-pieza-banco input[type=number],#dialogo-pieza-banco input[type=search]{
+  min-height:48px}
+#dialogo-pieza-banco .campo,#dialogo-pieza-banco fieldset,
+#dialogo-pieza-banco .subcampo{min-width:0;max-width:100%}
+#dialogo-pieza-banco .selector-columnas[aria-invalid="true"]{
+  outline:2px solid var(--error-borde);outline-offset:2px;border-radius:12px}
+#dialogo-pieza-banco .pasos-editor{flex-wrap:wrap}
+#dialogo-pieza-banco .pasos-editor li{flex:1 1 150px}
+.paso-editor-boton .estado-paso{font-size:.82rem;font-weight:700;
+  color:var(--tinta-suave)}
+/* Falta no es error: ambar. Rojo solo en el critico que rompe. */
+#dialogo-pieza-banco .paso-editor-boton.falta{border-color:var(--aviso-borde)}
+#dialogo-pieza-banco .paso-editor-boton.falta .marca-paso{
+  border-color:var(--aviso-borde);color:var(--aviso-texto)}
+#dialogo-pieza-banco .paso-editor-boton.falta .estado-paso{
+  color:var(--aviso-texto)}
+#dialogo-pieza-banco .paso-editor-boton.critico{border-color:var(--error-borde)}
+#dialogo-pieza-banco .paso-editor-boton.critico .marca-paso{
+  border-color:var(--error-borde);color:var(--error)}
+#dialogo-pieza-banco .paso-editor-boton.critico .estado-paso{
+  color:var(--error)}
+#dialogo-pieza-banco .aviso-campo{display:block;color:var(--aviso-texto);
+  font-weight:600;margin-top:.3rem}
+#dialogo-pieza-banco [data-falta-campo="1"]{border-color:var(--aviso-borde);
+  outline:2px solid var(--aviso-fondo)}
+.resumen-error-editor.neutro{background:var(--aviso-fondo);
+  border-color:var(--aviso-borde)}
+.resumen-error-editor.neutro h3{color:var(--aviso-texto)}
+.resumen-error-editor.neutro button.enlace-falta{color:var(--aviso-texto)}
+/* La previa no cede altura cortando su texto a media linea:
+   ocupa lo que necesita (con tope) y quien lleva scroll propio
+   es la tabla de la muestra etiquetada y la configuracion de
+   encima. Titulo, resumen y aviso se ven enteros y el pie
+   Cancelar/Aplicar no sale de la ventana, tampoco con 8 filas. */
+#previa-pieza-banco{flex:0 0 auto;min-height:0;min-width:0;max-width:100%;
+  max-height:min(56dvh,560px);overflow:hidden;
+  display:flex;flex-direction:column;
+  margin:.6rem 0 0;background:var(--ok-fondo);
+  border:1.5px solid var(--ok);border-radius:14px;
+  padding:.6rem .9rem}
+#previa-pieza-banco h3,#previa-pieza-banco-resumen,
+#previa-pieza-banco-aviso,#previa-pieza-banco .fila-botones{flex:none}
+#previa-pieza-banco-detalle{flex:0 1 auto;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column}
+#previa-pieza-banco-detalle>h4{flex:none}
+#previa-pieza-banco .banco-texto-resultado,
+#previa-pieza-banco .banco-cifras,
+#previa-pieza-banco .banco-grafico{flex:0 1 auto;min-height:0;
+  overflow:auto;overscroll-behavior:contain}
+#previa-pieza-banco .nota-mas-filas{flex:none}
+#formulario-pieza-banco:has(.resumen-error-editor:not([hidden]))
+  #banco-config{min-height:min(140px,20dvh)}
+#previa-pieza-banco h3{margin:0 0 .3rem;color:var(--titulo);font-size:1.05rem}
+#previa-pieza-banco-resumen p{margin:.25rem 0}
+#previa-pieza-banco .tabla-resultante-envoltura{flex:0 1 auto;
+  min-height:0;max-height:none;
+  overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-gutter:stable}
+#previa-pieza-banco table.tabla-resultante thead th{
+  position:sticky;top:0;z-index:1}
+#previa-pieza-banco .banco-grafico{overflow-x:auto;max-width:100%}
+#previa-pieza-banco .banco-grafico svg{max-height:190px;width:auto}
+#guardar-pieza-banco:disabled{opacity:.45;cursor:not-allowed}
+#dialogo-codigo-pieza-banco,#dialogo-ayuda-pieza-banco{
+  max-width:860px;width:calc(100vw - 2rem);
+  max-height:calc(100dvh - 2rem);overflow:auto}
+#dialogo-codigo-pieza-banco textarea{width:100%;min-height:300px}
+#dialogo-ayuda-pieza-banco h3{color:var(--titulo);margin:.8rem 0 .3rem}
+@media (max-width:760px){
+  #dialogo-pieza-banco{width:calc(100vw - .5rem);
+    height:calc(100dvh - .5rem);max-height:calc(100dvh - .5rem);
+    padding:.6rem}
+  #dialogo-pieza-banco .disco-editor{width:38px;height:38px;font-size:1rem}
+  #dialogo-pieza-banco h2{font-size:1.15rem}
+  #dialogo-pieza-banco .botones-cabecera-editor{max-width:150px}
+  #dialogo-pieza-banco .botones-cabecera-editor .boton{
+    padding:.35rem .45rem;white-space:normal;line-height:1.15;
+    font-size:.86rem}
+  #banco-config{padding-right:.2rem;min-height:min(120px,16dvh)}
+  #dialogo-pieza-banco .disco-editor{width:32px;height:32px}
+  #dialogo-pieza-banco h2{font-size:1.02rem}
+  #dialogo-pieza-banco .botones-cabecera-editor{max-width:136px}
+  #dialogo-pieza-banco-estado{font-size:.8rem}
+  #dialogo-pieza-banco .titulo-pieza-banco{gap:.45rem}
+  #previa-pieza-banco{max-height:60dvh}
+  #previa-pieza-banco table.tabla-resultante{font-size:.88rem}
+  #previa-pieza-banco table.tabla-resultante th .tipo-columna{display:none}
+  #previa-pieza-banco .aviso-previa-editor{font-size:.78rem;line-height:1.3;
+    margin:.25rem 0;padding:.3rem .5rem}
+  #previa-pieza-banco-resumen{font-size:.84rem;line-height:1.3}
+  #dialogo-pieza-banco .paso-editor-boton{min-height:48px}
+  #dialogo-pieza-banco .resumen-error-editor{max-height:15dvh;
+    padding:.45rem .65rem;margin:.35rem 0}
+  #dialogo-pieza-banco .pasos-editor{flex-wrap:nowrap;gap:.4rem}
+  #dialogo-pieza-banco .pasos-editor li{flex:1 1 0}
+  #dialogo-pieza-banco .paso-editor-boton{padding:.35rem .4rem;
+    flex-direction:column;align-items:flex-start;min-height:54px;gap:.15rem}
+  #dialogo-pieza-banco .paso-editor-boton .marca-paso{
+    width:24px;height:24px;font-size:.85rem}
+  #dialogo-pieza-banco .paso-editor-boton strong{font-size:.9rem}
+  #dialogo-pieza-banco .paso-editor-boton .sub-paso{font-size:.76rem}
+  #dialogo-pieza-banco .ayuda-breve-editor{font-size:.76rem;line-height:1.18}
+  #dialogo-pieza-banco-estado{font-size:.85rem;margin-top:.2rem}
+  #dialogo-pieza-banco .seccion-paso-editor .ayuda-paso-editor{display:none}
+  #dialogo-pieza-banco .seccion-paso-editor>h3{font-size:1rem;margin:.2rem 0}
+  #previa-pieza-banco-resumen p{margin:.1rem 0}
+  #previa-pieza-banco .aviso-previa-editor{padding:.3rem .5rem;font-size:.84rem}
+  #dialogo-pieza-banco .solo-completo{font-size:.84rem}
+  #dialogo-pieza-banco .pie-pieza-banco{gap:.4rem;margin-top:.4rem}
+  #dialogo-pieza-banco .pie-pieza-banco .boton{flex:1 1 0;padding:.45rem .3rem;
+    white-space:nowrap;font-size:.94rem}
+  #previa-pieza-banco{padding:.45rem .65rem;font-size:.88rem;
+    line-height:1.35;margin-top:.45rem}
+  #previa-pieza-banco h3{font-size:.98rem;margin-bottom:.15rem}
+}
+/* En alturas comunes y movil la previa entera
+   no empuja Cancelar/Aplicar fuera de la ventana; cede la zona de
+   parametros (scroll propio, buscador pegado) y se compacta lo
+   accesorio, sin bajar objetivos de 48px. */
+@media (max-width:760px){
+  #dialogo-pieza-banco{padding:.5rem}
+  #dialogo-pieza-banco .botones-cabecera-editor{max-width:118px}
+  #dialogo-pieza-banco-estado{font-size:.8rem;line-height:1.25;
+    margin-top:.15rem}
+  #dialogo-pieza-banco .pasos-editor{margin:.35rem 0}
+  #dialogo-pieza-banco .paso-editor-boton{min-height:48px;
+    padding:.3rem .4rem}
+  #previa-pieza-banco{padding:.45rem .6rem;margin-top:.4rem}
+  #previa-pieza-banco-resumen{font-size:.8rem}
+  #previa-pieza-banco .aviso-previa-editor{font-size:.76rem;
+    line-height:1.25}
+  #previa-pieza-banco table.tabla-resultante th,
+  #previa-pieza-banco table.tabla-resultante td{padding:.22rem .45rem}
+  #mensaje-pieza-banco{font-size:.85rem;padding:.35rem .6rem;
+    margin:.35rem 0}
+  #dialogo-pieza-banco .pie-pieza-banco{margin-top:.35rem;gap:.35rem}
+  #dialogo-pieza-banco .solo-completo{flex:1 1 110px;font-size:.75rem;
+    line-height:1.2}
+  #dialogo-pieza-banco .pie-pieza-banco .boton{flex:1 1 96px;
+    min-width:96px;padding:.45rem .2rem;font-size:.88rem}
+  #banco-config{min-height:min(104px,14dvh)}
+  #dialogo-pieza-banco .paso-editor-boton{padding:.25rem .4rem;gap:.05rem}
+  #dialogo-pieza-banco .paso-editor-boton strong{font-size:.88rem;
+    line-height:1.15}
+  #dialogo-pieza-banco .paso-editor-boton .sub-paso{font-size:.72rem;
+    line-height:1.15}
+  #dialogo-pieza-banco .paso-editor-boton .estado-paso{font-size:.72rem;
+    line-height:1.15}
+  #previa-pieza-banco-resumen{font-size:.78rem;line-height:1.25}
+  #previa-pieza-banco .aviso-previa-editor{font-size:.74rem}
+  #previa-pieza-banco table.tabla-resultante th,
+  #previa-pieza-banco table.tabla-resultante td{padding:.18rem .45rem}
+  #mensaje-pieza-banco{font-size:.8rem;padding:.3rem .55rem}
+}
+@media (min-width:761px) and (max-height:900px){
+  /* Con muestra de 8 filas la tabla cede con su scroll, pero la
+     zona de parametros conserva buscador y primera columna. */
+  #banco-config{min-height:158px}
+  #dialogo-pieza-banco .paso-editor-boton{min-height:48px;
+    padding:.3rem .6rem}
+  #dialogo-pieza-banco .pasos-editor{margin:.4rem 0}
+  #dialogo-pieza-banco-estado{margin-top:.2rem}
+  #previa-pieza-banco{padding:.5rem .8rem;margin-top:.45rem}
+  #previa-pieza-banco table.tabla-resultante th,
+  #previa-pieza-banco table.tabla-resultante td{padding:.24rem .5rem}
+  #previa-pieza-banco .aviso-previa-editor{font-size:.88rem}
+  #dialogo-pieza-banco .pie-pieza-banco{margin-top:.45rem}
+}
+/* Ventana centrada con pie fijo: alto máximo como siempre y una
+   sola zona desplazable por dentro con parámetros, previa con
+   gráfico y tabla exacta y «Quitar paso». Los pasos 1-4 quedan
+   fijos arriba, visibles siempre, y Cancelar y Aplicar paso
+   fijos abajo, alcanzables con ratón sin TAB: la previa se
+   desplaza por dentro y nunca tapa los botones. */
+#formulario-nodo,#formulario-pieza-banco{overflow-y:auto;
+  overflow-x:hidden;overscroll-behavior:contain;
+  scrollbar-gutter:stable}
+#dialogo-nodo .pasos-editor,#dialogo-pieza-banco .pasos-editor{
+  position:sticky;top:0;z-index:4;background:var(--superficie);
+  padding:.45rem 0;margin-top:0}
+#nodo-parametros,#banco-config{flex:none;overflow:visible;
+  min-height:0}
+#dialogo-pieza-banco .selector-columnas .buscador-columnas{
+  top:4.8rem;z-index:3}
+#previa-pieza-banco{max-height:none;overflow:visible}
+#previa-pieza-banco-detalle{overflow:visible}
+#previa-pieza-banco .banco-texto-resultado,
+#previa-pieza-banco .banco-cifras,
+#previa-pieza-banco .banco-grafico{overflow:visible}
+#previa-pieza-banco .tabla-resultante-envoltura{
+  overflow-x:auto;overflow-y:visible}
+#dialogo-nodo .pie-editor,#dialogo-pieza-banco .pie-pieza-banco{
+  position:sticky;bottom:0;z-index:4;background:var(--superficie);
+  border-top:2px solid var(--kaifer-primary);
+  padding:.6rem 0 .2rem;margin-top:.7rem}
+@media (max-width:760px){
+  #dialogo-pieza-banco .selector-columnas .buscador-columnas{
+    top:5.6rem}
+  #dialogo-pieza-banco .pasos-editor{display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dialogo-pieza-banco .pasos-editor li{min-width:0}
+}
+/* Ejemplo visible de «Unir dos tablas»:
+   pedidos + clientes -> pedidos completados, sin esconderlo tras el ⓘ. */
+.ejemplo-union{background:var(--fila-alt);border:1px solid var(--linea);
+  border-radius:var(--radio-control);padding:.7rem .9rem;margin:.6rem 0}
+.ejemplo-union h3{margin:0 0 .35rem;font-size:1rem;color:var(--titulo)}
+.ejemplo-union p{margin:.35rem 0}
+.ejemplo-union-tablas{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin:.55rem 0}
+.ejemplo-union-tablas figure{margin:0;overflow-x:auto;max-width:100%}
+.ejemplo-union-tablas figcaption{font-weight:700;color:var(--titulo);
+  margin-bottom:.25rem}
+.ejemplo-union table{border-collapse:collapse;font-size:.88rem;
+  background:var(--superficie)}
+.ejemplo-union th,.ejemplo-union td{border:1px solid var(--linea);
+  padding:.28rem .5rem;text-align:left;white-space:nowrap}
+.ejemplo-union th{background:var(--chip-fondo);color:var(--chip-texto)}
+.ejemplo-union .clave-compartida{font-weight:700}
+.ejemplo-union .sin-pareja{color:var(--tinta-suave);font-style:italic}
+.ejemplo-union-flecha{font-size:1.25rem;font-weight:700;
+  color:var(--flujo-oscuro)}
+/* Micro-respuesta al ejecutar: las flechas «pasan» solo mientras la
+   ejecución real está en curso; sin progreso inventado y la regla
+   global de movimiento reducido apaga la animación. */
+.lienzo.ejecutando .linea-conexion{stroke-dasharray:7 6;
+  animation:flujo-pasa 1s linear infinite}
+@keyframes flujo-pasa{to{stroke-dashoffset:-13}}
+@media (max-width:680px){
+  .fila-clave{grid-template-columns:1fr}
+  .fila-clave .boton-icono-editor{justify-self:start}
+  .fila-orden-param{grid-template-columns:1fr auto}
+  .fila-defecto{grid-template-columns:1fr}
+}
+  @media (max-width:480px){
+    .fila-calidad,.fila-condicion{grid-template-columns:1fr}
+  }
+  dialog label, dialog legend{overflow-wrap:anywhere}
+
+/* leer primero, editar a petición. */
+.barra-dashboard{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+#etapa-informes .pastilla-etapa{margin:0 0 .15rem;padding:.12rem .7rem}
+#etapa-informes h1{font-size:1.45rem;margin:.1rem 0 .15rem}
+#etapa-informes #informes-resumen-hoy{margin:.1rem 0}
+#etapa-informes .barra-dashboard{margin:.35rem 0}
+#etapa-informes .barra-escaparate{margin:.35rem 0}
+#etapa-informes .dashboard-filtros{margin:.35rem 0;padding:.5rem .8rem}
+.capitulo-historia{gap:.4rem}
+.capitulo-historia h2{margin:.45rem 0 0}
+.dashboard-historia{gap:.6rem}
+.capitulo-historia .pieza-dashboard{padding:.55rem .9rem}
+.barra-dashboard label{display:flex;gap:.35rem;align-items:center;font-weight:600}
+.pestana-panel.activa{background:var(--boton-fondo);color:var(--boton-texto)}
+.dashboard-filtros{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+  padding:.7rem .9rem;border:1px solid var(--linea);border-radius:var(--radio);
+  background:var(--superficie);margin:.6rem 0}
+.dashboard-lienzo{--zoom-panel:1;font-size:calc(1rem * var(--zoom-panel))}
+.dashboard-lienzo.editando .grid-stack{background-image:radial-gradient(
+  circle,var(--punto-lienzo) 1.2px,transparent 1.2px);background-size:28px 28px;
+  border:1px dashed var(--borde-control);border-radius:var(--radio);padding:.4rem}
+.pieza-dashboard{height:100%;overflow:auto;margin:0;padding:.8rem 1rem}
+.pieza-dashboard h3{margin:.1rem 0 .4rem}
+.pieza-dashboard .boton{padding:.35rem .65rem}
+.pieza-detalle{margin-top:.6rem}
+.pieza-detalle summary{cursor:pointer;font-weight:700;color:var(--flujo-oscuro);padding:.35rem 0}
+.capitulo-historia{display:grid;gap:.8rem}
+.capitulo-historia h2{margin:1rem 0 0}
+.capitulo-historia .pieza-dashboard{height:auto}
+.dashboard-lienzo.modo-mando .pieza-dashboard{padding:.5rem .8rem}
+.dashboard-lienzo.modo-mando .pieza-dashboard h3{font-size:1rem;margin:0 0 .25rem}
+.dashboard-lienzo.modo-mando .pieza-alerta{padding:.4rem .6rem}
+.dashboard-lienzo.modo-mando .pieza-alerta p{margin:0}
+.dashboard-lienzo.modo-mando .pieza-dashboard{line-height:1.25}
+.dashboard-lienzo.modo-mando .pieza-indicador{gap:0;line-height:1.2}
+.dashboard-lienzo.modo-mando .indicador-valor{font-size:calc(1.25rem * var(--zoom-panel,1))}
+.dashboard-lienzo.modo-mando .indicador-comparacion{font-size:.85em}
+.inspector-origen{flex:1 1 100%;margin:0}
+.dashboard-lienzo:not(.editando) .pieza-dashboard>h3{
+  padding-right:10.8rem}
+.pieza-dashboard.seleccionada{outline:3px solid var(--flujo);outline-offset:-3px}
+.pieza-dashboard.actualizando{opacity:.55}
+.marca-actualizando{position:absolute;top:.4rem;right:.6rem;background:var(--flujo);color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.85rem;font-weight:700}
+/* Esqueleto de la pieza lenta en su hueco, con
+   la geometría guardada para no mover vecinos, y texto llano. La
+   animación es suave y el movimiento reducido global la apaga
+   (prefers-reduced-motion), quedando la forma y el texto. */
+.esqueleto-texto{font-weight:700;margin:.6rem 0}
+.esqueleto-rejilla{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:52px;gap:8px}
+.pieza-esqueleto{overflow:hidden}
+.esqueleto-forma{display:flex;flex-direction:column;gap:.5rem;margin-top:.4rem}
+.esqueleto-barra{display:block;height:1rem;border-radius:.35rem;background:var(--linea);animation:esqueleto-pulso 1.4s ease-in-out infinite}
+.esqueleto-valor{height:2rem;width:65%}
+.esqueleto-corta{width:45%}
+.esqueleto-grafico{flex-direction:row;align-items:flex-end;height:70%;gap:.45rem}
+.esqueleto-columna{flex:1;border-radius:.35rem .35rem 0 0;background:var(--linea);animation:esqueleto-pulso 1.4s ease-in-out infinite}
+@keyframes esqueleto-pulso{0%,100%{opacity:.45}50%{opacity:.9}}
+.esqueleto-svg{width:100%;height:100%;min-height:64px}
+.esqueleto-siluetas{fill:var(--linea);opacity:.55;animation:esqueleto-pulso 1.4s ease-in-out infinite}
+.esqueleto-punto{fill:var(--flujo);opacity:.7;animation:esqueleto-pulso 1.4s ease-in-out infinite}
+.esqueleto-trazo{fill:none;stroke:var(--flujo);stroke-width:3;stroke-linecap:round;opacity:.7;animation:esqueleto-pulso 1.4s ease-in-out infinite}
+.esqueleto-anillo-circulo{fill:none;stroke:var(--linea);stroke-width:10;opacity:.8;animation:esqueleto-pulso 1.4s ease-in-out infinite}
+.esqueleto-alerta{flex-direction:row;align-items:center;flex-wrap:wrap}
+.esqueleto-semaforo{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--linea);animation:esqueleto-pulso 1.4s ease-in-out infinite}
+.pieza-calculando .esqueleto-texto{font-size:.92rem}
+.aviso-hueco{margin-top:.6rem}
+/* En primera pintura el aviso de espera
+   ocupa el hueco de la pieza; esqueleto y texto se retiran para
+   que las salidas (seguir/reintentar/quitar) quepan en la
+   tarjeta. En recálculo no hay esqueleto: la última cifra buena
+   sigue visible junto al aviso. */
+.pieza-cuerpo:has(>.aviso-hueco) .pieza-calculando{display:none}
+/* La tarjeta indicador es baja y el aviso en flujo quedaba
+   recortado sin salidas visibles: en primera pintura el aviso
+   ocupa todo el hueco de su pieza (el título va en su texto),
+   con las tres salidas en una fila abajo. En recálculo sigue
+   en flujo tras la última cifra buena, que no se tapa. */
+.pieza-cuerpo:has(>.pieza-calculando):has(>.aviso-hueco) .aviso-hueco{
+  position:absolute;inset:.35rem;z-index:9;margin:0;overflow:hidden;
+  display:flex;flex-direction:column;padding:.35rem .5rem}
+.pieza-cuerpo:has(>.pieza-calculando):has(>.aviso-hueco)
+  .aviso-hueco p{margin:0;font-size:.88rem;line-height:1.2}
+.pieza-cuerpo:has(>.pieza-calculando):has(>.aviso-hueco)
+  .aviso-hueco .fila-botones{margin-top:auto;display:flex;
+  flex-wrap:nowrap;gap:.35rem;padding-top:.25rem}
+.pieza-cuerpo:has(>.pieza-calculando):has(>.aviso-hueco)
+  .aviso-hueco .boton{flex:1 1 0;min-width:0;padding:.25rem .3rem;
+  font-size:.88rem;line-height:1.15;white-space:normal}
+.aviso-hueco .boton{min-height:44px}
+/* La marca no tapa «Avisarme cuando…»;
+   sin marca (primera pintura) la cabecera no
+   se estrecha ni trunca el título. */
+.pieza-dashboard.actualizando:has(.marca-actualizando) .pieza-cabecera{padding-right:8.5rem}
+.aviso-carga-panel{margin:.6rem 0}
+.aviso-carga-panel strong{display:block}
+.aviso-carga-panel p{margin:.15rem 0 0}
+.aviso-espera-larga{margin:.6rem 0}
+.aviso-espera-larga .boton{min-height:44px}
+@media (max-width:700px){.esqueleto-rejilla{grid-auto-rows:44px}}
+.chip-cruce{display:inline-flex;gap:.4rem;align-items:center;border:2px solid var(--flujo);border-radius:999px;padding:.2rem .4rem .2rem .8rem}
+.comparar-dashboard{display:inline-flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+#dialogo-detalle-cifra{max-width:min(920px,94vw)}
+.dashboard-filtros input[type=number]{width:6.5rem}
+.dashboard-filtros select{max-width:15rem}
+.filtro-rango,.filtro-categoria,.comparar-dashboard{display:inline-flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.pieza-dashboard.bloqueada{border-style:dashed}
+.pieza-barra-edicion{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.4rem 0}
+.pieza-barra-edicion input{flex:1 1 140px}
+.pieza-asa{cursor:move;font-weight:700;color:var(--flujo-oscuro);padding:.4rem}
+.pieza-dashboard{position:relative}
+.boton-pieza-completa{position:absolute;top:.6rem;right:.6rem;min-width:44px;padding:.3rem .6rem;z-index:6}
+.pieza-indicador{display:flex;flex-direction:column;gap:.1rem}
+.pieza-dashboard{padding:.6rem .9rem}
+.indicador-comparacion{font-size:.9em;line-height:1.15}
+.pieza-dashboard h3{font-size:1rem;margin:0 0 .15rem}
+.indicador-valor{font-size:calc(1.55rem * var(--zoom-panel,1))}
+.dashboard-lienzo.modo-mando .pieza-dashboard{padding:.35rem .7rem}
+.dashboard-lienzo.modo-mando .pieza-alerta{padding:.35rem .6rem;line-height:1.2}
+.dashboard-lienzo.modo-mando .indicador-valor{font-size:calc(1.15rem * var(--zoom-panel,1))}
+.indicador-valor{font-size:calc(clamp(1.4rem,2vw,1.9rem) * var(--zoom-panel,1));font-weight:700;color:var(--titulo);line-height:1.1;white-space:nowrap}
+.indicador-comparacion{font-weight:600;color:var(--tinta-suave)}
+.pieza-alerta{border-radius:var(--radio-control);padding:.8rem;border:2px solid var(--linea)}
+.pieza-alerta.nivel-verde{background:var(--ok-fondo);color:var(--ok)}
+.pieza-alerta.nivel-ambar{background:var(--aviso-fondo);color:var(--aviso-texto)}
+.pieza-alerta.nivel-rojo{background:var(--error-fondo);color:var(--error)}
+.pieza-dashboard{display:flex;flex-direction:column}
+.pieza-cuerpo{flex:1;min-height:0;display:flex;flex-direction:column}
+.pieza-grafico{flex:1;min-height:calc(90px * var(--zoom-panel,1));height:auto}
+.dashboard-historia .pieza-grafico{flex:none;height:calc(260px * var(--zoom-panel,1))}
+.filtro-aviso{font-weight:700;color:var(--error)}
+.filtro-rango input{width:6.5rem}
+#dashboard-una-pantalla{flex:1 1 100%;font-weight:600}
+.dashboard-historia{display:grid;gap:1rem;max-width:900px;margin:0 auto}
+.dashboard-lienzo.modo-mando{background:var(--superficie-suave,var(--superficie));border:1px solid var(--linea);border-radius:var(--radio);padding:.8rem}
+/* Una pantalla también a 1366×768: cabeceras de la
+   etapa compactas y piezas densas sin esconder la cifra, su
+   comparación ni el mensaje de la alerta. El panel libre largo
+   sigue creciendo y declarándolo; esto solo quita aire. */
+main:has(#etapa-informes.visible){padding-top:.7rem;padding-bottom:1rem}
+#etapa-informes .pastilla-etapa{margin:0;vertical-align:middle}
+#etapa-informes .titulo-con-ayuda{display:inline-flex;vertical-align:middle;margin-left:.7rem}
+#etapa-informes h1{font-size:1.3rem;margin:0}
+#etapa-informes #informes-resumen-hoy{margin:.15rem 0 0;font-size:.95rem}
+#etapa-informes .barra-dashboard{margin:.3rem 0}
+#etapa-informes .barra-escaparate{margin:.3rem 0 .45rem}
+.pieza-dashboard{padding:.45rem .8rem}
+.pieza-texto{margin:.15rem 0}
+.pieza-indicador{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.6rem;row-gap:0}
+.indicador-comparacion{flex:1 1 100%}
+.dashboard-lienzo.modo-mando{padding:.55rem}
+.dashboard-lienzo.modo-mando .pieza-dashboard{padding:.3rem .6rem}
+.dashboard-lienzo.modo-mando .pieza-alerta{padding:.3rem .5rem}
+.dashboard-lienzo.modo-mando .pieza-alerta p{display:inline;margin:0 0 0 .45rem}
+.dashboard-historia{gap:.55rem}
+.capitulo-historia{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.8rem;row-gap:.35rem}
+.capitulo-historia h2{margin:0;font-size:1.25rem}
+.capitulo-historia>p{margin:0}
+.capitulo-historia .pieza-dashboard{flex:1 1 100%;padding:.5rem .8rem}
+.dashboard-lienzo.modo-mando .pieza-indicador{column-gap:.6rem}
+.dashboard-lienzo.modo-mando .pieza-dashboard{padding:.25rem .6rem}
+.dashboard-lienzo.modo-mando .pieza-dashboard h3{line-height:1.15}
+/* El botón de pantalla completa no tapa la cabecera de la tabla. */
+.pieza-dashboard:has(.tabla-envoltura) h3{min-height:2.2rem}
+.dashboard-inspector{border:1px solid var(--linea);border-radius:var(--radio);
+  background:var(--superficie);padding:1rem;margin:.8rem 0;display:flex;
+  flex-wrap:wrap;gap:.8rem;align-items:end}
+.dashboard-inspector h3{flex:1 1 100%;margin:0}
+.catalogo-dashboard{display:grid;gap:1rem}
+.mapa-migas{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin:.25rem 0}
+.mapa-migas [data-geo-actual]:focus{outline:3px solid var(--foco);outline-offset:2px}
+.mapa-geo{min-height:170px;flex:1 1 auto}
+.mapa-tabla{max-height:118px;overflow:auto;position:relative;z-index:1}
+.mapa-fila{grid-template-columns:1fr auto auto;min-height:2.6rem;align-items:center}
+.dashboard-lienzo .pieza-cuerpo>.mapa-geo{flex:1 1 auto;min-height:150px}
+.dashboard-lienzo .pieza-alerta{overflow:auto}
+.dashboard-lienzo .nota-mapa{white-space:normal;overflow:visible;text-overflow:clip}
+.pieza-dashboard>h3{padding-right:9rem}
+.catalogo-dashboard h3{margin:.2rem 0}
+.plantilla-panel{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;
+  text-align:left;margin:.3rem 0;width:100%}
+#calidad-proyecto-activo{margin-top:1.6rem}
+
+/* lo visual prima, controles flotantes.
+   Editar/Calcular/Traer viven en desplegables translúcidos sobre el
+   mapa; la primera pantalla enseña datos, no cabeceras ni botones. */
+.barra-dashboard{flex-wrap:nowrap}
+#dashboard-paneles{display:flex;gap:.35rem;overflow-x:auto;overflow-y:hidden;
+  max-width:min(46vw,640px);padding-bottom:.15rem;scrollbar-width:thin}
+.pestana-panel{flex:0 1 auto;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:180px}
+.menu-flotante{position:relative;flex:0 0 auto}
+.desplegable-flotante{position:absolute;top:calc(100% + .35rem);left:0;z-index:60;
+  min-width:300px;max-width:min(92vw,420px);max-height:72vh;overflow:auto;
+  display:flex;flex-direction:column;gap:.5rem;padding:.8rem;
+  border:1px solid var(--linea);border-radius:var(--radio);
+  background:color-mix(in srgb,var(--superficie) 88%,transparent);
+  backdrop-filter:blur(10px);box-shadow:0 18px 44px rgb(0 0 0 / .22)}
+.desplegable-flotante .boton{justify-content:flex-start;text-align:left}
+.desplegable-flotante label{display:flex;gap:.4rem;align-items:center;font-weight:600}
+.desplegable-flotante h3{margin:.2rem 0 0;font-size:1rem}
+.dashboard-contexto{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;
+  margin:.25rem 0;padding:.4rem .8rem;border:1px solid var(--linea);
+  border-radius:var(--radio);background:var(--superficie)}
+/* Banda falta R en el propio dashboard: la franja
+   de estado está oculta en esta etapa (una pantalla), así que
+   sin R el panel lo dice aquí, en ámbar y con sus acciones. */
+.dashboard-banda-r{display:flex;flex-wrap:wrap;gap:.4rem .8rem;
+  align-items:center;margin:.25rem 0;padding:.4rem .8rem;
+  border:1px solid var(--aviso-borde);border-radius:var(--radio);
+  background:var(--aviso-fondo);color:var(--aviso-texto);font-weight:600}
+.dashboard-banda-r[hidden]{display:none}
+.dashboard-limite{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:.25rem 0;padding:.5rem .8rem;border:1px solid var(--aviso-borde);border-radius:var(--radio);background:var(--aviso-fondo);color:var(--aviso-texto)}
+.dashboard-limite[hidden]{display:none}
+.dashboard-limite .fila-botones{display:inline-flex;flex-wrap:wrap;gap:.35rem}
+.dashboard-limite .boton{min-height:44px}
+#que-promete-etlmaster{scroll-margin-top:9rem}
+.dashboard-contexto strong{color:var(--titulo)}
+.chip-alerta{border-radius:999px;padding:.12rem .65rem;font-weight:700}
+.chip-alerta.nivel-verde{background:var(--ok-fondo);color:var(--ok)}
+.chip-alerta.nivel-ambar{background:var(--aviso-fondo);color:var(--aviso)}
+.chip-alerta.nivel-rojo{background:var(--error-fondo);color:var(--error)}
+.procedencia{font-size:.82em;color:var(--tinta-suave)}
+.procedencia summary{cursor:pointer;font-weight:600;padding:.1rem 0}
+.propuesta-arranque{border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.55rem .7rem;display:flex;flex-direction:column;gap:.3rem}
+.propuesta-arranque p{margin:0}
+#dialogo-plantillas-panel{max-width:min(92vw,760px)}
+#plantillas-panel-lista{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.plantilla-panel{margin:0;height:100%}
+@media (max-width:720px){#plantillas-panel-lista{grid-template-columns:1fr}
+  #dashboard-paneles{max-width:38vw}}
+.dashboard-lienzo .pieza-dashboard{border-radius:var(--radio)}
+.dashboard-lienzo .indicador-valor{font-size:calc(clamp(1.6rem,2.4vw,2.2rem) * var(--zoom-panel,1))}
+
+/* Primera pantalla sin scroll de cabeceras: el mapa manda. */
+#etapa-informes #informes-resumen-hoy{display:none}
+#etapa-informes .barra-escaparate{display:none}
+.barra-dashboard{gap:.45rem}
+#dashboard-paneles{flex:1 1 auto;min-width:0;max-width:none}
+.pestana-panel{flex:0 0 auto;max-width:170px}
+#dashboard-una-pantalla{flex:0 1 300px;font-size:.88rem;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashboard-contexto{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;
+  padding:.3rem .8rem;font-size:.94rem}
+.dashboard-contexto .procedencia{margin-left:auto}
+#etapa-informes .dashboard-filtros{padding:.3rem .8rem}
+.dashboard-lienzo .pieza-dashboard{padding:.4rem .75rem}
+.pieza-dashboard .procedencia{position:absolute;right:3.6rem;top:.5rem;z-index:5}
+.pieza-dashboard .procedencia summary{list-style:none}
+.pieza-dashboard .procedencia p{position:absolute;right:0;top:1.5rem;
+  width:min(300px,80vw);white-space:normal;background:var(--superficie);
+  border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.6rem .75rem;box-shadow:0 14px 34px rgb(0 0 0 / .22);color:var(--tinta)}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) table.datos{font-size:.86em}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td,
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th{padding:.14rem .45rem}
+
+/* Sin scroll interno en lectura: cifra, comparación y gráfico enteros. */
+.dashboard-lienzo:not(.editando) .pieza-dashboard{overflow:hidden}
+#dashboard-guardado{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 170px}
+.dashboard-lienzo .pieza-indicador{display:grid;grid-template-columns:auto 1fr;
+  column-gap:.6rem;align-items:center}
+.dashboard-lienzo .indicador-valor{grid-row:1 / span 2;
+  font-size:calc(clamp(1.5rem,2.2vw,2rem) * var(--zoom-panel,1))}
+.dashboard-lienzo .indicador-comparacion{grid-column:2;font-size:.84em;padding-right:6.2rem}
+.dashboard-lienzo .pieza-grafico{min-height:0}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{position:absolute;
+  left:.7rem;bottom:.1rem;z-index:5;margin:0;background:var(--superficie);
+  padding:0 .4rem;border-radius:var(--radio-control)}
+.dashboard-lienzo .pieza-detalle summary{padding:.1rem 0;font-size:.86em}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) h3{min-height:0}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) table.datos{font-size:.82em}
+
+.dashboard-contexto #dashboard-contexto-texto{display:flex;gap:.45rem .9rem;align-items:center;min-width:0;overflow:hidden}
+.dashboard-contexto .dashboard-filtros{border:0;background:transparent;margin:0 0 0 auto;padding:0;flex:0 0 auto}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{left:auto;right:7.2rem;bottom:auto;top:.45rem}
+
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td{
+  height:auto;padding:.1rem .45rem}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th .suave{display:none}
+.dashboard-lienzo .pieza-arranque .pieza-indicador .suave{display:none}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{right:.55rem;top:2.35rem}
+.dashboard-lienzo .pieza-dashboard h3{padding-right:8.5rem;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+
+/* Menos cabecera, nada se solapa. */
+body:has(#etapa-informes.visible) .barra{padding-top:.3rem;padding-bottom:.3rem}
+body:has(#etapa-informes.visible) .etapas button{padding-top:.3rem;padding-bottom:.3rem}
+body:has(#etapa-informes.visible) .franja{padding-top:.15rem;padding-bottom:.15rem;
+  font-size:.92em}
+#etapa-informes .pastilla-etapa{display:none}
+#etapa-informes h1{font-size:1.08rem}
+#etapa-informes .titulo-con-ayuda{margin-left:0}
+#etapa-informes .barra-dashboard{margin:.2rem 0}
+#etapa-informes .barra-dashboard .boton{padding-top:.32rem;padding-bottom:.32rem}
+.dashboard-contexto{padding:.22rem .8rem;margin:.15rem 0}
+/* La procedencia vive en el flujo de la pieza, última línea: nunca
+   encima de la comparación ni de la tabla. */
+.pieza-dashboard .procedencia{position:static;margin-top:auto;padding-top:.15rem}
+.pieza-dashboard .procedencia p{position:static;width:auto;box-shadow:none;
+  border:0;padding:.2rem 0;background:transparent}
+.dashboard-lienzo .indicador-comparacion{padding-right:0}
+.dashboard-lienzo .pieza-dashboard h3{padding-right:3.2rem}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{position:static;margin-top:.15rem}
+.resumen-detalle{margin:.1rem 0 .25rem;font-size:.84em}
+.nota-mapa{margin:.05rem 0 .2rem;font-size:.84em}
+.indicador-comparacion.neutra{font-weight:500}
+/* La guía es superpuesta típica:
+   su CSS vive al final, junto al fondo atenuado. */
+/* Calcular cabe en 768: propuestas compactas y menú acotado. */
+.desplegable-flotante{max-height:min(72vh,calc(100dvh - 11rem))}
+.propuesta-arranque{padding:.4rem .6rem}
+.propuesta-arranque .fila-botones{gap:.35rem}
+
+/* El cuerpo de la pieza reparte: gráfico/tabla crecen, el resto no. */
+.dashboard-lienzo .pieza-cuerpo>*{flex:0 0 auto}
+.dashboard-lienzo .pieza-cuerpo>.pieza-grafico{flex:1 1 auto;min-height:64px}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura{flex:1 1 auto;min-height:0}
+.dashboard-lienzo .pieza-indicador{grid-template-columns:auto minmax(0,1fr)}
+.dashboard-lienzo .indicador-comparacion{white-space:normal;overflow-wrap:anywhere;
+  min-width:0}
+.dashboard-contexto .chip-alerta{flex:0 0 auto;white-space:nowrap}
+.dashboard-contexto #dashboard-contexto-texto>span{overflow:hidden;
+  text-overflow:ellipsis}
+.dashboard-contexto #dashboard-contexto-texto>.chip-alerta{overflow:visible}
+/* El reloj de llegada no se trunca en silencio; envuelve.
+   es botón que abre el detalle, con aspecto de texto. */
+.dashboard-contexto #dashboard-contexto-texto>span.reloj-llegada,
+.dashboard-contexto #dashboard-contexto-texto>button.reloj-llegada{
+  overflow:visible;text-overflow:clip;white-space:normal}
+.dashboard-contexto button.reloj-llegada{background:none;border:0;
+  padding:.15rem .1rem;font:inherit;color:inherit;cursor:pointer;
+  text-align:left;text-decoration:underline dotted;
+  text-underline-offset:.2em;overflow-wrap:anywhere;
+  min-width:0;flex:0 1 auto}
+/* Secciones e historial del panel C en la flotante existente. */
+.dashboard-procedencia-flotante .detalle-fuente{
+  border-top:1px solid var(--linea);margin-top:.7rem;padding-top:.55rem}
+.dashboard-procedencia-flotante .detalle-fuente h4{
+  margin:.1rem 0 .3rem;font-size:1rem;overflow-wrap:anywhere}
+.dashboard-procedencia-flotante .detalle-fuente p{
+  margin:.3rem 0;overflow-wrap:anywhere}
+.dashboard-procedencia-flotante .historial-cargas{
+  margin:.3rem 0 .3rem 1.1rem;padding:0}
+.dashboard-procedencia-flotante .historial-cargas li{
+  margin:.25rem 0;overflow-wrap:anywhere}
+/* Chip ámbar de fuente tarde en cabecera (botón que abre el
+   detalle; envuelve en estrecho, no empuja fuera el reloj) y
+   aviso en el hueco de las piezas afectadas, sin tapar la cifra. */
+.dashboard-contexto #dashboard-contexto-texto>button.chip-tarde{
+  white-space:normal;overflow-wrap:anywhere;text-align:left;
+  border:0;font:inherit;cursor:pointer;flex:0 1 auto;min-width:0}
+.pieza-dashboard .aviso-fuente-tarde{
+  background:var(--aviso-fondo);color:var(--aviso);
+  border-radius:var(--radio-control);padding:.35rem .55rem;
+  margin:.15rem 0 .45rem;font-weight:600;overflow-wrap:anywhere;
+  font-size:.92em;line-height:1.3}
+.dashboard-procedencia-flotante .cadencia-fuente{
+  margin:.45rem 0;display:flex;flex-wrap:wrap;gap:.4rem;
+  align-items:center}
+.dashboard-procedencia-flotante .cadencia-fuente p{
+  flex:1 1 100%;margin:.2rem 0}
+.dashboard-procedencia-flotante .cadencia-fuente select,
+.dashboard-procedencia-flotante .cadencia-fuente input[type="number"]{
+  max-width:100%}
+.dashboard-procedencia-flotante .cadencia-fuente input[type="number"]{
+  width:5.5rem}
+.dashboard-procedencia-flotante .cadencia-error{
+  color:var(--error);font-weight:600}
+/* Histórico de fotos del panel y comparación contra
+   foto dentro del detalle; envuelve en 320, nunca solo color. */
+.dashboard-procedencia-flotante .historico-fotos{
+  border-top:1px solid var(--linea);margin-top:.7rem;padding-top:.55rem}
+.dashboard-procedencia-flotante .historico-fotos h4{
+  margin:.1rem 0 .3rem;font-size:1rem;overflow-wrap:anywhere}
+.dashboard-procedencia-flotante .historico-fotos p{
+  margin:.3rem 0;overflow-wrap:anywhere}
+.dashboard-procedencia-flotante .lista-fotos-panel{
+  margin:.3rem 0 .3rem 1.1rem;padding:0}
+.dashboard-procedencia-flotante .lista-fotos-panel li{
+  margin:.45rem 0;overflow-wrap:anywhere}
+.dashboard-procedencia-flotante .lista-fotos-panel details{
+  margin:.25rem 0}
+.dashboard-procedencia-flotante .comparacion-foto{
+  border-top:1px solid var(--linea);margin-top:.7rem;padding-top:.55rem}
+.dashboard-procedencia-flotante .comparacion-foto h5{
+  margin:.1rem 0 .3rem;font-size:1rem;overflow-wrap:anywhere}
+.dashboard-procedencia-flotante .comparacion-foto ul{
+  margin:.3rem 0 .3rem 1.1rem;padding:0}
+.dashboard-procedencia-flotante .comparacion-foto li{
+  margin:.45rem 0;overflow-wrap:anywhere}
+/* «Actualizar ahora» en cabecera (envuelve en
+   estrecho, nunca solo icono), diálogo de contraseña en el
+   momento y resumen por fuente legible en claro/oscuro/320. */
+.dashboard-contexto #dashboard-contexto-texto>button[data-actualizar-ahora],
+.dashboard-contexto #dashboard-contexto-texto>button[data-detener-actualizacion]{
+  flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;
+  text-align:left}
+#dialogo-actualizar-ahora{width:min(560px,94vw);
+  max-height:min(88vh,760px);overflow:auto}
+#dialogo-actualizar-ahora .actualizar-fuente-bd{
+  border-top:1px solid var(--linea);margin-top:.7rem;padding-top:.55rem;
+  display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+#dialogo-actualizar-ahora .actualizar-fuente-bd p{
+  flex:1 1 100%;margin:.2rem 0;overflow-wrap:anywhere}
+#dialogo-actualizar-ahora input[type="password"]{max-width:100%}
+#mensaje-informes:has(.resumen-actualizacion){
+  max-height:62vh;overflow:auto;overflow-wrap:anywhere}
+#mensaje-informes .resumen-actualizacion{
+  margin:.35rem 0 .35rem 1.1rem;padding:0;font-weight:500}
+#mensaje-informes .resumen-actualizacion li{margin:.2rem 0}
+.dashboard-contexto button[data-actualizar-ahora][aria-disabled="true"]{
+  opacity:.65;cursor:wait}
+
+/* Resúmenes densos dentro de la pieza: 24px, no 44. */
+.dashboard-lienzo .pieza-dashboard summary{min-height:24px;display:flex;
+  align-items:center;padding:.05rem 0;line-height:1.2}
+.dashboard-lienzo .pieza-cuerpo>.pieza-alerta{flex:1 1 auto;min-height:0;
+  overflow:auto}
+.dashboard-lienzo .pieza-indicador{padding-right:3rem}
+
+/* Procedencia y «ver filas» en franja inferior reservada: el
+   gráfico y la tabla usan todo el cuerpo sin solapes. */
+.dashboard-lienzo .pieza-dashboard{padding-bottom:1.75rem}
+.dashboard-lienzo .pieza-dashboard .procedencia{position:absolute;
+  left:.75rem;bottom:.2rem;margin:0;z-index:6}
+.dashboard-lienzo .pieza-dashboard .procedencia p{position:absolute;
+  left:0;bottom:1.7rem;width:min(320px,80vw);background:var(--superficie);
+  border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.6rem .75rem;box-shadow:0 14px 34px rgb(0 0 0 / .22);color:var(--tinta)}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{position:absolute;
+  right:.75rem;bottom:.2rem;margin:0;z-index:6;background:var(--superficie)}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle .tabla-envoltura{
+  position:absolute;right:0;bottom:1.7rem;width:min(760px,92vw);
+  max-height:62vh;box-shadow:0 14px 34px rgb(0 0 0 / .22)}
+.dashboard-lienzo .pieza-arranque .indicador-valor{
+  font-size:calc(clamp(1.35rem,1.9vw,1.7rem) * var(--zoom-panel,1))}
+.dashboard-lienzo .indicador-comparacion{font-size:.82em;line-height:1.12}
+
+.dashboard-lienzo .pieza-dashboard .procedencia{top:auto}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{top:auto;left:auto}
+.dashboard-contexto .dashboard-filtros select{max-width:13.5rem}
+
+/* Procedencia en la línea del título, con la comparación
+   reservada para que nunca se solapen. */
+.dashboard-lienzo .pieza-dashboard{padding-bottom:.4rem}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura){padding-bottom:1.75rem}
+.dashboard-lienzo .pieza-dashboard .procedencia{top:.45rem;right:3.6rem;
+  bottom:auto;left:auto}
+.dashboard-lienzo .pieza-dashboard .procedencia p{top:1.7rem;right:0;
+  bottom:auto;left:auto}
+.dashboard-lienzo .indicador-comparacion{padding-right:7.5rem}
+
+.dashboard-lienzo .resumen-detalle{position:absolute;left:.75rem;bottom:.35rem;
+  margin:0;max-width:58%;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+/* Cabecera compacta solo
+   en Dashboard, contexto y filtro enteros, pestaña legible y menú
+   Calcular con las propuestas a la vista sin scroll interno. */
+body:has(#etapa-informes.visible) .barra{padding-top:.3rem;padding-bottom:.3rem;
+  gap:.35rem .8rem}
+body:has(#etapa-informes.visible) .logo{font-size:1.15rem}
+body:has(#etapa-informes.visible) .barra select{max-width:190px;
+  padding-top:.3rem;padding-bottom:.3rem}
+body:has(#etapa-informes.visible) nav.etapas button{padding:.32rem .65rem}
+body:has(#etapa-informes.visible) .franja{min-height:0;padding-top:.18rem;
+  padding-bottom:.18rem;font-size:.92em}
+body:has(#etapa-informes.visible) .confianza{min-height:0;padding-top:.15rem;
+  padding-bottom:.15rem}
+main:has(#etapa-informes.visible){padding-top:.45rem}
+#etapa-informes h1{font-size:1.05rem}
+.pestana-panel{text-align:left;justify-content:flex-start;max-width:260px}
+.dashboard-contexto{font-size:.9rem;gap:.4rem .7rem}
+.dashboard-contexto #dashboard-contexto-texto{gap:.4rem .7rem;flex:1 1 auto}
+.dashboard-contexto #dashboard-contexto-texto>span{overflow:visible;
+  text-overflow:clip;white-space:nowrap}
+.dashboard-contexto .dashboard-filtros select{max-width:14rem;flex:0 0 auto;width:auto}
+.dashboard-filtros [data-filtro-panel]{width:13.4rem;min-width:13.4rem}
+/* Periodo + categoría + rango + comparar no caben en una línea:
+   la cabecera envuelve y la barra de filtros baja entera, sin
+   cortarse por la derecha. */
+.dashboard-contexto{flex-wrap:wrap;overflow:visible;white-space:normal}
+.dashboard-contexto .dashboard-filtros{flex:1 1 100%;margin-left:0;
+  flex-wrap:wrap;row-gap:.35rem}
+.dashboard-filtros input[type=number]{width:5.5rem}
+.dashboard-lienzo .indicador-comparacion{padding-right:0}
+.dashboard-lienzo .pieza-arranque .indicador-valor{
+  font-size:calc(clamp(1.3rem,1.8vw,1.6rem) * var(--zoom-panel,1))}
+.dashboard-lienzo .pieza-alerta{font-size:.93em;line-height:1.3}
+#menu-dashboard-calcular{min-width:min(92vw,500px);max-width:min(94vw,540px)}
+#menu-dashboard-calcular>p{margin:0;font-size:.9rem}
+.propuesta-arranque{flex-direction:row;flex-wrap:wrap;align-items:center;
+  column-gap:.6rem;padding:.35rem .55rem;font-size:.92rem}
+.propuesta-arranque strong{flex:1 1 180px}
+.propuesta-arranque p{flex:1 1 100%;order:3}
+.propuesta-arranque .fila-botones{margin-left:auto}
+.propuesta-arranque .boton{padding:.3rem .6rem}
+#dashboard-propuestas h3{margin:.35rem 0 .15rem;font-size:.98rem}
+#dashboard-propuestas{display:flex;flex-direction:column;gap:.4rem}
+/* El mapa manda, sin cabecera de título. */
+#etapa-informes .titulo-con-ayuda{position:absolute;width:1px;height:1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#menu-dashboard-calcular,#menu-dashboard-traer{left:auto;right:0}
+.desplegable-flotante{gap:.4rem;padding:.65rem}
+.propuesta-arranque{padding:.3rem .5rem;row-gap:.1rem}
+.propuesta-arranque p{font-size:.86rem;line-height:1.25}
+.propuesta-arranque .boton{min-height:38px;padding:.22rem .55rem}
+.salidas-arranque{display:flex;flex-wrap:wrap;gap:.35rem}
+.salidas-arranque .boton{min-height:38px;padding:.25rem .6rem}
+.dashboard-lienzo .pieza-cuerpo>.pieza-grafico{min-height:44px}
+.nota-mapa{font-size:.8em;line-height:1.2}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:.05rem .4rem;font-size:.96em}
+.dashboard-lienzo .pieza-alerta{scrollbar-width:thin}
+.dashboard-lienzo .indicador-comparacion{font-size:.8em}
+/* Propuestas en dos columnas, menú entero. */
+.propuesta-arranque{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center}
+.propuesta-arranque strong{flex:none}
+.propuesta-arranque p{flex:none;order:initial;grid-column:1}
+.propuesta-arranque .fila-botones{grid-column:2;grid-row:1 / span 2;margin-left:0}
+#menu-dashboard-calcular>p{display:none}
+/* Menú Calcular entero también con salidas. */
+#menu-dashboard-calcular .boton{min-height:38px}
+#dashboard-propuestas h3{margin:.2rem 0 .05rem;font-size:.94rem}
+.salidas-arranque .boton{font-size:.9rem;padding:.2rem .5rem;min-height:36px}
+.propuesta-arranque{padding:.28rem .5rem}
+.propuesta-arranque strong{font-size:.95rem;line-height:1.2}
+#menu-dashboard-calcular{gap:.35rem;padding:.6rem}
+/* Sin solapes ni recortes a 1366×768, también
+   con 9 piezas: ⛶ pequeño que no tapa la cabecera del detalle,
+   alerta entera sin scroll interno, notas con sitio para la
+   procedencia y aviso de panel largo legible. */
+.dashboard-lienzo .boton-pieza-completa{top:.35rem;right:.45rem;
+  min-width:34px;min-height:30px;padding:.1rem .45rem}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) h3{min-height:1.75rem}
+.dashboard-lienzo .pieza-alerta{font-size:.9em;line-height:1.25;
+  padding:.45rem .6rem;overflow:hidden}
+.dashboard-lienzo .pieza-cuerpo>.pieza-alerta{overflow:hidden}
+.dashboard-lienzo .pieza-cuerpo>.pieza-grafico{min-height:30px}
+.dashboard-lienzo .pieza-dashboard:has(.pieza-grafico){padding:.3rem .7rem}
+.dashboard-lienzo .pieza-dashboard:has(.pieza-grafico) h3{font-size:.95rem;line-height:1.1}
+.dashboard-lienzo .pieza-alerta p{margin:.15rem 0 0}
+.dashboard-lienzo .nota-mapa{overflow-wrap:anywhere;
+  line-height:1.15;margin:0 0 .1rem}
+.dashboard-lienzo .resumen-detalle{max-width:calc(100% - 8.5rem)}
+#dashboard-una-pantalla{white-space:normal;overflow:visible;
+  text-overflow:clip;font-size:.84rem}
+/* 9 piezas legibles a 1366×768 sin recortes
+   internos: menos cabecera para que la celda crezca, comparación
+   en una línea, pestañas y contexto enteros, menú Editar de
+   edición sin scroll interno y detalle con filas visibles. */
+body:has(#etapa-informes.visible) .barra{padding-top:.22rem;padding-bottom:.22rem}
+body:has(#etapa-informes.visible) nav.etapas button{padding:.24rem .6rem}
+body:has(#etapa-informes.visible) .franja{padding-top:.1rem;padding-bottom:.1rem;
+  font-size:.88em}
+main:has(#etapa-informes.visible){padding-top:.3rem}
+#etapa-informes .barra-dashboard{margin:.12rem 0;gap:.4rem}
+#etapa-informes .barra-dashboard .boton{padding:.3rem .6rem}
+.pestana-panel{font-size:.94rem;max-width:none}
+#dashboard-guardado:empty{display:none}
+.dashboard-contexto{font-size:.88rem;gap:.35rem .6rem;padding:.18rem .7rem;
+  margin:.1rem 0}
+.dashboard-contexto #dashboard-contexto-texto{gap:.35rem .6rem}
+.dashboard-contexto .procedencia{flex:0 0 auto}
+.dashboard-contexto .procedencia summary{white-space:nowrap}
+.dashboard-contexto .dashboard-filtros select{max-width:13.5rem}
+.dashboard-filtros select.filtro-caducado{border:2px solid var(--aviso);
+  font-weight:700}
+/* Indicador: cifra y comparación en una línea cada una, sin corte
+   a media línea contra el borde de la pieza. */
+.dashboard-lienzo .pieza-indicador{display:block;padding-right:0}
+.dashboard-lienzo .pieza-arranque .indicador-valor{
+  font-size:calc(clamp(1.25rem,1.7vw,1.5rem) * var(--zoom-panel,1))}
+.dashboard-lienzo .indicador-comparacion{display:block;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-size:.82em;line-height:1.2}
+.dashboard-lienzo .pieza-dashboard h3{font-size:.96rem;line-height:1.15;
+  margin:0 0 .1rem}
+/* Detalle: cabecera y filas densas para ver 3 filas, no 0-1. */
+.dashboard-lienzo .pieza-dashboard:has(.resumen-detalle){padding-bottom:1.35rem}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) h3{min-height:1.45rem}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:.02rem .4rem;line-height:1.25}
+.dashboard-lienzo .resumen-detalle{bottom:.28rem}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{bottom:.14rem}
+/* Menú Editar en edición: compacto, entero sin scroll interno. */
+#menu-dashboard-editar{gap:.3rem;padding:.55rem}
+#menu-dashboard-editar .boton{min-height:38px;padding:.3rem .6rem}
+#menu-dashboard-editar label{gap:.35rem}
+#menu-dashboard-editar input,#menu-dashboard-editar select{
+  padding:.3rem .5rem;min-height:38px}
+/* En edición la procedencia no se monta sobre la barra de la pieza. */
+.dashboard-lienzo.editando .pieza-dashboard .procedencia{
+  position:static;margin-top:.2rem}
+.dashboard-lienzo.editando .pieza-dashboard h3{padding-right:0}

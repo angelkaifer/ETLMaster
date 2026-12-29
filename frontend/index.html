@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <!-- 1 · Proyectos -->
+  <section class="etapa" id="etapa-proyectos">
+    <p class="pastilla-etapa">1 · Proyectos</p>
+    <div class="mensaje" id="mensaje-proyecto" role="status" tabindex="-1"></div>
+    <div id="bloque-empezar-nuevo">
+    <div class="titulo-con-ayuda"><h1 id="titulo-entrada">¿Qué quieres resolver hoy?</h1><button type="button" class="ayuda-info" data-ayuda-titulo="Proyectos" data-ayuda-texto="Cada proyecto guarda sus fuentes, su trabajo, sus salidas y su Dashboard. Cuenta tu tarea en el buscador o elige un camino: plantilla, soltar un archivo o proyecto en blanco. Toca tu tarjeta para abrirlo; en su menú ⋯ lo editas, duplicas o eliminas." aria-label="Ayuda: Proyectos">ⓘ Ayuda</button></div>
+    <p class="promesa-entrada">Abre uno o empieza algo nuevo. Tus datos se
+      quedan en este equipo.</p>
+    <p class="confianza-entrada">Sin cuentas y sin registro.</p>
+    <p class="subtitulo-caminos">Cuéntalo con tus palabras o elige un
+      camino. Puedes cambiarlo todo después.</p>
+    <div class="intencion-entrada" id="intencion-entrada">
+      <label for="buscar-intencion">Cuéntalo con tus palabras</label>
+      <input type="search" id="buscar-intencion" class="buscador-intencion"
+        placeholder="Por ejemplo: cuadrar las facturas con el banco"
+        aria-describedby="ayuda-intencion">
+      <p class="ayuda-intencion" id="ayuda-intencion">El buscador sugiere y
+        tú eliges.</p>
+      <div class="atajos-intencion" aria-label="Atajos de tarea">
+        <p class="suave">O toca una tarea:</p>
+        <button type="button" class="atajo-intencion"
+          data-atajo-intencion="Limpiar el Excel del mes"
+          data-plantilla-atajo="gen-limpiar-excel">Limpiar el Excel del mes</button>
+        <button type="button" class="atajo-intencion"
+          data-atajo-intencion="Juntar dos archivos"
+          data-plantilla-atajo="gen-juntar-dos-archivos">Juntar dos archivos</button>
+        <button type="button" class="atajo-intencion"
+          data-atajo-intencion="Ver ventas por canal en un gráfico"
+          data-plantilla-atajo="gen-hacer-grafico">Ver ventas por canal</button>
+      </div>
+      <div class="sugerencias-intencion" id="sugerencias-intencion"
+        aria-live="polite"></div>
+    </div>
+    <div class="puertas caminos-inicio" aria-label="Caminos para empezar">
+        <div class="tarjeta puerta">
+          <h2 class="encabezado-empezar">Partir desde una plantilla</h2>
+          <p class="suave">Ventas, clientes, inventario… Ya montado: solo
+            cambia los datos.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario" id="boton-plantillas">Ver las plantillas</button>
+          </div>
+        </div>
+        <div class="tarjeta puerta zona-soltar-entrada" id="zona-soltar-entrada">
+          <h2 class="encabezado-empezar">Soltar un archivo</h2>
+          <p class="suave">Excel, CSV o lo que tengas. Lo leemos tal cual, sin
+            tocar el original.</p>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario"
+              id="boton-soltar-entrada">Seleccionar mi archivo</button>
+            <input type="file" id="archivo-entrada" hidden
+              aria-label="Archivo para empezar un proyecto nuevo">
+          </div>
+        </div>
+        <div class="tarjeta puerta">
+          <h2 class="encabezado-empezar">Proyecto en blanco</h2>
+          <p class="suave">Empieza de cero y monta tus pasos a tu manera.</p>
+          <form id="formulario-proyecto">
+            <div class="campo">
+              <label for="nombre-proyecto">Nombre del proyecto (opcional)</label>
+              <input type="text" id="nombre-proyecto"
+                placeholder="Por ejemplo: Cierre mensual">
+            </div>
+            <div class="campo">
+              <label for="descripcion-proyecto">Descripción (opcional)</label>
+              <input type="text" id="descripcion-proyecto" maxlength="300"
+                placeholder="Por ejemplo: ventas y gastos de cada mes">
+            </div>
+            <div class="fila-botones"><button type="submit" class="boton secundario">Crear proyecto en blanco</button></div>
+          </form>
+        </div>
+      </div>
+    <div class="importar-discreto">
+      <button type="button" class="boton secundario" id="boton-importar"
+        aria-describedby="ayuda-importar">Importar un proyecto…</button>
+      <input type="file" id="archivo-importar" accept=".etlmaster" hidden
+        aria-label="Archivo de proyecto .etlmaster a importar">
+      <span class="ayuda" id="ayuda-importar">Trae un archivo
+        <span class="mono">.etlmaster</span> de otro equipo. Antes de crear
+        nada verás qué lleva dentro.</span>
+    </div>
+    </div>
+    <div class="tarjeta" id="guia-plantilla-proyectos" hidden><h2>Tu plantilla, en tres pasos</h2><ol id="guia-plantilla-proyectos-pasos"></ol></div>
+    <div id="bloque-tus-proyectos">
+    <h2 class="titulo-trabajo-mes" id="titulo-trabajo-mes">Elige un proyecto</h2>
+    <p class="suave subtitulo-trabajo-mes" id="subtitulo-trabajo-mes">Toca
+      una tarjeta para abrirla. En su menú ⋯ puedes actualizar sus
+      ficheros sin rehacer los pasos.</p>
+    <div class="barra-lista" id="barra-lista-proyectos">
+      <div class="campo buscador">
+        <label for="buscar-proyecto">Buscar proyecto</label>
+        <input type="search" id="buscar-proyecto"
+          placeholder="Por nombre, descripción, fuente o salida">
+      </div>
+      <div class="campo">
+        <label for="orden-proyectos">Ordenar por</label>
+        <select id="orden-proyectos">
+          <option value="actividad">Actividad reciente</option>
+          <option value="nombre">Nombre</option>
+          <option value="creacion">Fecha de creación</option>
+        </select>
+      </div>
+    </div>
+    <div class="mensaje" id="mensaje-lista-proyectos" role="status" tabindex="-1"></div>
+    <div class="aviso-deshacer" id="aviso-deshacer-proyecto" role="status" hidden>
+      <span><strong>Proyecto borrado.</strong> Puedes deshacerlo
+        durante 12 segundos; después seguirá en la papelera 30 días.</span>
+      <button type="button" class="boton" id="deshacer-eliminar-proyecto">Deshacer</button>
+    </div>
+    <div id="lista-proyectos"></div>
+    <details class="seccion-proyectos" id="seccion-archivados" hidden>
+      <summary>Archivados (<span id="num-archivados">0</span>)</summary>
+      <div id="lista-archivados"></div>
+    </details>
+    <p class="suave" id="nota-solo-papelera" hidden>No tienes proyectos
+      activos: lo que está en la papelera sigue debajo, por si quieres
+      restaurarlo.</p>
+    <details class="seccion-proyectos" id="seccion-papelera" hidden>
+      <summary>Papelera (<span id="num-papelera">0</span>)</summary>
+      <p class="suave">Restaurable durante 30 días; después se borra del
+      todo. Tus archivos originales nunca se tocan.</p>
+      <div id="lista-papelera"></div>
+    </details>
+    </div>
+
+    <section id="calidad-proyecto-activo" aria-labelledby="titulo-calidad-proyecto" hidden>
+      <div class="titulo-con-ayuda"><h2 id="titulo-calidad-proyecto">Dashboard de calidad de datos del proyecto activo</h2><button type="button" class="ayuda-info" data-ayuda-titulo="Calidad de datos del proyecto" data-ayuda-texto="Las propiedades del proyecto activo viven aquí, en Proyectos: la calidad y frescura de su resultado, filas en las salidas, fuentes cargadas, salidas, avisos por revisar, actividad reciente y cierre. La pestaña Dashboard es otra cosa: el panel de resultados finales que compones a tu manera." aria-label="Ayuda: Calidad de datos del proyecto">ⓘ Ayuda</button></div>
+      <p class="suave" id="calidad-proyecto-nombre"></p>
+      <p class="calidad-resultado" id="calidad-proyecto-estado"></p>
+      <div class="elementos-defecto" id="elementos-dashboard"></div>
+      <div class="tarjeta cierre-informes" id="cierre-informes" hidden></div>
+    </section>
+  </section>
+
+  <!-- 2 · Llegada -->
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

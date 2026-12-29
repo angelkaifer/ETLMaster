@@ -1,0 +1,1484 @@
+@font-face{font-family:"Inter";src:url("/activos/inter-variable.woff2?v=0.8.1") format("woff2");
+  font-weight:400 600;font-style:normal;font-display:swap}
+:root{
+  /* Sistema visual único, «Mesa de trabajo clara»: azul noche #0f2233 en cabecera y franja, cian como acción
+     principal, fondo claro cálido, tarjetas de radio amplio y
+     tipografía legible. El tema oscuro redefine las mismas variables
+     con la misma legibilidad (contraste verificado en texto
+     secundario y chips, claro y oscuro). */
+  --azul-noche:var(--kaifer-header); --cian:var(--kaifer-primary); --cian-accion:var(--kaifer-primary);
+  --objetivo:44px; --radio-tarjeta:16px;
+  color-scheme:light;
+  --consola:var(--kaifer-header); --fondo:var(--kaifer-bg); --superficie:var(--kaifer-surface); --lienzo:var(--kaifer-canvas);
+  --tinta:var(--kaifer-text); --tinta-suave:var(--kaifer-muted); --titulo:var(--kaifer-text); --linea:var(--kaifer-border);
+  --borde-control:var(--kaifer-muted); --flujo:var(--kaifer-primary); --flujo-oscuro:var(--kaifer-secondary);
+  --ok:var(--kaifer-success); --ok-fondo:var(--kaifer-success-bg); --aviso:var(--kaifer-warning); --aviso-fondo:var(--kaifer-warning-bg);
+  --error:var(--kaifer-danger); --error-fondo:var(--kaifer-danger-bg); --radio:16px; --radio-control:10px;
+  /* Botón principal: blanco sobre #0e7490 da 5,36:1; sobre el cian de
+     marca #0891b2 daría 3,68:1 y no llegaría a AA en texto de botón. */
+  --boton-fondo:var(--kaifer-primary); --boton-fondo-hover:var(--kaifer-secondary); --boton-texto:var(--kaifer-on-primary);
+  --foco:var(--kaifer-primary); --consola-texto:var(--kaifer-header-text); --consola-suave:var(--kaifer-muted);
+  --consola-nav:var(--kaifer-header-text); --consola-hover:var(--kaifer-surface2); --consola-campo:var(--kaifer-header);
+  --consola-borde:var(--kaifer-border); --logo-acento:var(--kaifer-accent); --chip-fondo:var(--kaifer-info-bg);
+  --chip-texto:var(--kaifer-info); --aviso-borde:var(--kaifer-accent); --aviso-texto:var(--kaifer-warning);
+  --error-borde:var(--kaifer-danger); --fila-alt:var(--kaifer-bg); --punto-lienzo:var(--kaifer-border);
+  --nodo-accion-borde:var(--kaifer-muted); --grafico-fondo:var(--kaifer-surface); --pista:var(--kaifer-surface2);
+  --eje:var(--kaifer-muted); --tfoot-fondo:var(--kaifer-surface2); --sombra:rgba(63,52,32,.14);
+  --velo:rgba(15,34,51,.45); --desactivado-fondo:var(--kaifer-surface2);
+  --desactivado-texto:var(--kaifer-muted);
+   
+   
+   
+   
+   
+   
+   
+  
+    
+    
+}
+:root[data-tema="oscuro"],
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]{
+  --azul-noche:var(--kaifer-header); --cian:var(--kaifer-primary); --cian-accion:var(--kaifer-primary);
+  --objetivo:44px; --radio-tarjeta:16px;
+  color-scheme:dark;
+  --consola:var(--kaifer-header); --fondo:var(--kaifer-bg); --superficie:var(--kaifer-surface); --lienzo:var(--kaifer-canvas);
+  --tinta:var(--kaifer-text); --tinta-suave:var(--kaifer-muted); --titulo:var(--kaifer-text); --linea:var(--kaifer-border);
+  --borde-control:var(--kaifer-muted); --flujo:var(--kaifer-primary); --flujo-oscuro:var(--kaifer-secondary);
+  --ok:var(--kaifer-success); --ok-fondo:var(--kaifer-success-bg); --aviso:var(--kaifer-warning); --aviso-fondo:var(--kaifer-warning-bg);
+  --error:var(--kaifer-danger); --error-fondo:var(--kaifer-danger-bg); --radio:16px; --radio-control:10px;
+  /* En oscuro el botón se invierte: azul noche sobre cian claro, 8,96:1. */
+  --boton-fondo:var(--kaifer-primary); --boton-fondo-hover:var(--kaifer-secondary); --boton-texto:var(--kaifer-on-primary);
+  --foco:var(--kaifer-primary); --consola-texto:var(--kaifer-header-text); --consola-suave:var(--kaifer-muted);
+  --consola-nav:var(--kaifer-header-text); --consola-hover:var(--kaifer-surface2); --consola-campo:var(--kaifer-header);
+  --consola-borde:var(--kaifer-border); --logo-acento:var(--kaifer-accent); --chip-fondo:var(--kaifer-info-bg);
+  --chip-texto:var(--kaifer-info); --aviso-borde:var(--kaifer-accent); --aviso-texto:var(--kaifer-warning);
+  --error-borde:var(--kaifer-danger); --fila-alt:var(--kaifer-bg); --punto-lienzo:var(--kaifer-border);
+  --nodo-accion-borde:var(--kaifer-muted); --grafico-fondo:var(--kaifer-surface); --pista:var(--kaifer-surface2);
+  --eje:var(--kaifer-muted); --tfoot-fondo:var(--kaifer-surface2); --sombra:rgba(0,0,0,.45);
+  --velo:rgba(0,0,0,.65); --desactivado-fondo:var(--kaifer-surface2);
+  --desactivado-texto:var(--kaifer-muted);
+   
+   
+   
+   
+   
+   
+   
+  
+    
+    
+}
+
+@media print{
+  :root,:root[data-tema="oscuro"],:root[data-tema="automatico"],
+  :root[data-tema="automatico"][data-tema-efectivo="oscuro"]{
+  --azul-noche:var(--kaifer-header); --cian:var(--kaifer-primary); --cian-accion:var(--kaifer-primary);
+  --objetivo:44px; --radio-tarjeta:16px;
+  color-scheme:light;
+  --consola:var(--kaifer-header); --fondo:var(--kaifer-bg); --superficie:var(--kaifer-surface); --lienzo:var(--kaifer-canvas);
+  --tinta:var(--kaifer-text); --tinta-suave:var(--kaifer-muted); --titulo:var(--kaifer-text); --linea:var(--kaifer-border);
+  --borde-control:var(--kaifer-muted); --flujo:var(--kaifer-primary); --flujo-oscuro:var(--kaifer-secondary);
+  --ok:var(--kaifer-success); --ok-fondo:var(--kaifer-success-bg); --aviso:var(--kaifer-warning); --aviso-fondo:var(--kaifer-warning-bg);
+  --error:var(--kaifer-danger); --error-fondo:var(--kaifer-danger-bg); --radio:16px; --radio-control:10px;
+  /* Botón principal: blanco sobre #0e7490 da 5,36:1; sobre el cian de
+     marca #0891b2 daría 3,68:1 y no llegaría a AA en texto de botón. */
+  --boton-fondo:var(--kaifer-primary); --boton-fondo-hover:var(--kaifer-secondary); --boton-texto:var(--kaifer-on-primary);
+  --foco:var(--kaifer-primary); --consola-texto:var(--kaifer-header-text); --consola-suave:var(--kaifer-muted);
+  --consola-nav:var(--kaifer-header-text); --consola-hover:var(--kaifer-surface2); --consola-campo:var(--kaifer-header);
+  --consola-borde:var(--kaifer-border); --logo-acento:var(--kaifer-accent); --chip-fondo:var(--kaifer-info-bg);
+  --chip-texto:var(--kaifer-info); --aviso-borde:var(--kaifer-accent); --aviso-texto:var(--kaifer-warning);
+  --error-borde:var(--kaifer-danger); --fila-alt:var(--kaifer-bg); --punto-lienzo:var(--kaifer-border);
+  --nodo-accion-borde:var(--kaifer-muted); --grafico-fondo:var(--kaifer-surface); --pista:var(--kaifer-surface2);
+  --eje:var(--kaifer-muted); --tfoot-fondo:var(--kaifer-surface2); --sombra:rgba(63,52,32,.14);
+  --velo:rgba(15,34,51,.45); --desactivado-fondo:var(--kaifer-surface2);
+  --desactivado-texto:var(--kaifer-muted);
+   
+   
+   
+   
+   
+   
+   
+  
+    
+    
+  }
+  header.barra,.franja,.aviso-tema,.panel-datos,.flecha-etapa{display:none!important}
+  .boton-volver-centro{display:none!important}
+  /* Imprimir o guardar foto: solo las tarjetas de
+     Informes, con título, fecha y procedencia; sin controles de
+     edición, sin resumen general, sin cierre y sin formularios. */
+  #etapa-informes .barra-escaparate,#etapa-informes .mensaje,
+  #etapa-informes .acciones-tarjeta-informe,
+  #etapa-informes .zona-edicion-informe,#etapa-informes #cierre-informes,
+  #etapa-informes #titulo-resumen-general,#etapa-informes #elementos-dashboard,
+  #etapa-informes #tarjeta-copia-bd,#etapa-informes #tarjeta-formulario-informe,
+  #etapa-informes .copias-conservadas,#etapa-informes .ayuda-info,
+  #etapa-informes .pastilla-etapa{display:none!important}
+  #cabecera-impresion-informes{display:block!important;margin-bottom:1rem}
+  #etapa-informes .tarjeta{break-inside:avoid;box-shadow:none}
+}
+@media (forced-colors:active){
+  .tarjeta,.nodo,.boton,input,select,textarea,dialog,.chip-grupo,.menu-contextual,.flecha-etapa,
+  .menu-proyecto,.menu-fuente,.panel-pasos,.selector-salida,.aviso-no-encajan,.barra-seleccion{border:1px solid ButtonText}
+  .marco-seleccion{border:2px dashed ButtonText;background:transparent}
+  :focus-visible{outline:3px solid Highlight}
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+img,video{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--fondo);color:var(--tinta);font-size:1rem;line-height:1.45}
+button{font:inherit;cursor:pointer;min-height:44px}
+input,select,textarea{max-width:100%;font:inherit;min-height:44px;padding:.5rem .75rem;
+  border:1px solid var(--borde-control);border-radius:var(--radio-control);
+  background:var(--superficie);color:var(--tinta)}
+input::placeholder,textarea::placeholder{color:var(--tinta-suave);opacity:1}
+input[type=checkbox],input[type=radio]{min-height:auto;width:24px;height:24px;accent-color:var(--boton-fondo)}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.barra :focus-visible,.franja :focus-visible{outline-color:var(--logo-acento)}
+label.boton{cursor:pointer}label.boton:focus-within{outline:3px solid var(--foco);outline-offset:2px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:-9999px;top:0;z-index:90;background:var(--superficie);color:var(--tinta);padding:.6rem 1rem;border-radius:0 0 10px 0;font-weight:600}
+.saltar:focus{left:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+h1{font-size:1.75rem;line-height:1.2;font-weight:600;color:var(--titulo);margin:.2rem 0 .4rem;overflow-wrap:anywhere}
+h2{font-size:1.25rem;line-height:1.3;font-weight:600;color:var(--titulo);margin:.2rem 0 .6rem}
+h3{font-size:1.0625rem;line-height:1.35;font-weight:600;color:var(--titulo);margin:.8rem 0 .4rem}
+p{margin:.35rem 0}
+.suave{color:var(--tinta-suave)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}
+
+/* Barra superior */
+.barra{background:var(--consola);color:var(--consola-texto);display:flex;flex-wrap:wrap;gap:.6rem 1rem;
+  align-items:center;padding:.55rem 1rem;position:sticky;top:0;z-index:40}
+.logo{font-size:1.35rem;font-weight:600;letter-spacing:.02em;color:var(--consola-texto)}
+.logo span{color:var(--logo-acento)}
+.barra .proyecto-actual{display:flex;align-items:center;gap:.45rem;color:var(--consola-suave)}
+.barra select{background:var(--consola-campo);color:var(--consola-texto);border-color:var(--consola-borde);max-width:240px}
+nav.etapas{display:flex;flex-wrap:wrap;gap:.35rem;margin-left:auto;align-items:center}
+nav.etapas button{background:transparent;border:0;color:var(--consola-nav);padding:.5rem .9rem;
+  border-radius:999px;font-weight:600}
+nav.etapas button:hover{background:var(--consola-hover)}
+nav.etapas button.activa{background:var(--boton-fondo);color:var(--boton-texto)}
+nav.etapas button:disabled{color:var(--consola-suave);cursor:not-allowed}
+/* Flechas laterales entre etapas: flotantes y discretas, centradas en
+   vertical; en los extremos se ocultan (sin parada de tabulación). */
+.flecha-etapa{position:fixed;top:50%;transform:translateY(-50%);z-index:35;
+  width:44px;height:68px;min-height:68px;padding:0;border-radius:999px;
+  border:1px solid var(--borde-control);background:var(--superficie);
+  color:var(--titulo);font-size:1.7rem;line-height:1;opacity:.82;
+  box-shadow:0 6px 20px -8px var(--sombra)}
+.flecha-etapa:hover,.flecha-etapa:focus-visible{opacity:1;border-color:var(--flujo);
+  color:var(--flujo-oscuro)}
+.flecha-etapa-izquierda{left:.5rem}
+.flecha-etapa-derecha{right:.5rem}
+/* En móvil las flechas flotantes tapaban el contenido:
+   la navegación superior ya cambia de etapa y queda a la vista. */
+@media (max-width:760px){.flecha-etapa{display:none}}
+.contador-avisos{background:var(--kaifer-accent);color:var(--kaifer-header);border:0;border-radius:999px;
+  padding:.4rem .8rem;font-weight:600}
+.contador-avisos.sin-avisos{background:var(--consola-hover);color:#9fd8b4}
+/* -1px: la franja se solapa un píxel bajo la barra (z mayor) para
+   que el redondeo subpíxel al alejar el zoom no deje franja blanca
+   entre «Sin avisos» y Proyecto/Etapa. */
+.franja{position:sticky;top:calc(var(--alto-barra,0px) - 1px);z-index:39;overflow-wrap:anywhere;background:var(--azul-noche);border-bottom:1px solid var(--consola-hover);
+  padding:.45rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;color:var(--consola-suave);
+  align-items:center;min-height:44px}
+.franja strong{color:var(--consola-texto)}
+.franja .con-errores{color:var(--kaifer-warning);font-weight:700}
+.franja .guardado{color:var(--kaifer-success);font-weight:600}
+.aviso-r-cabecera{display:inline-flex;align-items:center;gap:.5rem;margin-left:auto;
+  background:var(--kaifer-accent);color:var(--kaifer-header);border-radius:999px;padding:.3rem .8rem;font-weight:700}
+.aviso-r-cabecera button{background:var(--kaifer-header);color:var(--kaifer-warning);border:0;border-radius:999px;
+  padding:.35rem .7rem;font-weight:700;min-height:44px;cursor:pointer}
+.aviso-r-cabecera + .confianza{margin-left:0}
+.confianza{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:.35rem .8rem;
+  border:1px solid var(--consola-borde);border-radius:999px;color:var(--consola-texto);
+  font-weight:600}
+/* Modo servidor: acceso con cuenta y cuenta en la barra. */
+.cuenta-servidor{display:flex;align-items:center;gap:.5rem;color:var(--consola-suave);
+  font-weight:600;overflow-wrap:anywhere}
+.cuenta-servidor button{background:transparent;border:1px solid var(--consola-borde);
+  color:var(--consola-nav);border-radius:999px;padding:.4rem .8rem;font-weight:600}
+/* La puerta de entrada va por encima de todo el trabajo: la capa
+   más alta de la interfaz es la pieza en vista ampliada (120) y
+   el contexto del Dashboard (88) tapaba el campo Contraseña al
+   caducar la sesión en el Dashboard. */
+/* Centrado con margen automatico en la tarjeta, no con
+   align-items/justify-content:center: si la tarjeta (primera
+   cuenta + aviso sin cifrar) es mas alta que la ventana, el
+   centrado flex desborda por arriba y esa parte queda fuera
+   del scroll, inalcanzable. Con margin:auto centra cuando cabe y al desbordar el
+   margen vale 0: la tarjeta arranca arriba y el scroll la
+   recorre entera. */
+.acceso-servidor{position:fixed;inset:0;z-index:130;background:var(--fondo);
+  display:flex;padding:1rem;overflow:auto}
+.acceso-servidor[hidden]{display:none}
+.acceso-tarjeta{background:var(--superficie);border:1px solid var(--linea);
+  border-radius:var(--radio);padding:1.5rem;max-width:26rem;width:100%;
+  margin:auto}
+.acceso-tarjeta .logo{color:var(--titulo)}
+.acceso-tarjeta .logo span{color:var(--flujo-oscuro)}
+.acceso-tarjeta label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+.acceso-tarjeta input{width:100%;box-sizing:border-box}
+.acceso-tarjeta .fila-botones{margin-top:1rem}
+/* Aviso de cierre de sesión en el flujo, sin tapar el
+   trabajo; «seguir dentro» renueva sin recargar. */
+.aviso-sesion{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin:.6rem 1rem;padding:.7rem 1rem;border:1px solid var(--linea);
+  border-radius:var(--radio);background:var(--superficie);
+  color:var(--tinta);font-weight:600}
+.aviso-sesion[hidden]{display:none}
+/* Zoom del navegador 200% o más: el ancho útil
+   se estrecha y la cabecera fija tapaba casi toda la pantalla, sin
+   poder alcanzar el contenido. Con poco ancho o poca altura la
+   barra y la franja dejan de ser fijas y se desplazan con la
+   página: todo alcanzable con scroll, sin scroll horizontal. */
+@media (max-width:1100px),(max-height:600px){
+  .barra,.franja{position:static}
+}
+/* Móvil estrecho (320 px, nocturna ciclo 11): la cabecera se apilaba
+   en vertical y ocupaba toda la primera pantalla antes de llegar al
+   contenido. Las etapas pasan a una fila que se desplaza de lado,
+   con objetivos de 44 px, y proyecto/tema comparten fila. */
+@media (max-width:560px){
+  .barra{padding:.5rem .7rem;gap:.4rem .6rem}
+  .logo{font-size:1.1rem}
+  .barra .proyecto-actual{flex:1 1 auto;min-width:0}
+  .barra select{max-width:150px;min-width:0;flex:1 1 auto}
+  nav.etapas{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;
+    margin-left:0;padding-bottom:.15rem;scrollbar-width:thin}
+  nav.etapas button{white-space:nowrap;padding:.45rem .7rem;min-height:44px}
+  .contador-avisos{padding:.35rem .6rem;min-height:44px;order:-1;
+    position:sticky;left:0;flex:0 0 auto}
+  .franja{padding:.4rem .7rem;gap:.3rem .8rem}
+  .confianza{margin-left:0}
+}
+.estado-espera{background:var(--aviso-fondo);color:var(--aviso-texto);
+  border:1px solid var(--aviso-borde);border-radius:var(--radio-control);
+  padding:.6rem .8rem;font-weight:600}
+
+/* Densidad: cómoda por defecto; compacta reduce rellenos y
+   huecos, nunca los objetivos (siguen de al menos 44 px). */
+:root{--relleno-tarjeta:1.5rem;--hueco-rejilla:1rem;--relleno-celda:.55rem .75rem}
+:root[data-densidad="compacta"]{--relleno-tarjeta:.75rem;--hueco-rejilla:.5rem;
+  --relleno-celda:.3rem .55rem}
+.lista-acordeones-ajustes{display:grid;gap:var(--hueco-rejilla);
+  margin:0 0 var(--hueco-rejilla)}
+.lista-acordeones-ajustes[hidden],
+.lista-acordeones-ajustes .tarjeta-acordeon[hidden]{display:none}
+/* Tarjetas de estado de proteccion en
+   Ajustes y asistente «Proteger tu panel, paso a paso». Estado
+   siempre en texto, nunca solo por color; objetivos de 44 px;
+   a 320 px y zoom 200% nada se sale de la tarjeta. */
+.tarjeta-estado .pendiente{font-weight:600}
+.tarjeta-estado ul{margin:.4rem 0;padding-left:1.2rem}
+.tarjeta-estado li{margin:.35rem 0}
+.tarjeta-estado .fila-botones{flex-wrap:wrap}
+.tarjeta-estado .boton{min-height:44px}
+/* Los bloques finales de Programar nacen recogidos, titular y
+   resumen corto de estado en la cabecera del detalle; el texto
+   largo vive dentro y se lee entero al abrir. */
+.detalle-estado>summary{display:flex;align-items:center;gap:.45rem;
+  min-height:48px;cursor:pointer;color:var(--tinta-suave)}
+.detalle-estado>summary::before{content:"▸";
+  color:var(--flujo-oscuro);font-weight:700}
+.detalle-estado[open]>summary::before{content:"▾"}
+#asistente-proteccion{border:1px solid var(--linea);
+  border-radius:var(--radio);background:var(--superficie);
+  color:var(--tinta);padding:1.25rem;width:min(620px,94vw);
+  max-height:92vh;overflow:auto;box-shadow:0 18px 50px var(--sombra)}
+#asistente-proteccion h2{margin:.2rem 0 .5rem}
+#asistente-proteccion .fila-botones{flex-wrap:wrap;margin-top:.8rem}
+#asistente-proteccion .boton{min-height:44px}
+#asistente-proteccion fieldset{border:1px solid var(--linea);
+  border-radius:var(--radio-control);margin:.6rem 0;padding:.6rem .8rem}
+#asistente-proteccion legend{font-weight:600;padding:0 .3rem}
+#asistente-proteccion label{display:flex;gap:.5rem;align-items:flex-start;
+  min-height:44px;padding:.3rem 0;cursor:pointer}
+#asistente-proteccion :focus-visible,.tarjeta-estado :focus-visible{
+  outline:3px solid var(--flujo);outline-offset:2px}
+.grupo-opciones{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .8rem}
+.grupo-opciones button{min-height:44px;padding:.5rem .95rem;border-radius:999px;
+  border:1px solid var(--borde-control);background:var(--superficie);color:var(--tinta);
+  font-weight:600}
+.grupo-opciones button[aria-pressed="true"]{background:var(--boton-fondo);
+  color:var(--boton-texto);border-color:transparent}
+/* Ajustes acordeon: todas las tarjetas de la pantalla a ancho
+   completo en lista de una columna, como Tema y Letra y
+   densidad, sin huecos de columna. Objetivos de al menos 48 px
+   en todo lo tocado.*/
+.cabecera-ajustes{display:flex;flex-wrap:wrap;align-items:center;
+  gap:.4rem 1rem}
+.cabecera-ajustes .titulo-con-ayuda{margin-right:auto}
+.acciones-ajustes{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.acciones-ajustes .boton{min-height:48px}
+.acciones-ajustes .boton:disabled{opacity:.45;cursor:not-allowed}
+#ajustes-guardado-aviso{font-weight:700;color:var(--ok)}
+#ajustes-guardado-aviso[hidden]{display:none}
+.acordeon-ajustes{display:grid;gap:var(--hueco-rejilla);
+  margin:0 0 var(--hueco-rejilla)}
+.tarjeta-acordeon{background:var(--superficie);border:1px solid var(--linea);
+  border-radius:var(--radio);box-shadow:0 1px 3px var(--sombra),
+  0 10px 28px -20px var(--sombra);overflow:hidden}
+.tarjeta-acordeon.abierta{border:2px solid var(--flujo)}
+.tarjeta-restablecer{background:var(--error-fondo);border-color:var(--error)}
+.encabezado-acordeon{margin:0;font:inherit}
+.cabecera-acordeon{width:100%;min-height:64px;display:flex;align-items:center;
+  gap:.8rem;padding:.7rem 1rem;background:none;border:0;text-align:left;
+  color:var(--tinta);cursor:pointer}
+.disco-acordeon{flex:0 0 auto;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;background:var(--chip-fondo);
+  color:var(--flujo-oscuro);border:1px solid var(--linea);font-weight:700}
+.tarjeta-restablecer .disco-acordeon{color:var(--error);
+  background:var(--superficie)}
+.titulo-acordeon{display:block;font-size:1.15rem;font-weight:700;
+  color:var(--titulo)}
+.resumen-acordeon{display:block;color:var(--tinta-suave);margin-top:.15rem}
+.chevron-acordeon{margin-left:auto;flex:0 0 auto;font-size:1.5rem;
+  line-height:1;color:var(--flujo-oscuro)}
+.cabecera-acordeon[aria-expanded="true"] .chevron-acordeon{
+  transform:rotate(180deg)}
+.cuerpo-acordeon{padding:0 1rem 1rem}
+.cuerpo-acordeon[hidden]{display:none}
+.opciones-tema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.7rem;margin:.4rem 0 .8rem}
+.opcion-tema{min-height:48px;padding:.6rem;border:1px solid var(--borde-control);
+  border-radius:12px;background:var(--superficie);color:var(--tinta);
+  display:grid;gap:.3rem;justify-items:center;text-align:center;cursor:pointer}
+.opcion-tema[aria-pressed="true"]{border:2px solid var(--flujo);
+  background:var(--chip-fondo)}
+.miniatura-tema{display:block;width:100%;height:44px;border-radius:8px;
+  border:1px solid var(--linea);overflow:hidden}
+.miniatura-automatico{background:linear-gradient(90deg,#ffffff 50%,#123b3c 50%)}
+.miniatura-claro{background:#ffffff}
+.miniatura-oscuro{background:#123b3c}
+.miniatura-tema span{display:block;height:8px;border-radius:4px;
+  margin:8px;background:#b8cdd1}
+.miniatura-tema span:last-child{width:65%}
+.miniatura-oscuro span{background:#38c6dc}
+.miniatura-oscuro span:last-child{background:#2a6b6b}
+.nombre-opcion-tema{font-weight:700}
+.sub-opcion-tema{color:var(--tinta-suave);font-size:.9em}
+.previa-ajustes{border:1px solid var(--flujo);border-radius:12px;
+  padding:1rem;margin-top:.8rem;background:#f2f8f6;color:#05303b}
+.previa-ajustes[data-previa-tema="oscuro"]{background:#0e1a1e;color:#edf7f7}
+.previa-cabecera{display:flex;justify-content:space-between;align-items:center;
+  gap:.6rem;flex-wrap:wrap}
+.previa-etiqueta{font-size:.85rem;font-weight:700;color:#007a8c}
+.previa-ajustes[data-previa-tema="oscuro"] .previa-etiqueta{color:#38c6dc}
+.distintivo-sin-guardar{background:var(--aviso-fondo);color:var(--aviso-texto);
+  border:1px solid var(--aviso-borde);border-radius:999px;
+  padding:.2rem .6rem;font-weight:700}
+.distintivo-sin-guardar[hidden]{display:none}
+.previa-cifra{font-size:1.5em;font-weight:700;margin:.5rem 0 .2rem}
+.previa-detalle{display:flex;justify-content:space-between;gap:.6rem;
+  flex-wrap:wrap;color:#38616b}
+.previa-ajustes[data-previa-tema="oscuro"] .previa-detalle{color:#b8cdd1}
+.previa-estado{font-weight:700;color:#007a8c}
+.previa-ajustes[data-previa-tema="oscuro"] .previa-estado{color:#38c6dc}
+.previa-letra{background:var(--fondo);color:var(--tinta)}
+.previa-letra .previa-detalle{color:var(--tinta-suave)}
+.previa-letra .previa-estado{color:var(--flujo-oscuro)}
+.previa-letra[data-densidad-previa="compacta"]{padding:.45rem .7rem}
+.previa-letra[data-densidad-previa="compacta"] .previa-cifra{margin:.2rem 0 .1rem}
+.previa-ayuda{margin:.5rem 0}
+.previa-objetivo{min-height:48px;min-width:48px;padding:.5rem 1rem;
+  border-radius:999px;border:1px solid var(--borde-control);
+  background:var(--superficie);color:var(--tinta);font-weight:600}
+.grupo-letra button{min-width:48px;min-height:48px}
+#etapa-herramientas .grupo-opciones button{min-height:48px}
+.lista-restablecer{margin:.4rem 0;padding-left:1.2rem}
+.lista-restablecer li{margin:.3rem 0}
+
+/* Ayuda buscador protagonista: una sola pantalla de
+   herramientas, buscador arriba, banda de capitulos y tarjetas
+   acordeon a ancho completo (Dependencias externas con R primero
+   y Parquet segunda bajo R, Extras, Copia y Version detras).
+   Objetivos de al menos 48 px en todo lo tocado, tambien compacta.*/
+.buscador-ayuda{margin:.8rem 0 .4rem}
+.buscador-ayuda label{display:block;font-size:1.35rem;font-weight:700;
+  color:var(--titulo);margin-bottom:.45rem}
+.buscador-ayuda label span{font-weight:600;color:var(--tinta-suave)}
+.buscador-ayuda-fila{display:flex;align-items:center;gap:.6rem;
+  background:var(--superficie);border:2px solid var(--flujo);
+  border-radius:14px;padding:.25rem .8rem;box-shadow:0 10px 28px -20px var(--sombra)}
+.buscador-ayuda-fila .lupa-ayuda{font-size:1.5rem;color:var(--flujo-oscuro);
+  flex:0 0 auto}
+#buscar-ayuda{flex:1 1 auto;min-width:0;min-height:56px!important;height:56px;border:0;
+  background:none;color:var(--tinta);font-size:1.1rem;padding:.5rem 0}
+#buscar-ayuda:focus{outline:none}
+.buscador-ayuda-fila:focus-within{outline:3px solid var(--foco);
+  outline-offset:2px}
+#resultado-ayuda-texto{margin:.5rem 0 .3rem;color:var(--tinta-suave)}
+.encajes-ayuda{display:flex;flex-wrap:wrap;gap:.5rem}
+.encaje-ayuda{min-height:48px;padding:.5rem .95rem;border-radius:999px;
+  border:1px solid var(--borde-control);background:var(--chip-fondo);
+  color:var(--chip-texto);font-weight:600;text-align:left}
+.encaje-ayuda .encaje-capitulo{display:block;font-weight:400;
+  font-size:.88em;color:var(--tinta-suave)}
+.banda-capitulos{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 .9rem}
+.banda-capitulos button{min-height:48px;padding:.5rem 1rem;
+  border-radius:999px;border:1px solid var(--borde-control);
+  background:var(--superficie);color:var(--tinta);font-weight:600}
+.filtro-programar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.filtro-programar button{min-height:48px;padding:.5rem 1rem;
+  border-radius:999px;border:1px solid var(--borde-control);
+  background:var(--superficie);color:var(--tinta);font-weight:600}
+.filtro-programar button[aria-pressed="true"]{background:var(--boton-fondo);
+  color:var(--boton-texto);border:2px solid var(--flujo);
+  text-decoration:underline;text-underline-offset:3px}
+[data-capitulo-bloque][hidden]{display:none!important}
+.banda-capitulos button.actual{background:var(--boton-fondo);
+  color:var(--boton-texto);border:2px solid var(--flujo);
+  text-decoration:underline;text-underline-offset:3px}
+.capitulo-actual{font-weight:700}
+.acordeon-dependencias .disco-acordeon{font-size:.95rem}
+.apartado-dependencia{padding:.4rem 0 .2rem}
+.cabecera-dependencia{display:flex;align-items:center;gap:.7rem}
+.cabecera-dependencia h2{margin:.2rem 0}
+.disco-dependencia{flex:0 0 auto;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;background:var(--chip-fondo);
+  color:var(--flujo-oscuro);border:1px solid var(--linea);font-weight:700;
+  font-size:1.2rem}
+.linea-dependencias{border:0;border-top:2px solid var(--linea);
+  margin:1rem 0 .4rem}
+.caja-version .version-sola{font-size:1.3rem;font-weight:700;
+  color:var(--titulo);margin:.3rem 0}
+#etapa-herramientas .boton,#etapa-herramientas label.boton,
+#etapa-herramientas .enlace-boton{min-height:48px}
+#etapa-herramientas summary{min-height:48px}
+#etapa-herramientas [id]{scroll-margin-top:9.5rem}
+#tarjeta-r-ayuda .pasos-guia-r label{min-height:48px}
+.nota-comprobar-r{align-self:center;color:var(--tinta-suave)}
+.opciones-salir-ajustes{display:grid;gap:.55rem;margin:.9rem 0}
+.opciones-salir-ajustes .boton{min-height:56px;width:100%;display:flex;
+  flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left}
+.opciones-salir-ajustes .consecuencia{font-weight:400;font-size:.92rem;
+  opacity:.85}
+@media (max-width:760px){
+  /* Movil: Guardar junto al titulo tambien aqui;
+     la Ayuda baja a su fila y el aviso de guardado no empuja.*/
+  .cabecera-ajustes .titulo-con-ayuda{display:contents}
+  .cabecera-ajustes h1{font-size:1.35rem;margin:0}
+  .cabecera-ajustes .ayuda-info{order:3}
+  .acciones-ajustes{margin-left:auto;gap:.45rem}
+  .acciones-ajustes .boton{padding:.45rem .55rem;font-size:.92rem}
+  #ajustes-guardado-aviso{order:3;flex:1 1 100%;text-align:right}
+  .opcion-tema{padding:.45rem .3rem}
+  .nombre-opcion-tema{font-size:.95em}
+}
+.etiqueta-ajuste{font-weight:600;color:var(--titulo);margin:.7rem 0 .1rem}
+.ayuda-ajustes details{border-top:1px solid var(--linea);padding:.35rem 0}
+.ayuda-ajustes summary{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .45rem;min-height:48px;cursor:pointer}
+.ayuda-ajustes .titular-ayuda{flex:1 1 12rem;font-weight:700;color:var(--titulo)}
+.ayuda-ajustes .resumen-ayuda{flex:1 1 16rem;color:var(--tinta-suave)}
+@media (max-width:760px){.ayuda-ajustes .resumen-ayuda{flex-basis:100%;padding-left:1.15rem}}
+.ayuda-ajustes summary::before{content:"▸";color:var(--flujo-oscuro);font-weight:700}
+.ayuda-ajustes details[open]>summary::before,details.ayuda-ajustes[open]>summary::before{content:"▾"}
+#enlace-r{display:inline-flex;align-items:center;min-height:48px;
+  color:var(--flujo-oscuro);font-weight:600}
+.ayuda-ajustes ul{margin:.3rem 0 .6rem;padding-left:1.2rem}
+.ayuda-ajustes li{margin:.35rem 0}
+kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;
+  border:1px solid var(--borde-control);border-bottom-width:2px;border-radius:6px;
+  padding:.05rem .35rem;background:var(--chip-fondo);color:var(--chip-texto)}
+html{scroll-padding-top:9rem;scroll-padding-bottom:6rem}
+main{max-width:1440px;margin:0 auto;padding:1.5rem 1rem 3rem;scroll-margin-top:9rem}
+@media (min-width:1100px){main{padding-left:4.5rem;padding-right:4.5rem}}
+section.etapa{display:none}
+section.etapa.visible{display:block}
+.tarjeta{overflow-wrap:anywhere;background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);
+  padding:var(--relleno-tarjeta);margin:.8rem 0;box-shadow:0 1px 3px var(--sombra),0 10px 28px -20px var(--sombra)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:var(--hueco-rejilla)}
+.rejilla .tarjeta{margin:0}
+.boton{background:var(--boton-fondo);color:var(--boton-texto);border:0;border-radius:999px;
+  min-height:44px;padding:.55rem 1.15rem;font-weight:600;display:inline-flex;align-items:center;
+  justify-content:center;gap:.45rem;text-decoration:none}
+.boton.secundario,.boton.peligro{min-height:44px;border-radius:var(--radio-control)}
+.boton:hover{background:var(--boton-fondo-hover)}
+.boton.secundario{background:var(--superficie);color:var(--tinta);border:1px solid var(--borde-control)}
+.boton.secundario:hover{border-color:var(--flujo);color:var(--flujo-oscuro)}
+.boton.verde{background:var(--familia-salida-fondo);color:var(--familia-salida);border:1px solid var(--familia-salida-acento)}
+.boton.peligro{background:var(--superficie);color:var(--error);border:1px solid var(--error)}
+/* Aceptar neutro/ambar para quitar una fuente
+   (confirmarCapa con neutro); no sustituye a.boton.peligro de
+   otros sitios. */
+.boton.quitar-neutro{background:var(--aviso-fondo);color:var(--aviso-texto);
+  border:1px solid var(--aviso-borde);min-height:48px}
+.boton.quitar-neutro:hover{background:var(--aviso-fondo);
+  color:var(--aviso-texto);border-color:var(--aviso-borde)}
+.boton:disabled{background:var(--desactivado-fondo);color:var(--desactivado-texto);border-color:var(--linea);cursor:not-allowed}
+/* Aria-disabled conserva el foco visible
+   durante la espera con los mismos colores de desactivado medidos. */
+.boton[aria-disabled="true"]{background:var(--desactivado-fondo);color:var(--desactivado-texto);border-color:var(--linea);cursor:wait}
+.fila-botones{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}
+
+/* Google Sheets, muestra A: un botón principal que manda y el enlace
+   debajo como vía secundaria. Cuenta en pequeño, hoja elegida con su
+   nombre y cambiar sin perder lo anterior. */
+/* La «Ayuda» de la tarjeta flota a la derecha; el cuerpo de Sheets
+   baja entero debajo para que la fila de cuenta y los avisos usen
+   todo el ancho y no se rompan junto a ella. */
+#tarjeta-sheets #sheets-comprobando,#tarjeta-sheets #sheets-sin-configurar,
+#tarjeta-sheets #sheets-sin-conectar,#tarjeta-sheets #sheets-conectado{clear:both}
+.cuenta-sheets{display:flex;flex-wrap:nowrap;gap:.35rem .5rem;align-items:center;
+  color:var(--tinta-suave);font-size:.9rem;margin:.35rem 0 .7rem;min-width:0}
+.cuenta-textos-sheets{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.cuenta-sheets strong{color:var(--tinta);min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.cuenta-sheets .estado-cuenta-sheets{font-size:.82rem;white-space:nowrap}
+.punto-cuenta{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.punto-cuenta.apagado{background:var(--tinta-suave)}
+.boton-pequeno-sheets{min-height:44px;padding:.35rem .65rem;font-size:.9rem;
+  margin-left:auto;flex:none;white-space:nowrap}
+/* Avisos de Sheets: titular y una línea corta por dato que falta,
+   sin prosa. Rojo solo en error: estos avisos van en ámbar. */
+.aviso-sheets{display:flex;flex-direction:column;align-items:flex-start;
+  gap:.15rem;font-size:.9rem;line-height:1.35}
+.aviso-sheets .boton{margin-top:.45rem}
+.falta-sheets{list-style:none;margin:0;padding:0;font-size:.85rem}
+.falta-sheets li::first-letter{text-transform:uppercase}
+/* La variable va un poco menor para que cada dato quepa en su línea
+   en la tarjeta estrecha, sin partir el nombre. */
+.falta-sheets code{font:inherit;font-size:.86em;letter-spacing:-.02em}
+@media (max-width:480px){
+  .falta-sheets{font-size:.8rem}
+}
+.boton-grande-sheets{width:100%;min-height:56px;font-size:1.06rem;border-radius:var(--radio-control);
+  padding:.8rem 1.2rem;box-sizing:border-box;text-align:center}
+.divisor-sheets{display:flex;align-items:center;gap:.8rem;color:var(--tinta-suave);
+  font-size:.9rem;margin:1.1rem 0 .8rem}
+.divisor-sheets::before,.divisor-sheets::after{content:"";flex:1;border-top:1px solid var(--linea)}
+.caja-enlace-sheets{border:1px dashed var(--borde-control);border-radius:var(--radio-control);
+  padding:.8rem;background:var(--superficie)}
+.caja-enlace-sheets .campo{margin-top:0}
+.hoja-elegida-sheets{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  border:1px solid var(--linea);border-radius:var(--radio-control);
+  padding:.8rem;background:var(--superficie);margin:.4rem 0 .8rem}
+.hoja-elegida-textos{flex:1;min-width:min(180px,100%);display:flex;flex-direction:column;gap:.15rem;
+  overflow-wrap:anywhere}
+.hoja-elegida-textos strong{font-size:1.04rem}
+
+/* lista por proyecto que manda, resumido y
+   detalle en la tarjeta, fallo ambar con Reintentar y acciones en
+   menu de tres puntos. Objetivos 48 en todo lo tocado, tambien
+   compacta y movil; estados icono+palabra, rojo solo en borrar. */
+.limite-programar{border-left:6px solid var(--aviso)}
+.programacion{position:relative}
+.programacion h3{margin:.2rem 0 .4rem}
+.programacion h4{margin:1rem 0 .3rem}
+.historial-programacion{margin:.3rem 0;padding-left:1.2rem}
+.historial-programacion li{margin:.45rem 0;overflow-wrap:anywhere}
+.resumen-programacion{font-weight:600}
+.fila-crear-programar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;
+  align-items:center;margin:.6rem 0}
+.fila-crear-programar p{margin:0;flex:1 1 16rem}
+#crear-programacion{min-height:48px}
+.cabecera-programacion{display:flex;gap:.9rem;align-items:flex-start}
+.disco-programacion{flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:var(--chip-fondo);
+  color:var(--flujo-oscuro);font-size:1.35rem;font-weight:700}
+.titulo-programacion{flex:1 1 auto;min-width:0}
+.titulo-programacion h3{overflow-wrap:anywhere}
+.subtitulo-programacion{color:var(--tinta-suave);margin:.15rem 0;
+  overflow-wrap:anywhere}
+.pastilla-programacion{display:inline-flex;align-items:center;gap:.4rem;
+  border-radius:999px;padding:.35rem .8rem;font-weight:700;margin:.3rem 0;
+  background:var(--chip-fondo);color:var(--chip-texto);
+  border:1px solid var(--linea);overflow-wrap:anywhere}
+.pastilla-programacion.activa{background:var(--ok-fondo);color:var(--tinta);
+  border-color:var(--ok)}
+.pastilla-programacion.pausada{background:var(--desactivado-fondo);
+  color:var(--desactivado-texto)}
+.pastilla-programacion.en-curso,.pastilla-programacion.ilegible{
+  background:var(--aviso-fondo);color:var(--tinta);
+  border-color:var(--aviso-borde)}
+.resumido-programacion{margin:.35rem 0;overflow-wrap:anywhere}
+.boton-detalle-programacion{min-height:48px}
+.menu-programacion{position:relative;flex:0 0 auto}
+.menu-programacion .boton-menu{min-width:48px;min-height:48px}
+.menu-programacion .menu-desplegable button{min-height:48px}
+.menu-programacion .separador-menu{border-top:1px solid var(--linea);
+  margin-top:.3rem;padding-top:.3rem}
+.menu-programacion .nota-menu{color:var(--tinta-suave);font-size:.9rem;
+  padding:.2rem .7rem .45rem;margin:0}
+.detalle-programacion{margin-top:.6rem}
+.filas-detalle-programacion{display:grid;gap:.55rem;margin:.6rem 0}
+.fila-detalle-programacion{display:grid;
+  grid-template-columns:minmax(7rem,10rem) 1fr;gap:.4rem 1rem}
+.fila-detalle-programacion dt{font-weight:700;color:var(--titulo)}
+.fila-detalle-programacion dd{margin:0;overflow-wrap:anywhere}
+.detalle-programacion .fila-botones .boton{min-height:48px}
+/* Tarjeta de fallo ambar
+   entera en claro y oscuro. Antes.aviso-pasada (misma
+   especificidad que.tarjeta) quedaba pisada por la capa de
+   paleta posterior y --kaifer-warning-bg es blanco en claro:
+   se pintaba blanca con borde turquesa. Ahora.tarjeta.
+   aviso-pasada gana por especificidad y el fondo es el tinte
+   ambar del circulito de aviso (accent 18% sobre surface):
+   claro rgb(236,224,209), titulo warning 4,95:1 y tinta
+   10,82:1; oscuro rgb(65,69,57), warning 6,06:1 y tinta
+   9,02:1 (AA). Icono y palabra del titulo en ambar, resto en
+   tinta; rojo solo en borrar. */
+.tarjeta.aviso-pasada{
+  background:color-mix(in srgb,var(--kaifer-accent) 18%,
+    var(--kaifer-surface));
+  color:var(--kaifer-text);
+  border:1px solid var(--kaifer-accent);
+  border-left:6px solid var(--kaifer-warning)}
+.tarjeta.aviso-pasada h2{color:var(--kaifer-warning)}
+:root[data-tema="oscuro"] .tarjeta.aviso-pasada,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"]
+  .tarjeta.aviso-pasada{
+  box-shadow:inset 0 2px 0 var(--kaifer-accent),
+    0 8px 24px var(--sombra)}
+.aviso-pasada .fila-botones .boton{min-height:48px}
+#deshacer-programacion .boton{min-height:48px}
+.fuente-pasada{margin:.7rem 0}
+.fuente-pasada .boton{min-height:48px}
+.mesa-pasada{border:2px dashed var(--flujo);border-radius:var(--radio);
+  background:var(--chip-fondo);padding:1rem 1.1rem;margin:.4rem 0;
+  transition:border-color .15s,background .15s}
+.mesa-pasada:hover{border-color:var(--flujo-oscuro)}
+.mesa-pasada.activa{border-style:solid;border-color:var(--flujo-oscuro);
+  background:var(--superficie);box-shadow:0 0 0 4px var(--chip-fondo)}
+.mesa-pasada p{margin:.25rem 0}
+.mesa-invita{font-weight:600}
+.mesa-archivo{font-weight:700;overflow-wrap:anywhere}
+.mesa-carpeta{overflow-wrap:anywhere}
+.mesa-estado{font-weight:600}
+.mesa-lista{color:var(--flujo-oscuro)}
+.mesa-falta{color:var(--kaifer-warning)}
+.mesa-ruta summary{cursor:pointer;min-height:48px;display:flex;
+  align-items:center}
+.mesa-ruta code{overflow-wrap:anywhere}
+.mesa-pista{margin-top:.4rem}
+.mesa-candidatas{margin-top:.6rem}
+.mesa-candidatas .boton{justify-content:flex-start;text-align:left;
+  white-space:normal;overflow-wrap:anywhere}
+#formulario-programacion .campo{margin:.7rem 0}
+#formulario-programacion input,#formulario-programacion select{
+  min-height:48px;width:min(100%,26rem)}
+#formulario-programacion input[type="checkbox"]{width:24px}
+#formulario-programacion .boton{min-height:48px}
+#formulario-programacion label:has(>input[type="checkbox"]){
+  display:flex;align-items:center;gap:.5rem;min-height:48px}
+@media (max-width:760px){
+  .fila-detalle-programacion{grid-template-columns:1fr}
+  .disco-programacion{width:44px;height:44px}
+  .menu-programacion .menu-desplegable{min-width:min(260px,85vw)}
+  .fila-crear-programar .boton{flex:1 1 100%}}
+
+/* Formatos de la ventana flotante Exportar: comunes arriba,
+   demas formatos y otras entregas debajo, sin menu intermedio. */
+.rejilla-formatos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:.6rem;margin:.8rem 0}
+.rejilla-formatos .boton{display:flex;align-items:center;gap:.6rem;
+  justify-content:flex-start;text-align:left;min-height:52px}
+.icono-formato{display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;flex:0 0 auto;border-radius:10px;
+  background:var(--chip-fondo);color:var(--chip-texto);font-size:1rem;
+  font-weight:700}
+/* Banco de construcción de resultados: todo el bloque es el lienzo, como en Trabajo. Las
+   opciones van arriba (buscador y grupos de piezas desplegables,
+   guardar conjunto, zoom, volver al centro, modo
+   enfoque, lista y letra); la paleta se despliega superpuesta sin
+   mover el lienzo y «Datos que pasan aquí» flota a la derecha del
+   lienzo, recogida hasta pulsar una pieza o un cable, sin ocupar
+   sitio ni empujar nada. Ambas zonas se recogen con
+   su botón «Recoger», independientes de verdad. El estado nunca va
+   solo en color: cada pieza lleva su etiqueta de texto. */
+.banco-zona{display:block}
+.banco-barra{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.banco-barra .campo{margin:0;min-width:0}
+.banco-barra .campo input{max-width:100%;box-sizing:border-box}
+.banco-paleta-envoltura{position:relative}
+.banco-paleta{position:absolute;top:.3rem;left:0;z-index:55;
+  width:min(880px,100%);max-height:62dvh;overflow:auto;
+  border:1px solid var(--linea);border-radius:var(--radio);
+  padding:1rem;background:var(--superficie);min-width:0;box-sizing:border-box;
+  box-shadow:0 18px 44px -16px var(--sombra),0 4px 14px -6px var(--sombra)}
+.banco-paleta[hidden]{display:none}
+.banco-lienzo-marco{position:relative}
+/* Ventana flotante a la derecha del lienzo: sin abrir no ocupa
+   sitio; abierta flota con sombra sobre el borde derecho, con su
+   propio desplazamiento si la tabla es larga, y no empuja nada. */
+.banco-panel{position:absolute;top:14px;right:14px;z-index:54;
+  display:flex;flex-direction:column;
+  width:min(430px,calc(100% - 28px));max-height:calc(100% - 28px);
+  overflow:hidden;border:1.5px solid var(--linea);border-radius:16px;
+  padding:0 1rem;background:var(--superficie);min-width:0;
+  box-sizing:border-box;
+  box-shadow:0 18px 44px -16px var(--sombra),0 4px 14px -6px var(--sombra)}
+/* Una sola barra de desplazamiento en la ventana: la del cuerpo.
+   Cabecera y acciones quedan fijas, a la vista sin desplazar. */
+.banco-panel .panel-cuerpo{overflow-y:auto;overflow-x:hidden;
+  min-height:0;flex:1 1 auto;padding-bottom:.6rem;
+  scrollbar-gutter:stable}
+/* Acciones compactas en una fila: el alto que ganan va al
+   cuerpo, para que el arranque de la tabla se vea al abrir. */
+.banco-panel .banco-panel-acciones{flex:0 0 auto;margin:0;
+  display:flex;flex-wrap:wrap;gap:.4rem;
+  padding:.45rem 0 .6rem;border-top:1px solid var(--linea);
+  background:var(--superficie)}
+.banco-panel .banco-panel-acciones .boton{flex:1 1 5.2rem;
+  min-height:44px;min-width:0;
+  padding:.3rem .25rem;font-size:.9rem;line-height:1.15;
+  white-space:normal;overflow-wrap:normal;word-break:normal;
+  text-align:center}
+/* Cuerpo compacto sobre la tabla: estado, resumen y cuentas
+   justos y avisos plegados en una línea tocable, para que la
+   tabla arranque a la primera mirada sin desplazar. */
+#banco-inspeccion>p{margin:.3rem 0;line-height:1.32;font-size:.96rem}
+#banco-inspeccion>h4{margin:.55rem 0 .3rem}
+.banco-avisos-plegados{margin:.45rem 0}
+.banco-avisos-plegados>summary{min-height:44px;display:flex;
+  align-items:center;cursor:pointer;font-weight:700;
+  color:var(--aviso-texto);background:var(--aviso-fondo);
+  border:1px solid var(--aviso-borde);
+  border-radius:var(--radio-control);padding:.35rem .7rem;
+  overflow-wrap:normal;word-break:normal}
+.banco-avisos-plegados[open]>summary{margin-bottom:.45rem}
+/* Cifras en una línea dentro de la ventana, no una fila por
+   cifra: el alto va a la tabla que sigue. */
+.banco-panel .banco-cifras{display:flex;flex-wrap:wrap;
+  gap:.25rem .4rem;margin:.4rem 0;line-height:1.35}
+.banco-panel .banco-cifras dd{margin:0 .9rem 0 0}
+.banco-panel .banco-cifras dd:last-child{margin-right:0}
+.banco-panel .senal-fija{flex:0 0 auto;margin:0;padding:.3rem 0 .05rem;
+  font-size:.86rem;line-height:1.25;
+  font-weight:600;background:var(--superficie)}
+.banco-panel[hidden]{display:none}
+/* La cabecera con «Recoger» se queda a la vista al desplazar la
+   ventana: recoger nunca queda tras el desplazamiento. */
+.banco-panel .banco-lateral-cabecera{flex:0 0 auto;z-index:2;
+  background:var(--superficie);padding:.5rem 0 .35rem;margin-bottom:.3rem;
+  flex-wrap:nowrap}
+.banco-panel .banco-lateral-cabecera h3{min-width:0;flex:1 1 auto}
+.banco-panel .banco-lateral-cabecera .banco-plegar{flex:0 0 auto}
+/* Pista fina mientras la ventana está recogida: dice el gesto y
+   reabre la ventana con la última pieza o cable elegido. */
+/* Su «top» lo coloca posicionarPistaBanco dentro de la parte
+   visible del lienzo; sin JavaScript queda arriba a la izquierda. */
+.banco-pista-datos{position:absolute;left:14px;top:14px;z-index:53;
+  max-width:calc(100% - 28px);min-height:44px;background:var(--superficie);
+  border:1.5px dashed var(--banco-ambar);color:var(--titulo);
+  border-radius:999px;padding:.5rem 1rem;font:inherit;font-weight:700;
+  font-size:.9rem;text-align:left;cursor:pointer;
+  box-shadow:0 4px 14px -6px var(--sombra)}
+.banco-pista-datos[hidden]{display:none}
+/* Al recoger con ratón el foco vuelve a la pista por programa y
+   no salta :focus-visible: contorno visible también con ratón.
+   En lista el destino de ese foco es el botón de ver datos de la
+   pieza elegida, o el de ver la lista si ya no hay elección. */
+.banco-pista-datos:focus,#banco-ver-lista:focus,
+[data-lista-banco-ver]:focus{outline:3px solid var(--foco);
+  outline-offset:2px}
+/* La tabla aprovecha todo el ancho de la ventana: con dos
+   columnas no hay desplazamiento de lado y un correo largo se
+   parte antes que cortarse. Solo una tabla de verdad ancha se
+   desplaza de lado, con su señal en llano debajo; de arriba
+   abajo manda la única barra del cuerpo de la ventana. */
+.banco-panel .tabla-envoltura{overflow-x:auto;overflow-y:hidden;
+  max-width:100%;max-height:none;scrollbar-gutter:stable}
+.banco-panel table.datos{width:100%}
+.banco-panel table.datos th,.banco-panel table.datos td{
+  overflow-wrap:anywhere;min-width:6.5rem}
+.banco-panel table.datos th{position:static;padding:.45rem .6rem;
+  font-size:.88rem;line-height:1.2}
+.banco-panel table.datos td{padding:.4rem .6rem;line-height:1.3}
+.banco-panel .senal-tabla{margin:0 0 .3rem;font-weight:600}
+/* Altura contenida (ventana de unos 813px de alto): la ventana
+   se compacta sin perder ningún texto —título largo del cable,
+   estado, resumen y cuentas justos, cabecera y filas de la
+   tabla más bajas, señal y acciones pegadas— para que al abrir
+   el cable se vea al menos una fila entera sin desplazar, no
+   solo la cabecera de la tabla. Los objetivos tocables se
+   quedan en 44px. */
+@media (max-height:860px){
+  .banco-panel .banco-lateral-cabecera{padding:.3rem 0 .16rem;
+    margin-bottom:.06rem}
+  .banco-panel .banco-lateral-cabecera h3{font-size:.92rem;
+    line-height:1.14}
+  #banco-inspeccion>p{margin:.12rem 0;line-height:1.22;
+    font-size:.91rem}
+  #banco-inspeccion>h4{margin:.26rem 0 .12rem;font-size:.96rem}
+  .banco-avisos-plegados{margin:.24rem 0}
+  .banco-avisos-plegados>summary{padding:.26rem .6rem}
+  .banco-panel .banco-cifras{margin:.2rem 0;line-height:1.24}
+  .banco-panel table.datos th{padding:.26rem .5rem;
+    font-size:.83rem;line-height:1.12}
+  .banco-panel table.datos td{padding:.26rem .5rem;line-height:1.2}
+  .banco-panel .senal-fija{padding:.12rem 0 0;font-size:.81rem;
+    line-height:1.18}
+  .banco-panel .banco-panel-acciones{padding:.28rem 0 .38rem}
+  .banco-panel .panel-cuerpo{padding-bottom:.35rem}
+}
+.banco-lateral-cabecera{display:flex;flex-wrap:wrap;gap:.4rem .6rem;
+  align-items:center;justify-content:space-between;margin-bottom:.55rem}
+.banco-lateral-cabecera h3{margin:0;font-size:1.02rem;color:var(--titulo)}
+.banco-lateral-ayuda{margin:.1rem 0 .65rem;color:var(--tinta-suave);
+  font-size:.88rem;line-height:1.35}
+.banco-paleta h3,.banco-panel h3{margin-top:0}
+.banco-paleta .paleta-cuerpo,.banco-panel .panel-cuerpo{min-width:0}
+.banco-paleta .paleta-cuerpo[hidden],.banco-panel .panel-cuerpo[hidden]{display:none}
+.banco-plegar{min-width:44px;min-height:44px;white-space:nowrap}
+#banco-paleta-piezas{display:grid;gap:.2rem 1rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#banco-paleta-piezas .banco-familia{grid-column:1/-1}
+.banco-pieza-paleta strong,.banco-pieza-paleta span{overflow-wrap:anywhere}
+.banco-pieza-paleta span{display:block;line-height:1.35;margin-top:.15rem}
+.banco-familia{border-top:1px solid var(--linea);padding-top:.55rem}
+.banco-pieza-paleta{display:block;width:100%;text-align:left;background:var(--superficie);
+  border:1px solid var(--borde-control);border-radius:var(--radio-control);
+  padding:.6rem .7rem;margin:.45rem 0;color:var(--tinta);cursor:grab}
+.banco-pieza-paleta:hover{border-color:var(--banco-ambar)}
+.banco-pieza-paleta strong{display:block;color:var(--titulo)}
+.banco-pieza-paleta span{color:var(--tinta-suave);font-size:.88rem}
+.banco-componente{display:flex;gap:.4rem;align-items:center;margin:.45rem 0}
+.banco-componente .banco-pieza-paleta{margin:0;flex:1 1 auto}
+.banco-envoltura{background:var(--lienzo);border:1px solid var(--linea);
+  border-radius:var(--radio);overflow:auto;height:min(720px,78vh);
+  position:relative;min-width:0;width:100%;box-sizing:border-box}
+.banco-envoltura.arrastrando-vista{cursor:grabbing;user-select:none}
+.banco-lienzo{position:relative;width:1600px;height:1000px;cursor:grab;transform-origin:0 0;
+  background-image:radial-gradient(circle,var(--punto-lienzo) 1.2px,transparent 1.2px);
+  background-color:var(--lienzo);background-size:28px 28px}
+.banco-lienzo svg.conexiones{position:absolute;inset:0;width:100%;height:100%}
+.banco-lienzo svg .linea-conexion{stroke:var(--banco-ambar);stroke-width:2.5;fill:none;cursor:pointer;stroke-linecap:round}
+.banco-lienzo svg .linea-conexion.error{stroke:var(--error)}
+.banco-lienzo svg .linea-conexion.seleccionada{stroke-width:5}
+.banco-lienzo svg .punta-conexion{fill:var(--banco-ambar);stroke:var(--banco-ambar);stroke-width:1;stroke-linejoin:round;cursor:pointer}
+.banco-lienzo svg .punta-conexion.error{fill:var(--error);stroke:var(--error)}
+.banco-lienzo svg .marca-error{fill:var(--error);font-weight:600;font-size:17px;cursor:pointer}
+.banco-lienzo svg .zona-clic{stroke:transparent;stroke-width:16;fill:none;cursor:pointer}
+.banco-pieza{position:absolute;width:205px;min-height:86px;background:var(--superficie);
+  border:1.5px solid var(--banco-ambar);border-radius:var(--radio);padding:.65rem 1.7rem .65rem .8rem;
+  text-align:left;cursor:grab;box-shadow:0 2px 8px var(--sombra);user-select:none;touch-action:none;color:var(--tinta)}
+.banco-pieza:active{cursor:grabbing}
+.banco-pieza.seleccionada{box-shadow:0 0 0 3px var(--banco-ambar),0 2px 8px var(--sombra)}
+.banco-pieza:focus-visible{outline:3px solid var(--banco-ambar);outline-offset:3px}
+.banco-pieza.estado-sin_configurar{border-color:var(--borde-control);border-style:dashed}
+.banco-pieza.estado-desactualizada{border-color:var(--aviso-borde)}
+.banco-pieza.estado-error{border-color:var(--error-borde)}
+.banco-pieza .nombre{display:block;font-weight:600;color:var(--titulo);overflow-wrap:anywhere}
+.banco-pieza .tipo-pieza{display:block;color:var(--tinta-suave);
+  font-size:.82rem;font-weight:600;overflow-wrap:anywhere;margin:.1rem 0}
+.banco-pieza .detalle{display:block;color:var(--tinta-suave);font-size:.85rem;overflow-wrap:anywhere;margin:.15rem 0}
+.banco-estado{display:inline-block;border-radius:999px;padding:.08rem .55rem;font-size:.8rem;font-weight:700}
+.banco-estado.estado-al_dia{background:var(--ok-fondo);color:var(--ok)}
+.banco-estado.estado-sin_configurar{background:var(--desactivado-fondo);color:var(--desactivado-texto)}
+.banco-estado.estado-desactualizada{background:var(--aviso-fondo);color:var(--aviso-texto)}
+.banco-estado.estado-error{background:var(--error-fondo);color:var(--error)}
+.banco-puerto{position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;min-height:28px;border-radius:50%;border:1.5px solid var(--banco-ambar);
+  background:var(--banco-ambar-suave);color:var(--kaifer-warning);font-weight:700;line-height:1;padding:0;cursor:crosshair;z-index:3}
+.banco-puerto.conectando{background:var(--banco-ejecutar-fondo);color:var(--banco-ejecutar-texto)}
+/* Área táctil de 44px del conector sin agrandar el círculo ni mover
+   su centro del centro del lado de la pieza. */
+.banco-puerto::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+#banco-zoom-menos,#banco-zoom-mas{min-width:44px;font-size:1.15rem}
+.banco-vacio{position:absolute;left:1rem;top:1rem;max-width:520px;background:var(--superficie);
+  border:1px dashed var(--borde-control);border-radius:var(--radio);padding:1rem}
+.banco-panel .campo select,.banco-panel .campo input,.banco-panel .campo textarea{width:100%}
+.banco-conteos{font-weight:600;color:var(--titulo)}
+.banco-cifras{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .8rem;margin:.6rem 0}
+.banco-cifras dt{font-weight:600;color:var(--titulo);overflow-wrap:anywhere}
+.banco-cifras dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.banco-texto-resultado{border-left:4px solid var(--flujo);padding:.6rem .9rem;margin:.6rem 0;
+  background:var(--chip-fondo);color:var(--titulo);font-size:1.05rem;
+  overflow-wrap:anywhere}
+.banco-texto-resultado h4{margin:0 0 .3rem}
+.banco-texto-resultado p{margin:.2rem 0}
+.pieza-texto{overflow-wrap:anywhere}
+/* Cada línea con su sangría como relleno: la continuación de una
+   hoja larga de la cascada cae alineada con su inicio. */
+.banco-texto-linea{display:block}
+.banco-codigo{background:var(--consola);color:var(--consola-texto);border-radius:var(--radio-control);
+  padding:.8rem;overflow:auto;max-height:340px;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+/* El codigo R se lee claro sobre oscuro en claro y en oscuro,
+   tambien cuando el cuadro es hijo directo de su ventana: sin
+   esto la capa translucida le ponia fondo de superficie y en
+   claro quedaba blanco sobre blanco. */
+textarea.banco-codigo,dialog.capa-formulario>textarea.banco-codigo{
+  background:var(--consola);color:var(--consola-texto);
+  border:1px solid var(--consola-borde);
+  caret-color:var(--consola-texto)}
+textarea.banco-codigo::selection{background:var(--chip-fondo);
+  color:var(--chip-texto)}
+textarea.banco-codigo,textarea.codigo-paso{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;
+  white-space:pre-wrap;overflow-wrap:anywhere;resize:vertical}
+.aviso-avanzado{background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);border-radius:var(--radio-control);padding:.6rem .8rem;margin:.5rem 0}
+.banco-familia{margin:.7rem 0 .3rem;font-size:.85rem;color:var(--titulo)}
+.banco-grafico{margin:.6rem 0;padding:.7rem;max-width:560px;background:var(--grafico-fondo);
+  border:1px solid var(--linea);border-radius:var(--radio);overflow-x:auto}
+.banco-grafico svg{width:100%;height:auto;display:block}
+.banco-grafico .nota-categorias{margin:.45rem 0 0;color:var(--tinta-suave);font-size:.88rem}
+/* Distintivo «En el dashboard» de la ficha: la tarjeta nace al
+   ejecutar con la pieza conectada a la Salida. */
+.banco-en-dashboard{display:inline-block;margin-left:.35rem;border-radius:999px;
+  padding:.08rem .55rem;font-size:.8rem;font-weight:700;
+  background:var(--chip-fondo);color:var(--chip-texto)}
+/* Salida a Dashboard sin hoja: al ejecutar, la confirmación es
+   un chip en la segunda fila de la cabecera, con las cuentas que
+   cuadran e «Ir a Dashboard»; los avisos van dentro del chip,
+   que solo crece si los hay. En móvil baja a una tercera fila
+   fina y se abrevia. */
+.banco-dashboard-resultado{display:inline-flex;flex-wrap:wrap;
+  align-items:center;gap:.35rem .6rem;flex:0 1 auto;min-width:0;
+  max-width:100%;box-sizing:border-box;margin:0;
+  border:1px solid var(--ok);background:var(--ok-fondo);
+  border-radius:999px;padding:.25rem .3rem .25rem .85rem;color:var(--tinta)}
+.banco-dashboard-resultado[hidden]{display:none}
+.banco-dashboard-resultado.con-fallos{border-color:var(--aviso-texto);
+  background:var(--aviso-fondo)}
+.banco-dashboard-mensaje{margin:0;font-weight:700;white-space:nowrap;
+  color:var(--titulo);font-size:.95rem}
+.banco-dashboard-avisos{flex:1 1 100%;margin:.15rem 0 .35rem;
+  padding-left:1.1rem;font-size:.9rem}
+.banco-dashboard-resultado .boton{min-height:48px;white-space:nowrap}
+.distintivo.estado-desactualizada,.distintivo.estado-sin_configurar{
+  background:var(--aviso-fondo);color:var(--aviso-texto)}
+.distintivo.estado-sin_origen{background:var(--error-fondo);color:var(--error);
+  border:1px solid var(--error)}
+.tarjeta-titulo-pieza{display:flex;gap:.5rem;flex-wrap:wrap;align-items:end;margin:.4rem 0}
+.tarjeta-titulo-pieza .campo{margin:0;flex:0 1 420px}
+.tarjeta-titulo-pieza input{width:100%}
+/* Modo enfoque del banco: densidad cómoda
+   y la paleta se recoge tras elegir pieza; R en espera en ámbar
+   (rojo solo si impide seguir). */
+.pastilla-etapa{display:inline-block;background:var(--azul-noche,var(--kaifer-header));
+  color:#fff;border-radius:999px;padding:.35rem .9rem;font-weight:700;margin:.2rem 0}
+.banco-zona.enfoque .banco-pieza-paleta{min-height:44px;padding:.75rem .85rem}
+.banco-zona.enfoque .banco-pieza{width:225px;min-height:104px;padding:.85rem 1.7rem .85rem 1rem}
+.banco-zona.enfoque .banco-panel{padding:0 1.05rem .35rem}
+.banco-zona.enfoque .banco-paleta{padding:1.05rem}
+.banco-pieza.estado-en_espera_r{border-color:var(--aviso-borde)}
+.banco-estado.estado-en_espera_r{background:var(--aviso-fondo);color:var(--aviso-texto);
+  border:1px solid var(--aviso-borde)}
+.banco-espera-r{display:block;margin-top:.5rem;background:var(--aviso-fondo);
+  color:var(--aviso-texto);border:1px solid var(--aviso-borde);
+  border-radius:var(--radio-control);padding:.55rem .7rem}
+.banco-espera-r p{margin:.1rem 0 .45rem}
+.banco-espera-r .fila-botones{margin-top:.35rem}
+.banco-cuentas-pieza{display:block;font-size:.85rem;font-weight:600;
+  color:var(--titulo);margin-top:.3rem}
+.banco-estado-explicado{font-size:.92rem;color:var(--tinta-suave)}
+.error-campo{display:block;color:var(--error);font-weight:600;margin-top:.3rem}
+.campo [aria-invalid="true"]{border-color:var(--error);outline:2px solid var(--error-fondo)}
+.exito-exportar{border:1px solid var(--ok);background:var(--ok-fondo);
+  color:var(--ok);border-radius:var(--radio);padding:.9rem 1rem;margin:.8rem 0}
+.exito-exportar p{margin:.15rem 0}
+.lista-pasos-banco{margin:.6rem 0;padding:1rem;border:1px solid var(--linea);
+  border-radius:var(--radio);background:var(--superficie)}
+.lista-pasos-banco ol{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+/* Banco de trabajo de R con la misma cabecera de dos filas
+   finas que Trabajo, con el ámbar marcando que aquí se calcula:
+   arriba disco, título, buscador, Ayuda y «▶ Ejecutar banco»;
+   debajo las familias reales con desplazamiento lateral,
+   Lienzo/Lista y el chip de confirmación. Sin bloque fijo de
+   cargar tabla: la tabla entra como pieza de su familia. Sin R
+   confirmado, gris total neutro, visible y medible (grayscale
+   con atenuación) e inerte. El ámbar sale de la paleta cerrada
+   en claro y en oscuro; el de Ejecutar es el vivo de la mesa,
+   con su texto oscuro en los dos temas. */
+#seccion-banco{--banco-ambar:var(--kaifer-accent);
+  --banco-ambar-suave:color-mix(in srgb,var(--kaifer-accent) 16%,var(--superficie));
+  --banco-ejecutar-fondo:#e8930c;--banco-ejecutar-texto:#2a1a02}
+:root[data-tema="oscuro"] #seccion-banco,
+:root[data-tema="automatico"][data-tema-efectivo="oscuro"] #seccion-banco{
+  --banco-ejecutar-fondo:#f5b04c}
+.banco-cabecera-r{border:1px solid var(--linea);border-radius:var(--radio);
+  background:linear-gradient(180deg,var(--banco-ambar-suave),var(--superficie) 135%);
+  padding:.45rem .6rem;margin:.15rem 0 .45rem}
+.fila-cabecera-r{display:flex;align-items:center;gap:.55rem;min-width:0}
+.fila-familias-r{border-top:1px dashed var(--linea);
+  margin-top:.45rem;padding-top:.45rem;flex-wrap:wrap}
+.disco-r{flex:0 0 auto;width:36px;height:36px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--banco-ejecutar-fondo);color:var(--banco-ejecutar-texto);
+  font-weight:800;font-size:1.05rem;
+  box-shadow:0 2px 8px -2px var(--banco-ejecutar-fondo)}
+.titulo-banco-r{flex:0 0 auto;min-width:0}
+.titulo-banco-r h2{margin:0;font-size:1.05rem;line-height:1.15;
+  color:var(--titulo);white-space:nowrap}
+.titulo-banco-r small{display:block;color:var(--tinta-suave);
+  font-size:.78rem;line-height:1.2;white-space:nowrap}
+.fila-buscar-r .banco-buscador{flex:1 1 260px;min-width:0;margin:0}
+.fila-buscar-r .ayuda-info{flex:0 0 auto;min-height:48px}
+#banco-ejecutar-todo{flex:0 0 auto;background:var(--banco-ejecutar-fondo);
+  color:var(--banco-ejecutar-texto);border:0;border-radius:999px;
+  padding:.6rem 1.25rem;min-height:48px;font-size:1rem;white-space:nowrap;
+  font-weight:800;box-shadow:0 8px 22px -8px var(--banco-ejecutar-fondo)}
+#banco-ejecutar-todo:hover{filter:brightness(1.06);
+  background:var(--banco-ejecutar-fondo)}
+#banco-ejecutar-todo:disabled{background:var(--desactivado-fondo);
+  color:var(--desactivado-texto);box-shadow:none;filter:none}
+#seccion-banco{padding-top:.45rem}
+/* Sin R (o comprobando) la tarjeta entera pierde el tinte: el
+   fondo entre buscador, familias y barra es gris neutro tambien
+   en oscuro, no teal de la superficie. La
+   explicacion ambar y «Instalar R» quedan en color encima. */
+#seccion-banco.sin-r-fondo{background:oklch(from var(--superficie) l 0 h);
+  border-color:oklch(from var(--linea) l 0 h)}
+.banco-buscador{display:flex;align-items:center;min-width:0}
+.banco-buscador .buscador-pasos{flex:1 1 auto;min-width:0}
+.banco-buscador input{width:100%;min-height:48px;box-sizing:border-box}
+.banco-sugerida{margin:.3rem 0;padding:.55rem .8rem;border-radius:var(--radio-control);
+  background:var(--chip-fondo);color:var(--titulo)}
+.banco-sugerida[hidden]{display:none}
+/* N tarjetas ordenadas por probabilidad: la mas probable
+   destacada a ancho completo y las demas visibles en
+   rejilla, apiladas en estrecho; tocar una la coloca o
+   lleva a su banco. Oficio en llano, pieza y que pasara. */
+.duda-intencion{margin:.4rem 0}
+.duda-intencion .duda-titulo{font-weight:750;color:var(--titulo);
+  margin:.2rem 0 .45rem;font-size:1.05rem}
+.tarjetas-intencion{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tarjeta-duda.destacada{grid-column:1/-1;border-color:var(--flujo);
+  background:var(--chip-fondo)}
+.tarjeta-duda .probabilidad{display:inline-block;border-radius:999px;
+  padding:.18rem .65rem;font-weight:800;font-size:.82rem;
+  margin:0 0 .5rem .45rem;background:var(--superficie);
+  color:var(--titulo);border:1px solid var(--linea)}
+.tarjeta-duda{text-align:left;font:inherit;color:var(--tinta);
+  background:var(--superficie);border:2px solid var(--linea);
+  border-radius:14px;padding:.85rem 1rem;cursor:pointer;
+  min-height:48px;width:100%;box-sizing:border-box}
+.tarjeta-duda:hover{border-color:var(--flujo)}
+.tarjeta-duda:focus-visible{outline:3px solid var(--foco);
+  outline-offset:2px}
+.tarjeta-duda .oficio{display:inline-block;border-radius:999px;
+  padding:.18rem .65rem;font-weight:800;font-size:.82rem;
+  margin-bottom:.5rem;background:var(--chip-fondo);
+  color:var(--chip-texto)}
+.tarjeta-duda.oficio-r .oficio{background:var(--aviso-fondo);
+  color:var(--aviso-texto)}
+.tarjeta-duda .pieza-duda{display:block;font-weight:750;
+  font-size:1.12rem;color:var(--titulo);margin-bottom:.3rem}
+.tarjeta-duda .que-pasara{display:block;color:var(--tinta-suave);
+  line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.tarjeta-duda .esto-quiero{display:block;margin-top:.6rem;
+  font-weight:800;color:var(--flujo)}
+@media (max-width:760px){.tarjetas-intencion{grid-template-columns:1fr}}
+.banco-grupos-piezas{display:flex;flex-wrap:nowrap;gap:.35rem;
+  flex:1 1 0;min-width:0;margin:0;overflow-x:auto;
+  padding-bottom:.15rem;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,#000 94%,transparent)}
+.banco-grupos-piezas .chip-grupo{flex:0 0 auto;white-space:nowrap}
+#seccion-banco .banco-grupos-piezas .chip-entrada{
+  border-color:var(--banco-ambar);background:var(--banco-ambar-suave);
+  color:var(--titulo);font-weight:800}
+#seccion-banco .banco-grupos-piezas .chip-salida{
+  border-color:var(--familia-salida-acento);
+  background:var(--familia-salida-fondo);color:var(--familia-salida);
+  font-weight:700}
+.segmentado-banco{flex:0 0 auto}
+.segmentado-banco button{min-width:92px;padding:.5rem .55rem}
+#seccion-banco .banco-barra{flex-wrap:wrap;padding-bottom:0;margin:.15rem 0}
+#seccion-banco .banco-barra>*{flex:0 1 auto;min-width:0}
+.descubrimiento-r.sin-r{display:grid;gap:.35rem 1rem;align-items:center;
+  grid-template-columns:minmax(0,1fr) 340px}
+.descubrimiento-r.sin-r[hidden]{display:none}
+.descubrimiento-r.sin-r #descubrimiento-r-estado{background:transparent;border:0;padding:0;margin:0}
+.descubrimiento-r .descubrimiento-r-accion{margin:0;display:flex;
+  flex-direction:row;flex-wrap:nowrap;align-items:center;
+  gap:.5rem;max-width:340px}
+.descubrimiento-r .descubrimiento-r-piezas{grid-column:1/-1;min-width:0}
+.descubrimiento-r .descubrimiento-r-accion .suave{min-width:0}
+.descubrimiento-r .descubrimiento-r-accion .boton{flex:0 0 auto;white-space:nowrap}
+#descubrimiento-r-estado{font-size:.95rem;line-height:1.4}
+.descubrimiento-r .descubrimiento-r-accion .suave{font-size:.92rem;line-height:1.3}
+.banco-grupos-piezas .chip-grupo{min-height:48px;height:auto}
+@media (min-width:761px){
+  /* Familias y barra envuelven sin corte a la derecha y sin
+     empujar la mesa fuera de la primera vista: chips y botones
+     algo mas juntos, objetivos de 48 intactos. */
+  #seccion-banco .banco-grupos-piezas{gap:.3rem}
+  #seccion-banco .banco-grupos-piezas .chip-grupo{
+    padding:0 .5rem;font-size:.85rem}
+  #seccion-banco .banco-barra{gap:.35rem}
+  #seccion-banco .banco-barra .boton{padding:.45rem .7rem;font-size:.9rem}
+  #seccion-banco .banco-barra .campo input{width:11rem;max-width:100%}
+  #seccion-banco .banco-barra{margin:.1rem 0}
+  #seccion-banco{padding-top:.2rem}}
+#seccion-banco .banco-grupos-piezas .chip-grupo:hover,
+#seccion-banco .banco-grupos-piezas .chip-grupo[aria-expanded="true"]{
+  background:var(--banco-ambar-suave);border-color:var(--banco-ambar)}
+.banco-salidas-entran{grid-column:1/-1;border:1px solid var(--banco-ambar);
+  border-radius:var(--radio-control);padding:.6rem .8rem;
+  margin:.35rem 0 .6rem;background:var(--superficie)}
+.banco-salidas-entran[hidden]{display:none}
+.banco-salidas-entran>p{margin:.1rem 0 .45rem}
+.banco-salida-entra{display:flex;gap:.8rem;align-items:center;
+  justify-content:space-between;min-height:48px;
+  padding:.45rem .6rem;border:1px solid var(--borde-control);
+  border-radius:var(--radio-control);margin:.4rem 0}
+.banco-salida-entra small{display:block;color:var(--tinta-suave)}
+.banco-salida-entra .boton{flex:0 0 auto;min-height:48px;white-space:nowrap}
+.banco-resultados-preguntas{margin:.35rem 0}
+.banco-resultados-preguntas[hidden]{display:none}
+.banco-pieza-fila{display:flex;gap:.35rem;align-items:stretch;margin:.45rem 0}
+/* Espejo de Trabajo: tarjeta centrada con banda tintada alta de
+   familia y, dentro de la banda, disco sólido centrado con icono
+   blanco por pieza y el nombre de la familia bajo el disco. Sin
+   exigir .banco-zona: en móvil la paleta sale de la zona (modo
+   lista) y la tarjeta debe verse igual de centrada que en PC; el
+   selector con .banco-zona se mantiene para ganar al modo enfoque. */
+.banco-pieza-fila .banco-pieza-paleta,
+.banco-zona .banco-pieza-fila .banco-pieza-paleta{flex:1 1 auto;
+  margin:0;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0;overflow:hidden}
+.banco-pieza-fila .banco-banda{align-self:stretch;width:100%;
+  box-sizing:border-box;margin-top:0;
+  padding:1.125rem .75rem .875rem;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  background:color-mix(in srgb,var(--familia) 16%,var(--superficie));
+  border-bottom:1.5px solid
+    color-mix(in srgb,var(--familia) 35%,var(--superficie))}
+.banco-pieza-fila .banco-familia-nombre{margin-top:0;
+  color:color-mix(in srgb,var(--familia) 72%,var(--titulo));
+  font-size:.72rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase}
+.banco-pieza-texto strong{display:block;color:var(--titulo)}
+.banco-pieza-texto span{display:block}
+.banco-pieza-fila .banco-disco{flex:0 0 auto;width:62px;height:62px;
+  border-radius:50%;background:var(--familia);color:#fff;
+  display:inline-flex;margin-top:0;
+  box-shadow:0 4px 12px
+    color-mix(in srgb,var(--familia) 45%,transparent);
+  align-items:center;justify-content:center}
+.banco-disco svg{width:34px;height:34px}
+.banco-pieza-texto{min-width:0;padding:.8rem .75rem .8rem;
+  text-align:center}
+.banco-info-pieza{align-self:center}
+@media (max-width:760px){
+  .banco-pieza-fila .banco-disco{width:52px;height:52px}
+  .banco-disco svg{width:28px;height:28px}
+}
+.banco-info-pieza{min-width:48px;min-height:48px;flex:0 0 auto}
+.descubrimiento-r.sin-r{border:1px solid var(--aviso-borde);
+  border-left:6px solid var(--aviso);background:var(--aviso-fondo);
+  color:var(--aviso-texto);border-radius:var(--radio);padding:.35rem .9rem;margin:.2rem 0}
+.descubrimiento-r.sin-r[hidden]{display:none}
+/* Aterrizaje de «Instalar R»: titulo bajo la cabecera fija, no
+   tapado por ella, y tarjeta compacta para que titulo, CRAN,
+   pasos y «Comprobar R» entren en la vista. */
+#tarjeta-r-ayuda{scroll-margin-top:9.5rem;padding:1rem 1.1rem}
+#tarjeta-r-ayuda h2{margin:.1rem 0 .4rem}
+#tarjeta-r-ayuda p{margin:.35rem 0}
+#tarjeta-r-ayuda .guia-r h3{margin:.5rem 0 .3rem}
+#tarjeta-r-ayuda .pasos-guia-r{gap:.4rem;margin:.35rem 0}
+#tarjeta-r-ayuda .pasos-guia-r li{padding:.45rem .7rem}
+#tarjeta-r-ayuda .pasos-guia-r .enlace-boton{min-height:0!important;min-width:0!important;padding:.05rem .2rem}
+#tarjeta-r-ayuda .pasos-guia-r label{display:grid;
+  grid-template-columns:24px minmax(0,1fr);gap:.5rem;align-items:start}
+#tarjeta-r-ayuda .fila-botones{flex-wrap:nowrap;align-items:stretch}
+#tarjeta-r-ayuda .fila-botones .boton{padding:.45rem .65rem}
+#comprobar-r{flex:0 0 auto;white-space:nowrap}
+.descubrimiento-r .descubrimiento-r-estado{color:inherit;background:transparent;
+  border:0;padding:0;margin:.2rem 0}
+#banco-gris-envoltura.sin-r-gris{filter:grayscale(1);background:var(--superficie)}
+/* Gris total VISIBLE, no solo desaturado: la
+   paleta del banco es pálida y con grayscale solo se veía en color
+   igual que con R. La envoltura inerte se atenúa de verdad, con la
+   cabecera de dos filas dentro; en color quedan solo la
+   explicación ámbar con «Instalar R» y, fuera del banco,
+   pestañas, Exportar y Ver datos. */
+#banco-gris-envoltura.sin-r-gris{opacity:.55}
+#seccion-banco.sin-r-fondo #mensaje-banco{filter:grayscale(1);opacity:.55}
+@media (max-width:760px){
+  .descubrimiento-r.sin-r{grid-template-columns:1fr}
+  /* Móvil (muestra A): disco, buscador y Ejecutar en la primera
+     fila; el título cede y Ayuda se oculta para que el buscador
+     se lea. Familias con desplazamiento lateral y Lienzo/Lista
+     mini en la segunda, para que la primera familia («Entrada
+     de la mesa») se lea entera; la confirmación baja a una
+     tercera fila fina abreviada. */
+  .titulo-banco-r{display:none}
+  .fila-buscar-r{gap:.35rem}
+  .disco-r{width:32px;height:32px}
+  .fila-buscar-r .banco-buscador{flex:1 1 auto;min-width:0}
+  /* Hueco de la x nativa justo, sin comerse la pregunta:
+     «¿Qué quieres» se lee entero en el teléfono. */
+  #seccion-banco .fila-buscar-r .banco-buscador input{
+    padding:0 1.5rem 0 .7rem}
+  .fila-buscar-r .ayuda-info{display:none}
+  #banco-ejecutar-todo{padding:.6rem .75rem}
+  #banco-ejecutar-todo .texto-banco-largo{display:none}
+  /* Mini como el de Trabajo en el teléfono: ancho fijo corto,
+     sin crecer a costa de las familias. Con el id gana a la
+     regla general del segmentado en estrecho, que lo estira. */
+  #seccion-banco .segmentado-banco{flex:0 0 6.85rem;min-width:0;
+    padding:.2rem}
+  #seccion-banco .segmentado-banco button{flex:1 1 0;min-width:0;
+    padding:.5rem 0;font-size:.72rem;letter-spacing:-.02em;
+    white-space:nowrap}
+  .banco-dashboard-resultado{order:3;flex:1 1 100%;
+    justify-content:space-between;border-radius:var(--radio)}
+  .banco-dashboard-mensaje{white-space:normal}
+  .banco-dashboard-resultado .en-dashboard{display:none}}
+
+@media (max-width:680px){
+  .banco-envoltura{height:min(560px,70vh)}
+  .banco-paleta{width:100%;box-sizing:border-box}
+  .banco-barra .campo,.banco-barra input{max-width:100%;box-sizing:border-box}
+  .banco-barra .buscador-pasos{flex:1 1 100%;min-width:0}}
+.mensaje{display:none;border-radius:var(--radio-control);padding:.55rem .8rem;margin:.6rem 0;font-weight:600}
+#barra-r{display:block;width:min(100%,34rem);height:1rem;margin:.35rem 0 .6rem}
+#barra-r[hidden]{display:none}
+.mensaje.exito{display:block;background:var(--ok-fondo);color:var(--ok)}
+.mensaje.fallo{display:block;background:var(--error-fondo);color:var(--error)}
+.mensaje.aviso-msg{display:block;background:var(--aviso-fondo);color:var(--aviso)}
+.mensaje .boton{margin-left:.65rem;vertical-align:middle}
+.mensaje .mensaje-titular{display:block;font-weight:700}
+.mensaje .mensaje-cuerpo{display:block;margin-top:.15rem;font-weight:500}
+.campo{margin:.55rem 0}
+.campo label{display:block;font-weight:600;margin-bottom:.25rem}
+.campo .ayuda{color:var(--tinta-suave);font-size:.88rem;margin-top:.2rem}
+.chip{overflow-wrap:anywhere;display:inline-block;background:var(--chip-fondo);color:var(--chip-texto);border-radius:999px;
+  padding:.12rem .6rem;margin:.12rem .2rem .12rem 0;font-size:.86rem;font-weight:600}
+.chip .tipo{font-weight:400;color:var(--tinta-suave)}
+.etiqueta{display:inline-block;border-radius:6px;padding:.08rem .5rem;font-size:.8rem;
+  font-weight:600;background:var(--chip-fondo);color:var(--chip-texto);text-transform:uppercase}
+.aviso-caja{overflow-wrap:anywhere;background:var(--aviso-fondo);border:1px solid var(--aviso-borde);color:var(--aviso-texto);
+  border-radius:var(--radio-control);padding:.6rem .8rem;margin:.6rem 0}
+/* Salida: aviso que informa, sin abrumar. Tono
+   neutro y letra pequeña; el amarillo queda para lo que espera o
+   frena (p. ej. «En espera: falta R») y el rojo para lo que impide. */
+.aviso-salida{overflow-wrap:anywhere;display:flex;gap:.5rem;align-items:flex-start;
+  background:var(--chip-fondo);border:1px solid var(--linea);
+  border-left:4px solid var(--flujo);color:var(--tinta);
+  border-radius:var(--radio-control);padding:.35rem .6rem;margin:.3rem 0;
+  font-size:.88rem;line-height:1.3}
+.aviso-salida .icono-info{flex:0 0 auto;color:var(--chip-texto);font-weight:700}
+.boton-ver-datos{min-height:48px;padding:.35rem .9rem;font-size:.95rem}
+/* Pestanas de salida pegadas al banco. Cabecera de la
+   etapa minima para que pestanas + detalle no desplacen el banco;
+   la activa se distingue por forma (mas alta, borde primario,
+   pegada a su detalle) y por palabra («activa»), nunca solo color.
+   Objetivos de 48, foco ambar del marco, rojo solo en error.*/
+#etapa-salida .pastilla-etapa{margin:.1rem .6rem .1rem 0;vertical-align:middle}
+#etapa-salida .titulo-con-ayuda{display:inline-flex;vertical-align:middle}
+#etapa-salida h1{font-size:1.4rem;margin:.1rem 0}
+#etapa-salida>.suave{margin:.15rem 0 .4rem}
+.salidas{margin:.35rem 0 0}
+.salidas-cabecera{display:flex;flex-wrap:wrap;gap:.3rem .8rem;
+  align-items:baseline;margin:.2rem 0 .35rem}
+.salidas-cabecera h2{font-size:1.05rem;margin:0;color:var(--titulo)}
+.salidas-cabecera .suave{font-size:.92rem}
+.pestanas-salida-envoltura{display:flex;align-items:stretch;gap:.35rem}
+.salidas .pestanas-salida{display:flex;flex-wrap:nowrap;gap:.45rem;
+  align-items:flex-end;flex:1 1 auto;min-width:0;overflow-x:auto;
+  overflow-y:hidden;padding:.15rem .1rem 0;scrollbar-width:thin;
+  scroll-behavior:smooth}
+.flecha-pestanas{flex:0 0 auto;align-self:center;width:48px;height:48px;
+  border-radius:999px;border:1px solid var(--borde-control);
+  background:var(--superficie);color:var(--tinta);font-size:1.35rem;
+  line-height:1;cursor:pointer}
+.flecha-pestanas[hidden]{display:none}
+.flecha-pestanas:disabled{opacity:.45;cursor:default}
+.pestana-salida{flex:0 0 auto;display:flex;align-items:center;gap:.55rem;
+  min-width:230px;max-width:min(560px,100%);min-height:64px;box-sizing:border-box;
+  padding:.45rem .6rem .45rem .8rem;background:var(--chip-fondo);
+  border:1px solid var(--linea);border-bottom:0;
+  border-radius:14px 14px 0 0}
+.pestana-salida.activa{min-height:72px;background:var(--superficie);
+  border:2px solid var(--flujo);border-bottom:0;
+  box-shadow:0 -4px 14px -10px var(--sombra)}
+.pestana-salida.seleccionada-panel{outline:2px solid var(--flujo);
+  outline-offset:-2px}
+.pestana-salida-boton{flex:1 1 auto;min-width:0;min-height:48px;
+  display:grid;gap:.05rem;align-content:center;text-align:left;
+  background:none;border:0;padding:.2rem .1rem;cursor:pointer;
+  color:var(--tinta);font:inherit}
+.pestana-salida-nombre{font-weight:700;color:var(--titulo);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pestana-salida-estado{font-size:.88rem;font-weight:600;white-space:nowrap}
+.pestana-salida-estado.estado-actual{color:var(--ok)}
+.pestana-salida-estado.estado-cambios_sin_ejecutar,
+.pestana-salida-estado.estado-parcial,
+.pestana-salida-estado.estado-ejecutando{color:var(--aviso-texto)}
+.pestana-salida-estado.estado-error{color:var(--error)}
+.pestana-salida-estado.estado-sin_ejecutar{color:var(--tinta-suave)}
+.pestana-salida .boton-exportar-pestana{flex:0 0 auto;min-height:48px;
+  padding:.4rem .85rem}
+.progreso-pestanas{height:6px;border-radius:999px;background:var(--pista);
+  margin:.3rem .1rem 0;overflow:hidden}
+.progreso-pestanas[hidden]{display:none}
+.progreso-pestanas-relleno{height:100%;background:var(--flujo);
+  border-radius:999px;transition:width .15s ease,margin-left .15s ease}
+.detalle-salida-activa{display:flex;flex-wrap:wrap;gap:.45rem 1rem;
+  align-items:center;justify-content:space-between;min-height:56px;
+  box-sizing:border-box;background:var(--superficie);
+  border:2px solid var(--flujo);border-radius:0 14px 14px 14px;
+  padding:.35rem .8rem}
+.detalle-salida-cuentas{margin:0;font-weight:600;color:var(--titulo);
+  overflow-wrap:anywhere}
+.detalle-salida-botones{display:flex;flex-wrap:wrap;gap:.5rem;
+  align-items:center;margin-left:auto}
+.detalle-salida-botones .boton{min-height:48px}
+.detalle-salida-extras{margin:.15rem 0 0}
+.detalle-salida-extras:empty{display:none}
+.detalle-salida-extras details{margin:.25rem 0}
+.hueco-sin-salidas{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;
+  align-items:center;justify-content:space-between}
+.hueco-sin-salidas p{margin:.2rem 0;max-width:62ch}
+.hueco-sin-salidas .boton{min-height:48px}
+/* Ventana flotante Exportar sobre el banco, sin salir de Salida. */
+#dialogo-exportar-archivo{width:min(760px,94vw);max-height:92dvh;
+  overflow:auto;box-sizing:border-box}
+#dialogo-exportar-archivo h3{margin:.9rem 0 .2rem;font-size:1rem;
+  color:var(--titulo)}
+#dialogo-exportar-archivo .rejilla-formatos{margin:.45rem 0;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+#dialogo-exportar-archivo #descargas-salida{
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+#dialogo-exportar-archivo .rejilla-formatos .boton{min-height:60px;
+  background:var(--superficie);color:var(--tinta);
+  border:1px solid var(--linea);border-radius:14px;padding:.55rem .8rem}
+#dialogo-exportar-archivo .rejilla-formatos .boton:hover{
+  border-color:var(--flujo);color:var(--flujo-oscuro)}
+#dialogo-exportar-archivo .rejilla-formatos .boton{flex-wrap:wrap}
+.anterior-formato{flex:1 1 100%;font-size:.85rem;font-weight:700;
+  color:var(--aviso-texto)}
+#dialogo-exportar-archivo .rejilla-formatos .boton:disabled{
+  background:var(--desactivado-fondo);color:var(--desactivado-texto);
+  border-color:var(--linea)}
+.formato-texto{display:grid;gap:.05rem;min-width:0}
+.formato-texto small{font-weight:400;font-size:.85rem;opacity:.85}
+.entregas-exportar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.45rem 0}
+.entregas-exportar .boton{min-height:48px}
+/* El error al exportar se
+   resume arriba de la ventana, la ventana se desplaza hasta el y
+   el foco va a el con su anillo ambar; nunca queda bajo el pliegue
+   ni convive con el exito anterior. Igual en foto y base de datos. */
+#resumen-error-exportar{margin:.6rem 0}
+#dialogo-exportar-archivo .mensaje:focus,
+#dialogo-exportar-foto .mensaje:focus,
+#dialogo-exportar-bd .mensaje:focus{
+  outline:3px solid var(--foco);outline-offset:2px}
+@media (max-width:760px){
+  /* Nombre entero y legible: las pestañas
+     se envuelven a la vista, cada una con su nombre completo
+     envolviendo (nunca cortado a «Vent…» ni fuera de pantalla)
+     y su Exportar entero debajo. */
+  .salidas .pestanas-salida{flex-wrap:wrap;overflow-x:visible}
+  .pestana-salida{flex:1 1 150px;min-width:0;max-width:none;
+    flex-direction:column;align-items:stretch;
+    gap:.3rem;padding:.4rem .45rem .4rem .6rem}
+  .pestana-salida .boton-exportar-pestana{width:100%}
+  .pestana-salida-nombre{font-size:.95rem;white-space:normal;
+    overflow:visible;text-overflow:clip;overflow-wrap:anywhere;
+    line-height:1.2}
+  .pestana-salida-estado{white-space:normal;line-height:1.15;
+    font-size:.82rem}
+  .pestana-salida .boton-exportar-pestana{padding:.35rem .5rem;
+    font-size:.88rem}
+  .detalle-salida-activa{border-radius:0 12px 12px 12px}
+  .detalle-salida-botones{margin-left:0;width:100%}
+  .detalle-salida-botones .boton{flex:1 1 auto}
+  #dialogo-exportar-archivo{width:96vw;padding:1rem .85rem}
+  #dialogo-exportar-archivo .rejilla-formatos{
+    grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+.detalle-columnas-salida{margin:.35rem 0;font-size:.9rem}
+.detalle-columnas-salida summary{min-height:44px;display:flex;align-items:center}
+.error-caja{background:var(--error-fondo);border:1px solid var(--error-borde);color:var(--error);
+  border-radius:var(--radio-control);padding:.6rem .8rem;margin:.6rem 0}
+table.datos{border-collapse:collapse;width:100%;font-size:.92rem}
+table.datos th{background:var(--consola);color:var(--consola-texto);text-align:left;padding:.65rem .75rem;height:40px;font-weight:600;
+  position:sticky;top:0}
+table.datos th .suave{color:var(--consola-suave);font-weight:400}
+table.datos td{border-bottom:1px solid var(--linea);padding:var(--relleno-celda);height:40px;vertical-align:top;overflow-wrap:anywhere;max-width:340px}
+table.datos th{overflow-wrap:anywhere;max-width:340px}
+table.datos tr:nth-child(even) td{background:var(--fila-alt)}
+table.datos td.mala{background:var(--error-fondo)!important;color:var(--error);font-weight:600}
+.tabla-envoltura{overflow:auto;border:1px solid var(--linea);border-radius:var(--radio);max-height:480px;background:var(--superficie)}
+details{margin:.6rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px}
+details.errores summary{color:var(--error)}
+.cerrada{opacity:.75}
+.cerrada .pronto{color:var(--tinta-suave);font-style:italic}
+ul.limpia{list-style:none;padding:0;margin:.4rem 0}
+ul.limpia li{padding:.5rem 0;min-height:44px;border-bottom:1px solid var(--linea)}
+ul.limpia li:last-child{border-bottom:0}
+
+
+/* Proyectos */
+.franja-crear{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+.franja-crear .campo{margin:0;flex:1 1 220px}
+.franja-crear .campo.descripcion{flex:2 1 280px}
+.franja-crear input{width:100%}
+.barra-lista{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1rem 0 .4rem}
+.barra-lista .campo{margin:0}
+.barra-lista .buscador{flex:1 1 260px}
+.barra-lista input[type=search]{width:100%}
+.rejilla-proyectos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:1rem;margin:.6rem 0}
+.rejilla-proyectos.en-lista{grid-template-columns:1fr}
+.tarjeta-proyecto{margin:0;position:relative;display:flex;flex-direction:column;gap:.35rem}
+.tarjeta-proyecto.activa{border:2px solid var(--flujo)}
+.tarjeta-proyecto h2{margin:0;padding-right:2.6rem;overflow-wrap:anywhere}
+.tarjeta-proyecto .resumen{font-weight:600}
+.tarjeta-proyecto .fila-botones{margin-top:auto;padding-top:.6rem}
+.distintivo{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.82rem;
+  font-weight:700;background:var(--chip-fondo);color:var(--chip-texto)}
+.distintivo.avisos{background:color-mix(in srgb,var(--kaifer-accent) 18%,var(--kaifer-surface));color:var(--kaifer-warning);border:1px solid var(--kaifer-accent)}
+.distintivo.archivado{background:var(--desactivado-fondo);color:var(--desactivado-texto)}
+.menu-proyecto{position:absolute;top:.7rem;right:.7rem}
+.boton-menu{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--borde-control);
+  background:var(--superficie);color:var(--tinta);font-size:1.15rem;line-height:1}
+.menu-desplegable{position:absolute;right:0;top:calc(100% + .3rem);z-index:30;min-width:230px;
+  background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio-control);
+  box-shadow:0 12px 32px -12px var(--sombra);padding:.35rem}
+.menu-desplegable button{display:block;width:100%;text-align:left;background:none;border:0;
+  padding:.55rem .7rem;border-radius:8px;color:var(--tinta)}
+.menu-desplegable button:hover,.menu-desplegable button:focus-visible{background:var(--chip-fondo)}
+.menu-desplegable button.peligro-texto{color:var(--error)}
+.menu-desplegable button.quitar-fuente-texto{color:var(--aviso-texto)}
+.puertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem;margin:.8rem 0}
+.puerta{margin:0}
+/* Entrada: promesa, 3 caminos directos y tu trabajo del mes.
+   Todo con los tokens del sistema visual (claro y oscuro). */
+.pastilla-etapa{display:inline-block;margin:0 0 .4rem;padding:.25rem .8rem;
+  border-radius:999px;background:var(--azul-noche);color:#fff;
+  font-weight:700;font-size:.9rem}
+.promesa-entrada{font-size:1.12rem;line-height:1.45;color:var(--titulo);
+  max-width:46rem;margin:.2rem 0 .3rem}
+.confianza-entrada{font-weight:600;color:var(--tinta-suave);margin:.1rem 0 .6rem}
+.subtitulo-caminos{color:var(--tinta-suave);max-width:46rem;margin:.2rem 0 .8rem}
+.caminos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:1rem;margin:.6rem 0}
+.camino{margin:0;display:flex;flex-direction:column;gap:.45rem}
+.camino h2{margin:0}
+.camino p{margin:0}
+.camino .obtienes{color:var(--tinta-suave)}
+.camino .plantilla-camino{font-size:.9rem;color:var(--tinta-suave)}
+.camino .fila-botones{margin-top:auto;padding-top:.5rem}
+.ver-plantillas{margin:.2rem 0 1rem}
+.enlace-boton{background:none;border:0;padding:.6rem .2rem;min-height:44px;
+  color:var(--flujo-oscuro);font:inherit;font-weight:600;
+  text-decoration:underline;cursor:pointer}
+.zona-soltar-entrada{border:2px dashed var(--flujo);margin:.6rem 0}
+.zona-soltar-entrada.activa{border-style:solid;border-color:var(--flujo-oscuro);
+  background:var(--chip-fondo)}
+.zona-soltar-entrada h2{margin-top:0}
+.titulo-trabajo-mes{margin:1.6rem 0 .2rem}
+/* Con al menos un proyecto, tus proyectos van arriba del
+   todo y empezar algo nuevo (caminos, plantillas, crear) debajo,
+   separado por una línea. Sin proyectos, la entrada queda tal cual. */
+#etapa-proyectos.con-proyectos .titulo-trabajo-mes{margin-top:.2rem}
+#etapa-proyectos.con-proyectos #bloque-empezar-nuevo{margin-top:2rem;
+  padding-top:1.2rem;border-top:2px solid var(--linea)}
+.camino h3{margin:0}
+.zona-soltar-entrada h3{margin-top:0}
+.puerta h3{margin-top:.2rem}
+.subtitulo-trabajo-mes{max-width:46rem;margin:.1rem 0 .4rem}
+.distintivo.ejemplo{background:var(--aviso-fondo);color:var(--aviso-texto)}
+.falta-archivo{font-weight:600}

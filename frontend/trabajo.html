@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="trabajo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <section class="etapa" id="etapa-trabajo">
+    <div class="saltos" role="group" aria-label="Saltos de teclado"><button type="button" id="salto-mesa">Saltar a la mesa</button><button type="button" id="salto-ejecutar">Saltar a Ejecutar</button></div>
+    <div class="titulo-con-ayuda"><h1>3 · Trabajo con los datos</h1><button type="button" class="ayuda-info" data-ayuda-titulo="Trabajo con los datos" data-ayuda-texto="Busca un paso por la tarea o por su nombre y añádelo a la mesa. Conecta los pasos con el asa de flecha. Clic selecciona; otro clic abre la edición. «▶ Ejecutar» hace el flujo entero. El panel de abajo enseña los datos del paso elegido. La muestra es para preparar; el resultado sale al ejecutar." aria-label="Ayuda: Trabajo con los datos">ⓘ Ayuda</button></div>
+    <p class="suave" id="resumen-lienzo"></p>
+    <div class="mensaje" id="mensaje-lienzo" role="status" tabindex="-1"></div>
+    <div class="banda-migracion" id="banda-migracion" hidden>
+      <div class="textos-migracion" id="banda-migracion-textos"></div>
+      <button type="button" class="boton secundario"
+        id="banda-migracion-cerrar">Cerrar aviso</button>
+    </div>
+    <!--Cabecera de Trabajo en dos filas finas: arriba buscar,
+         Muestra y Ejecutar; debajo familias, Lienzo/Lista, el
+         registro plegado en su chip y el historial de gestos.
+         El lienzo empieza justo debajo y se queda con casi
+         toda la altura.-->
+    <div class="cinta-pasos" id="cinta-pasos">
+      <div class="fila-cabecera fila-buscar">
+        <div class="buscador-pasos">
+          <label class="solo-lectores" for="buscador-acciones">Buscar un paso por tarea o por nombre</label>
+          <input type="search" id="buscador-acciones" autocomplete="off"
+            placeholder="Busca por tarea o nombre…  Ctrl+K" role="combobox"
+            aria-expanded="false" aria-controls="panel-pasos"
+            aria-describedby="ayuda-buscador-pasos">
+          <span class="solo-lectores" id="ayuda-buscador-pasos">Escribe la tarea
+            o el nombre de la pieza. Con las flechas eliges un paso y con
+            Enter lo añades al lienzo.</span>
+        </div>
+        <div class="selector-muestra">
+          <label for="selector-tamano-muestra">Muestra</label>
+          <select id="selector-tamano-muestra"
+            aria-label="Tamaño de la muestra para preparar: primeras filas de cada fuente">
+            <option value="100">primeras 100 filas</option>
+            <option value="500">primeras 500 filas</option>
+            <option value="1000" selected>primeras 1.000 filas</option>
+            <option value="5000">primeras 5.000 filas</option>
+            <option value="10000">primeras 10.000 filas</option>
+          </select>
+        </div>
+        <div class="pastilla-ejecutar" id="pastilla-ejecutar" role="region"
+          aria-label="Ejecutar y estado de la última ejecución">
+          <p class="estado-pastilla info" id="estado-pastilla" role="status" data-corto="○ Sin ejecutar">○ Sin ejecutar todavía</p>
+          <span class="progreso-ejecucion" id="progreso-ejecucion" hidden>
+            <progress id="barra-progreso-ejecucion" max="1" value="0"
+              aria-label="Progreso de la ejecución"></progress>
+            <span id="texto-progreso-ejecucion"></span>
+          </span>
+          <button type="button" class="boton secundario" id="boton-detener"
+            hidden>■ Detener</button>
+          <button type="button" class="boton ejecutar" id="boton-ejecutar"
+            aria-describedby="estado-pastilla">▶ Ejecutar<span
+            class="texto-ejecutar-largo"> transformación</span> <span class="atajo-en-boton">(Ctrl+Alt+E)</span></button>
+        </div>
+      </div>
+      <div class="fila-cabecera fila-familias">
+        <div class="grupos-pasos" id="grupos-pasos" role="group"
+          aria-label="Grupos de pasos"></div>
+        <button type="button" class="boton verde boton-salida" draggable="true"
+          id="boton-anadir-salida"
+          title="Pulsa para añadirla al lienzo, o arrástrala hasta donde quieras">＋ Salida</button>
+        <span class="segmentado-vista" role="group"
+          aria-label="Vista de Trabajo: lienzo o lista, la misma construcción">
+          <button type="button" id="boton-vista-lienzo" aria-pressed="true"
+            aria-controls="lienzo-zona-trabajo lista-pasos-trabajo">▦ Lienzo</button>
+          <button type="button" id="boton-ver-lista" aria-pressed="false"
+            aria-controls="lista-pasos-trabajo lienzo-zona-trabajo">☰ Lista</button>
+        </span>
+        <button type="button" class="boton secundario boton-anadir-movil"
+          id="boton-anadir-paso-movil" aria-label="Añadir un paso">+ Añadir</button>
+        <details class="registro-ejecucion" id="registro-ejecucion"
+          data-estado="sin-registro">
+          <summary aria-label="Registro de la última ejecución, paso a paso"
+            title="Sin ejecutar todavía"><span
+            class="resumen-ejecucion" id="resumen-ejecucion" role="status" data-corto-movil="Registro">Sin ejecutar todavía</span><span class="registro-etiqueta" aria-hidden="true">▾</span></summary>
+          <ol id="lista-registro-ejecucion"><li>Todavía no hay registro:
+            ejecuta la transformación y aquí verás el paso a paso.</li></ol>
+        </details>
+        <span class="acciones-historial" role="group"
+          aria-label="Deshacer, rehacer e historial de gestos">
+          <button type="button" class="boton secundario" id="boton-deshacer" disabled
+            aria-label="Deshacer" title="Deshacer (Ctrl+Z)">↩</button>
+          <button type="button" class="boton secundario" id="boton-rehacer" disabled
+            aria-label="Rehacer" title="Rehacer (Ctrl+Mayús+Z o Ctrl+Y)">↪</button>
+          <button type="button" class="boton secundario" id="boton-historial-gestos" aria-label="Historial"
+            title="Historial de gestos" aria-haspopup="dialog">Historial</button>
+        </span>
+      </div>
+    </div>
+    <div class="panel-pasos-envoltura">
+      <div class="panel-pasos" id="panel-pasos" hidden></div>
+    </div>
+    <p class="solo-lectores" id="anuncio-pasos" role="status"></p>
+    <div class="barra-anade-paso" id="barra-anade-paso" hidden>
+      <div><strong>Añade un paso</strong>
+        <span>Elige qué quieres hacer con tus datos para seguir.</span></div>
+      <button type="button" class="boton" id="boton-ver-pasos">Ver pasos</button>
+    </div>
+    <div class="lienzo-zona" id="lienzo-zona-trabajo">
+      <div>
+        <div class="barra-conexion" id="barra-conexion">
+          <span id="texto-conexion"></span>
+          <button type="button" class="boton peligro" id="boton-quitar-conexion">
+            Quitar esta conexión</button>
+        </div>
+        <div class="barra-seleccion" id="barra-seleccion" hidden>
+          <span class="texto-seleccion" id="texto-seleccion" role="status"></span>
+          <button type="button" class="boton peligro" id="boton-eliminar-seleccion">
+            Eliminar seleccionados</button>
+          <button type="button" class="boton secundario" id="boton-quitar-seleccion">
+            Quitar la selección</button>
+        </div>
+        <div class="barra-caja" id="barra-caja" hidden>
+          <span class="texto-barra-caja" id="texto-barra-caja"></span>
+          <button type="button" class="boton secundario" id="boton-configurar-caja">
+            Configurar la caja</button>
+          <button type="button" class="boton" id="boton-volver-caja">
+            ← Volver al lienzo</button>
+        </div>
+        <div class="lienzo-marco">
+          <div class="lienzo-envoltura" id="lienzo-envoltura" tabindex="0" role="region" aria-label="Lienzo del flujo: arrastra el vacío para moverte, Ctrl más arrastrar en el vacío selecciona varios nodos con un marco, o desplázate con las flechas">
+            <div class="tarjeta" id="lienzo-vacio" hidden style="margin:1rem;max-width:640px">
+              <p><strong>El lienzo está vacío.</strong> Trae tu primera fuente en
+                «2 · Llegada» y añade pasos desde los grupos de arriba.</p>
+            </div>
+            <div class="lienzo" id="lienzo">
+              <svg class="conexiones" id="svg-conexiones" aria-hidden="true"></svg>
+            </div>
+          </div>
+          <div class="controles-zoom-lienzo" role="group"
+            aria-label="Zoom del lienzo">
+            <button type="button" class="boton secundario" id="lienzo-zoom-menos"
+              aria-label="Alejar el lienzo">− Alejar</button>
+            <span class="nivel-zoom" id="lienzo-zoom-nivel"
+              aria-label="Nivel de zoom del lienzo">100 %</span>
+            <button type="button" class="boton secundario" id="lienzo-zoom-mas"
+              aria-label="Acercar el lienzo">+ Acercar</button>
+            <button type="button" class="boton secundario" id="lienzo-encajar"
+              title="Encaja todos los nodos en la vista">Encajar</button>
+          </div>
+          <button type="button" class="boton secundario boton-volver-centro"
+            id="boton-volver-centro"
+            title="Encuadra todos los nodos del lienzo">Volver al centro</button>
+        </div>
+      </div>
+    </div>
+    <div class="aviso-repetir-sede" id="aviso-repetir-sede" role="status" hidden></div>
+    <div class="cuentas-lienzo" id="cuentas-lienzo" role="status" hidden></div>
+    <section class="lista-pasos-trabajo" id="lista-pasos-trabajo" hidden
+      aria-labelledby="titulo-lista-pasos">
+      <div class="cabecera-lista-trabajo">
+        <h2 id="titulo-lista-pasos">Tu construcción, en orden de flujo</h2>
+        <p class="cuentas-equivalencia" id="cuentas-equivalencia-lista"></p>
+      </div>
+      <p class="suave">La misma construcción que en el lienzo. Toca una
+        tarjeta para ver y trabajar su conexión.</p>
+      <div class="aviso-ciclo-lista" id="aviso-ciclo-lista" role="alert" hidden></div>
+      <p class="solo-lector" id="anuncio-lista-pasos" role="status"></p>
+      <div class="rejilla-lista-detalle">
+        <ol id="filas-lista-pasos"></ol>
+        <aside class="detalle-conexion" id="detalle-conexion-lista"
+          aria-labelledby="titulo-detalle-conexion"></aside>
+      </div>
+      <button type="button" class="boton secundario boton-anadir-movil boton-anadir-final"
+        id="boton-anadir-paso-final">+ Añadir un paso</button>
+      <p class="suave" id="lista-pasos-vacia" hidden>Todavía no hay piezas.
+        Trae un archivo en «2 · Llegada de datos» y añade pasos desde los
+        grupos de arriba.</p>
+    </section>
+  </section>
+
+  <!-- 4 · Salida -->
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

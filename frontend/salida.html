@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="salida">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <section class="etapa" id="etapa-salida">
+    <p class="pastilla-etapa">4 · Salida e informes</p>
+    <div class="titulo-con-ayuda"><h1>Tus resultados limpios</h1><button type="button" class="ayuda-info" data-ayuda-titulo="Salida e informes" data-ayuda-texto="Aquí están tus tablas limpias, en pestañas con su estado. Cada una tiene su Exportar: elige el formato y se descarga con la fecha en el nombre. Debajo está el banco de R para hacer preguntas a esas tablas. Conecta a la pieza Salida a Dashboard lo que quieras ver en el Dashboard y pulsa «▶ Ejecutar banco»: al terminar ya está allí." aria-label="Ayuda: Salida e informes">ⓘ Ayuda</button></div>
+    <p class="suave">Guárdalos donde quieras o construye informes,
+      gráficos y resultados justo debajo.</p>
+    <div class="mensaje" id="mensaje-salida" role="status" tabindex="-1"></div>
+    <div class="exito-exportar" id="exito-exportar" hidden role="status">
+      <p><strong id="exito-exportar-que"></strong></p>
+      <div class="fila-botones">
+        <button type="button" class="boton" id="exito-dejar-listo">Dejarlo listo para el mes que viene</button>
+        <button type="button" class="boton secundario" id="exito-repetir">↻ Repetir con archivo nuevo</button>
+        <button type="button" class="boton secundario" id="exito-cerrar">Cerrar</button>
+      </div>
+      <p class="suave" id="exito-exportar-nota"></p>
+    </div>
+    <div id="lista-salidas"></div>
+    <!-- Banco de trabajo de R con la misma cabecera de dos filas
+         finas que Trabajo: arriba disco, título, buscador, Ayuda y
+         «▶ Ejecutar banco»; debajo las familias con desplazamiento
+         lateral, Lienzo/Lista y la confirmación de resultados.
+         Sin bloque fijo de cargar tabla: la tabla entra como pieza
+         de la familia «Entrada de la mesa». La paleta se despliega
+         superpuesta y «Datos que pasan aquí» es una ventana
+         flotante a la derecha del lienzo. Sin hoja debajo:
+         conectar a la pieza Salida y ejecutar deja el resultado en
+         el Dashboard. Informes en su pestaña 5 y Programar en su
+         pestaña 6, sin duplicar.-->
+    <div class="tarjeta" id="seccion-banco">
+      <div class="descubrimiento-r sin-r" id="descubrimiento-r" hidden>
+        <!-- Parrafo visible sin role=status ni aria-live: la unica
+             via en vivo para el lector es #anuncio-r (abajo), para
+             que la explicacion no se anuncie dos veces.-->
+        <p class="descubrimiento-r-estado" id="descubrimiento-r-estado"></p>
+        <div class="fila-botones descubrimiento-r-accion" id="descubrimiento-r-accion">
+          <button type="button" class="boton" id="banco-instalar-r">Instalar R</button>
+          <span class="suave" id="banco-instalar-r-nota">Te lleva a Ayuda. Nada se instala solo.</span>
+        </div>
+        <!-- Sin R el banco queda en gris inerte y el editor no se
+             abre, pero la ecuación en llano de una regresión ya
+             guardada no necesita R: se lee aquí, fuera del gris,
+             con el motivo de la espera. Solo lectura. -->
+        <div class="descubrimiento-r-piezas" id="ecuaciones-sin-r" hidden></div>
+      </div>
+      <!-- Region en vivo propia del estado de R y UNICA via de
+           anuncio al lector (el parrafo visible no lleva
+           role=status): nada mas la escribe, asi el anuncio final
+           nunca queda pisado por otro aviso, ni estancado en
+           «Comprobando…», ni duplicado con el texto visible;
+           tambien anuncia «R listo» cuando la zona visible se
+           oculta. -->
+      <div class="solo-lector" id="anuncio-r" aria-live="polite"
+        role="status"></div>
+      <div class="mensaje" id="mensaje-banco" role="status"></div>
+      <div id="banco-gris-envoltura">
+      <div class="banco-cabecera-r">
+        <div class="fila-cabecera-r fila-buscar-r">
+          <span class="disco-r" aria-hidden="true">R</span>
+          <span class="titulo-banco-r"><h2>Banco de trabajo de R</h2><small>Todo el cálculo, con tus tablas limpias</small></span>
+          <div class="banco-buscador">
+            <label class="solo-lector" for="banco-buscador-piezas">¿Qué quieres saber?</label>
+            <div class="buscador-pasos">
+              <input type="search" id="banco-buscador-piezas" autocomplete="off"
+                placeholder="¿Qué quieres saber? «qué canal vende más» o «media»" role="combobox"
+                aria-expanded="false" aria-controls="banco-paleta">
+            </div>
+          </div>
+          <button type="button" class="ayuda-info" data-ayuda-titulo="Banco de trabajo de R" data-ayuda-texto="La tabla entra como pieza: abre la familia «Entrada de la mesa», pulsa «Elegir tabla» y elige la salida de Trabajo que entra. Busca qué quieres saber o abre una familia y añade la pieza a la mesa. Conecta las piezas con cables y pulsa «▶ Ejecutar banco». Al pulsar una pieza o un cable se abre a la derecha la ventana «Datos que pasan aquí» con los datos que pasan por ahí, y se recoge con su botón. Cada pieza enseña su código R." aria-label="Ayuda: Banco de trabajo de R">ⓘ Ayuda</button>
+          <button type="button" class="boton" id="banco-ejecutar-todo"
+            title="Recalcula todas las piezas del banco con los datos de ahora y deja en el Dashboard lo conectado a la pieza Salida">▶ Ejecutar<span class="texto-banco-largo"> banco</span></button>
+        </div>
+        <div class="fila-cabecera-r fila-familias-r">
+          <div class="banco-grupos-piezas" id="banco-grupos-piezas" role="group"
+            aria-label="Familias de piezas"></div>
+          <span class="segmentado-vista segmentado-banco" role="group"
+            aria-label="Vista del banco: lienzo o lista, la misma construcción">
+            <button type="button" id="banco-ver-lienzo" aria-pressed="true"
+              aria-controls="banco-zona lista-pasos-banco">▦ Lienzo</button>
+            <button type="button" id="banco-ver-lista" aria-pressed="false"
+              aria-controls="lista-pasos-banco banco-zona">☰ Lista</button>
+          </span>
+          <div class="banco-dashboard-resultado" id="banco-dashboard-resultado"
+            role="status" hidden></div>
+        </div>
+      </div>
+      <p class="banco-sugerida" id="banco-sugerida" role="status" hidden></p>
+      <div class="banco-sugerida" id="banco-destino-intencion" hidden></div>
+      <div class="banco-resultados-preguntas" id="banco-resultados-preguntas" hidden>
+        <p class="suave">Preguntas guiadas que encajan:</p>
+        <div class="preguntas-lista" id="banco-preguntas-encajan" aria-live="polite"></div>
+      </div>
+      <section class="lista-pasos-banco" id="lista-pasos-banco" hidden
+        aria-labelledby="titulo-lista-banco">
+        <h3 id="titulo-lista-banco">Tus piezas, en orden</h3>
+        <p class="suave">La misma construcción sin lienzo. Conecta con
+          «Conectar desde aquí» y luego «Conectar aquí».</p>
+        <p class="solo-lector" id="anuncio-lista-banco" role="status"></p>
+        <ol id="filas-lista-banco"></ol>
+        <p class="suave" id="lista-banco-vacia" hidden>Todavía no hay piezas:
+          abre la familia «Entrada de la mesa», pulsa «Elegir tabla» y elige la salida que entra; después añade una pregunta desde las familias de arriba.</p>
+      </section>
+      <div id="banco-sin-salidas" hidden>
+        <p><strong>Primero hacen falta salidas.</strong> Termina un flujo en
+          una pieza <strong>Salida</strong> en «3 · Trabajo» y ejecútalo.</p>
+      </div>
+      <div class="banco-zona enfoque" id="banco-zona">
+        <div class="banco-paleta-envoltura">
+          <div class="banco-paleta" id="banco-paleta" aria-label="Paleta de piezas" hidden>
+            <div class="banco-lateral-cabecera">
+              <h3>Piezas</h3>
+              <button type="button" class="boton secundario banco-plegar"
+                id="banco-plegar-paleta" aria-expanded="false"
+                aria-controls="banco-paleta-cuerpo">Recoger</button>
+            </div>
+            <p class="banco-lateral-ayuda">Pulsa una pieza para añadirla
+              al lienzo, o arrástrala hasta donde quieras.</p>
+            <div class="paleta-cuerpo" id="banco-paleta-cuerpo" hidden>
+              <div id="banco-paleta-piezas"></div>
+              <div id="banco-componentes-zona">
+                <h3>Tus conjuntos de pasos (componentes)</h3>
+                <div id="banco-paleta-componentes">
+                  <p class="suave">Todavía ninguno. Guarda un trozo con nombre y
+                    aparecerá aquí para reutilizarlo.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="banco-lienzo-marco">
+          <div class="banco-envoltura" id="banco-envoltura" tabindex="0" role="region"
+            aria-label="Lienzo del banco de construcción: arrastra el vacío para moverte">
+            <div class="banco-lienzo" id="banco-lienzo">
+              <svg class="conexiones" id="banco-svg-cables" aria-hidden="true"></svg>
+              <div id="banco-piezas"></div>
+            </div>
+          </div>
+          <button type="button" class="banco-pista-datos" id="banco-pista-datos">Pulsa una pieza o un cable para ver los datos que pasan</button>
+          <div class="banco-panel" id="banco-panel" role="dialog"
+            aria-label="Datos que pasan aquí" hidden>
+            <div class="banco-lateral-cabecera">
+              <h3 id="banco-panel-titulo" tabindex="-1">Datos que pasan aquí</h3>
+              <button type="button" class="boton secundario banco-plegar"
+                id="banco-plegar-panel" aria-expanded="true"
+                aria-controls="banco-panel-cuerpo"
+                aria-label="Recoger la ventana «Datos que pasan aquí»">Recoger</button>
+            </div>
+            <div class="panel-cuerpo" id="banco-panel-cuerpo">
+            <div id="banco-inspeccion">
+              <p class="suave">Pulsa una pieza o un cable y ves sus datos.</p>
+            </div>
+            <div id="banco-codigo-zona" hidden>
+              <h4>Código R de esta pieza</h4>
+              <p class="suave" id="banco-codigo-estado" role="status"></p>
+              <label class="solo-lector" for="banco-codigo-r">Código R de esta pieza</label>
+              <textarea class="banco-codigo" id="banco-codigo-r" rows="14"
+                spellcheck="false" aria-describedby="banco-codigo-limites"></textarea>
+              <p class="suave" id="banco-codigo-limites"></p>
+              <div class="fila-botones">
+                <button type="button" class="boton" id="banco-guardar-codigo-r">Guardar código tocado</button>
+                <button type="button" class="boton secundario" id="banco-deshacer-codigo-r">Deshacer</button>
+                <button type="button" class="boton secundario" id="banco-volver-codigo-r">Volver al código generado</button>
+                <button type="button" class="boton secundario" id="banco-copiar-codigo-r">Copiar código R</button>
+              </div>
+            </div>
+            </div>
+            <p class="suave senal-fija" id="banco-senal-tabla" hidden>La tabla sigue de lado: desplázala para ver todas las columnas →</p>
+            <!-- Acciones a pie fijo de la ventana: se ven sin
+                 desplazar los datos. Con un cable elegido solo
+                 sale «Quitar cable». -->
+            <div class="fila-botones banco-panel-acciones">
+              <button type="button" class="boton secundario" id="banco-editar-pieza" hidden>Editar pieza</button>
+              <button type="button" class="boton" id="banco-ejecutar-hasta" hidden>Ejecutar hasta aquí</button>
+              <button type="button" class="boton secundario" id="banco-ver-codigo-r" aria-label="Ver código R de esta pieza" hidden>Ver código R</button>
+              <button type="button" class="boton peligro" id="banco-quitar-pieza" hidden>Suprimir pieza</button>
+              <button type="button" class="boton peligro" id="banco-quitar-cable" hidden>Quitar cable</button>
+            </div>
+          </div>
+        </div>
+        <div class="banco-barra" role="group" aria-label="Opciones del banco">
+          <span class="campo">
+            <label class="solo-lector" for="banco-nombre-componente">Nombre de tu conjunto de pasos</label>
+            <input type="text" id="banco-nombre-componente" value="mi análisis mensual" maxlength="200">
+          </span>
+          <button type="button" class="boton secundario" id="banco-guardar-componente">Guardar como tu conjunto de pasos</button>
+          <button type="button" class="boton secundario" id="banco-zoom-menos" aria-label="Alejar el lienzo del banco">− Alejar</button>
+          <button type="button" class="boton secundario" id="banco-zoom-mas" aria-label="Acercar el lienzo del banco">+ Acercar</button>
+          <button type="button" class="boton secundario" id="banco-volver-centro">Volver al centro</button>
+          <button type="button" class="boton secundario" id="banco-modo-enfoque"
+            aria-pressed="true">Modo enfoque</button>
+        </div>
+      </div>
+      </div>
+    </div>
+
+
+    <!-- Pieza/editor R: ventana flotante como la de los nodos,
+         pasos arriba, previa al pie solo con el resultado real y
+         sin salida en la ventana porque la salida es un nodo: la
+         tabla que entra se elige en su propia pieza y los cables
+         en la mesa, y la salida es conectar a la pieza Salida y ejecutar.
+         Borrador hasta «Aplicar paso»; solo completo.-->
+    <dialog class="capa-formulario" id="dialogo-pieza-banco" aria-labelledby="dialogo-pieza-banco-titulo">
+      <div class="titulo-pieza-banco">
+        <span class="disco-editor" id="dialogo-pieza-banco-disco"
+          aria-hidden="true">R</span>
+        <div class="titulos-editor">
+          <h2 id="dialogo-pieza-banco-titulo">Editar pieza</h2>
+          <p class="ayuda-breve-editor"
+            id="dialogo-pieza-banco-ayuda-breve"></p>
+        </div>
+        <div class="botones-cabecera-editor">
+          <button type="button" class="boton secundario"
+            id="pieza-banco-ver-codigo">Ver código R</button>
+          <button type="button" class="boton secundario"
+            id="pieza-banco-ver-ayuda">Ver ayuda completa</button>
+        </div>
+      </div>
+      <p class="suave" id="dialogo-pieza-banco-estado" role="status"></p>
+      <form id="formulario-pieza-banco" novalidate>
+        <section class="resumen-error-editor neutro"
+          id="resumen-error-pieza-banco"
+          aria-label="Lo que falta para aplicar el paso" hidden>
+          <h3 id="resumen-error-pieza-banco-titulo">Falta completar el paso</h3>
+          <div id="resumen-error-pieza-banco-detalle"></div>
+          <p>No se ha aplicado nada.</p>
+        </section>
+        <ol class="pasos-editor" id="pasos-pieza-banco"
+          aria-label="Pasos de este editor"></ol>
+        <div id="banco-config"></div>
+        <section id="previa-pieza-banco" tabindex="0"
+          aria-label="Previa al pie: resultado tal cual quedará">
+          <h3>Previa al pie — tabla resultante</h3>
+          <div id="previa-pieza-banco-resumen" aria-live="polite"></div>
+          <div id="previa-pieza-banco-detalle"></div>
+          <div id="previa-pieza-banco-aviso"></div>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario"
+              id="pieza-banco-probar-codigo" hidden>Probar mi código</button>
+          </div>
+        </section>
+        <div class="mensaje" id="mensaje-pieza-banco" role="status"></div>
+        <div class="pie-pieza-banco">
+          <p class="solo-completo">Se guarda en el proyecto. Solo
+            completo: no se puede dejar un paso a medio hacer.</p>
+          <button type="button" class="boton secundario"
+            id="cancelar-pieza-banco">Cancelar</button>
+          <button type="submit" class="boton"
+            id="guardar-pieza-banco">Aplicar paso</button>
+          <p class="porque-aplicar" id="porque-aplicar-pieza-banco"
+            hidden></p>
+        </div>
+      </form>
+    </dialog>
+    <!-- Código R de la pieza, solo al pedirlo, encima del editor:
+         el del borrador; editable donde la pieza lo permite. -->
+    <dialog class="capa-formulario" id="dialogo-codigo-pieza-banco"
+      aria-labelledby="dialogo-codigo-pieza-banco-titulo">
+      <h2 id="dialogo-codigo-pieza-banco-titulo">Código R de esta pieza</h2>
+      <p class="suave" id="dialogo-codigo-pieza-banco-estado"
+        role="status"></p>
+      <label class="solo-lector" for="codigo-pieza-banco-texto">Código R de esta pieza</label>
+      <textarea class="banco-codigo" id="codigo-pieza-banco-texto"
+        rows="16" spellcheck="false"></textarea>
+      <p class="suave" id="dialogo-codigo-pieza-banco-limites"></p>
+      <div class="fila-botones">
+        <button type="button" class="boton"
+          id="codigo-pieza-banco-guardar">Guardar código tocado</button>
+        <button type="button" class="boton secundario"
+          id="codigo-pieza-banco-deshacer">Deshacer</button>
+        <button type="button" class="boton secundario"
+          id="codigo-pieza-banco-generado">Volver al código generado</button>
+        <button type="button" class="boton secundario"
+          id="codigo-pieza-banco-copiar">Copiar código R</button>
+        <button type="button" class="boton secundario"
+          id="codigo-pieza-banco-cerrar">Cerrar</button>
+      </div>
+    </dialog>
+    <!-- Ayuda completa de la pieza, solo al pedirla, encima del editor. -->
+    <dialog class="capa-formulario" id="dialogo-ayuda-pieza-banco"
+      aria-labelledby="dialogo-ayuda-pieza-banco-titulo">
+      <h2 id="dialogo-ayuda-pieza-banco-titulo">Ayuda completa</h2>
+      <div id="dialogo-ayuda-pieza-banco-cuerpo"></div>
+      <div class="fila-botones">
+        <button type="button" class="boton secundario"
+          id="ayuda-pieza-banco-cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <!-- Ventana flotante Exportar: sobre el banco, sin
+         salir de Salida. Formatos comunes reales arriba, demas
+         formatos debajo y foto/base de datos como otras entregas
+         que abren su capa encima; nada se exporta hasta elegir.
+         Sin PDF ni otros formatos sin escritor real de salida.-->
+    <dialog class="capa-formulario" id="dialogo-exportar-archivo" aria-labelledby="dialogo-exportar-archivo-titulo" aria-describedby="resumen-error-exportar">
+      <h2 id="dialogo-exportar-archivo-titulo">Exportar «<span id="exportar-archivo-nombre"></span>»</h2>
+      <p class="suave">Elige un formato. El archivo lleva la fecha en
+        el nombre.</p>
+      <div class="mensaje" id="resumen-error-exportar" tabindex="-1"></div>
+      <div class="mensaje" id="bloqueo-salida" role="status"></div>
+      <fieldset id="decimal-csv-salida">
+        <legend>Decimales del CSV</legend>
+        <div class="opcion-radio">
+          <label for="decimal-csv-coma">
+            <input type="radio" id="decimal-csv-coma"
+              name="decimal-csv" value="coma" checked>
+            <span>Con coma, como Excel en español
+              <span class="ayuda">— 1234,56 y columnas separadas
+                con punto y coma.</span></span></label>
+        </div>
+        <div class="opcion-radio">
+          <label for="decimal-csv-punto">
+            <input type="radio" id="decimal-csv-punto"
+              name="decimal-csv" value="punto">
+            <span>Con punto, para programas que lo esperan
+              <span class="ayuda">— 1234.56 y columnas separadas
+                con coma.</span></span></label>
+        </div>
+        <p class="ayuda">Solo para CSV. Con coma, las columnas se
+          separan con punto y coma, como guarda Excel en español.
+          Con punto, las columnas se separan con coma, como esperan
+          los programas que leen decimales con punto. Se recuerda
+          para esta salida.</p>
+      </fieldset>
+      <h3>Formatos comunes</h3>
+      <div class="rejilla-formatos" id="descargas-salida-comunes"></div>
+      <h3>Otros formatos</h3>
+      <div class="rejilla-formatos" id="descargas-salida"></div>
+      <h3>Otras entregas</h3>
+      <div class="entregas-exportar">
+        <button type="button" class="boton secundario" data-exportar-opcion="foto">Foto de los datos…</button>
+        <button type="button" class="boton secundario" data-exportar-opcion="bd">Base de datos…</button>
+      </div>
+      <div class="mensaje" id="mensaje-descarga-salida" role="status"></div>
+      <div class="fila-botones">
+        <button type="button" class="boton secundario" data-cerrar-exportar>Cerrar</button>
+      </div>
+    </dialog>
+    <dialog class="capa-formulario" id="dialogo-exportar-foto" aria-labelledby="dialogo-exportar-foto-titulo">
+      <h2 id="dialogo-exportar-foto-titulo" hidden>Foto de los datos</h2>
+      <div class="titulo-con-ayuda"><h3>Guardar foto de estos datos</h3><button type="button" class="ayuda-info" data-ayuda-titulo="Guardar foto de estos datos" data-ayuda-texto="Congela el resultado tal como está ahora, con nombre y fecha de cierre. Queda como fuente en Llegada y como nodo en el lienzo para apilarla con fotos de otros meses o compararla; no cambiará aunque vuelvas a ejecutar el origen." aria-label="Ayuda: Guardar foto de estos datos">ⓘ Ayuda</button></div>
+      <form id="formulario-foto-salida">
+        <div class="campo">
+          <label for="foto-nombre">Nombre de la foto</label>
+          <input type="text" id="foto-nombre" placeholder="Por ejemplo: Cierre obra diciembre">
+        </div>
+        <div class="campo">
+          <label for="foto-fecha">Fecha del cierre</label>
+          <input type="date" id="foto-fecha">
+          <p class="ayuda">Si la dejas vacía se usa hoy. Cada fila llevará esta fecha en la columna «fecha de la foto».</p>
+        </div>
+        <div class="fila-botones">
+          <button type="submit" class="boton" id="boton-guardar-foto">Guardar copia fija de hoy</button>
+        </div>
+        <div class="mensaje" id="mensaje-foto-salida" role="status" tabindex="-1"></div>
+      </form>
+      <div class="fila-botones">
+        <button type="button" class="boton secundario" data-cerrar-exportar>Cerrar</button>
+      </div>
+    </dialog>
+    <dialog class="capa-formulario" id="dialogo-exportar-bd" aria-labelledby="dialogo-exportar-bd-titulo">
+      <h2 id="dialogo-exportar-bd-titulo" hidden>Base de datos</h2>
+      <div class="titulo-con-ayuda"><h3>Exportar a base de datos</h3><button type="button" class="ayuda-info" data-ayuda-titulo="Exportar a base de datos" data-ayuda-texto="Escribe las filas de esta salida en una tabla de una base de datos. Prueba primero la conexión y luego elige la tabla destino." aria-label="Ayuda: Exportar a base de datos">ⓘ Ayuda</button></div>
+      <form id="formulario-exportar-bd">
+        <div class="campo">
+          <label for="expbd-tipo">Tipo de base de datos</label>
+          <select id="expbd-tipo">
+            <option value="">Elige el tipo de base de datos…</option>
+          </select>
+        </div>
+        <div id="expbd-campos" hidden>
+          <div class="campo" id="expbd-archivo-envoltura" hidden>
+            <label for="expbd-archivo">Ruta del archivo</label>
+            <input type="text" id="expbd-archivo"
+              placeholder="Por ejemplo: C:\datos\ventas.db">
+            <p class="ayuda">La ruta completa del archivo de la base de datos
+              en el equipo donde funciona ETLMaster.</p>
+            <div class="campo" id="expbd-archivo-contrasena-envoltura" hidden>
+              <label for="expbd-archivo-contrasena">Contraseña del archivo (si lleva)</label>
+              <input type="password" id="expbd-archivo-contrasena" autocomplete="off">
+              <p class="ayuda">Solo si el archivo lleva contraseña. No se
+                guarda: se borra de este campo al terminar.</p>
+            </div>
+          </div>
+          <div id="expbd-servidor-envoltura" hidden>
+            <div class="campo">
+              <label for="expbd-servidor">Servidor</label>
+              <input type="text" id="expbd-servidor"
+                placeholder="Por ejemplo: localhost">
+            </div>
+            <div class="campo">
+              <label for="expbd-puerto">Puerto</label>
+              <input type="number" id="expbd-puerto" min="1" max="65535">
+              <p class="ayuda">Ya viene puesto el habitual de este tipo de base
+                de datos; cámbialo solo si el tuyo usa otro.</p>
+            </div>
+            <div class="campo">
+              <label for="expbd-nombre">Base de datos</label>
+              <input type="text" id="expbd-nombre"
+                placeholder="El nombre de la base de datos">
+            </div>
+            <div class="campo">
+              <label for="expbd-usuario">Usuario</label>
+              <input type="text" id="expbd-usuario" autocomplete="username">
+            </div>
+            <div class="campo">
+              <label for="expbd-contrasena">Contraseña</label>
+              <input type="password" id="expbd-contrasena" autocomplete="off">
+              <p class="ayuda">La contraseña de escritura se pide otra vez
+                aquí. No se guarda: se borra al terminar.</p>
+            </div>
+          </div>
+        </div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario" id="expbd-probar">
+            Probar conexión</button>
+        </div>
+        <div class="mensaje" id="mensaje-exportar-bd" role="status" tabindex="-1"></div>
+        <div class="campo">
+          <label for="expbd-tabla">Tabla destino</label>
+          <select id="expbd-tabla" disabled>
+            <option value="">Primero prueba la conexión</option>
+          </select>
+          <p class="ayuda">Elige una tabla que ya exista o crea una nueva.</p>
+        </div>
+        <div class="campo" id="expbd-tabla-nueva-envoltura" hidden>
+          <label for="expbd-tabla-nueva">Nombre de la tabla nueva</label>
+          <input type="text" id="expbd-tabla-nueva"
+            placeholder="Por ejemplo: clientes_destino">
+        </div>
+        <fieldset>
+          <legend>Qué hacer con las filas</legend>
+          <div class="opcion-radio">
+            <label for="expbd-modo-insertar">
+              <input type="radio" id="expbd-modo-insertar" name="expbd-modo"
+                value="insertar" checked>
+              <span>Añadir filas
+                <span class="ayuda">— se añaden todas las filas de la salida a la
+                  tabla destino, sin tocar las que ya estén.</span></span></label>
+          </div>
+          <div class="opcion-radio">
+            <label for="expbd-modo-actualizar">
+              <input type="radio" id="expbd-modo-actualizar" name="expbd-modo"
+                value="actualizar">
+              <span>Actualizar por clave
+                <span class="ayuda">— las filas que ya estén en la tabla destino
+                  se actualizan y las que no estén se añaden.</span></span></label>
+          </div>
+        </fieldset>
+        <div class="campo" id="expbd-clave-envoltura" hidden>
+          <span style="font-weight:600">Columnas que identifican cada fila (la clave)</span>
+          <p class="ayuda">Marca las columnas que identifican cada fila,
+            por ejemplo el correo electrónico.</p>
+          <div class="lista-casillas" id="expbd-clave"></div>
+        </div>
+        <div class="fila-botones">
+          <button type="button" class="boton secundario" id="expbd-previa" disabled>
+            Ver qué pasaría antes de escribir</button>
+          <button type="submit" class="boton" id="expbd-exportar" disabled>
+            Exportar</button>
+          <span class="suave">Primero prueba la conexión, elige la tabla y
+            mira la vista previa por números; exportar se activa después.</span>
+        </div>
+        <div class="mensaje" id="previa-exportar-bd" role="status" tabindex="-1"></div>
+        <div class="mensaje" id="resultado-exportar-bd" role="status" tabindex="-1"></div>
+      </form>
+      <div class="fila-botones">
+        <button type="button" class="boton secundario" data-cerrar-exportar>Cerrar</button>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- 5 · Dashboard: Panel guiado. Se lee como un informe
+       terminado; «Editar panel» revela rejilla de 12 columnas,
+       catálogo emergente por tareas y asas. Varios paneles por
+       proyecto, cada uno resumen de una pantalla con el detalle
+       fuera. Las propiedades del proyecto viven en Proyectos como
+       dashboard de calidad de datos.-->
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

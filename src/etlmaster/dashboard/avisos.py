@@ -1,0 +1,141 @@
+"""Avisos del Dashboard: reglas, episodios, silencio y registro.
+
+Una regla de aviso es lo que la persona crea («avísame si el ticket
+medio baja de 30 € durante 3 días seguidos»). Este paquete es puro:
+valida la regla en el borde, genera su frase en lenguaje de negocio
+desde la regla validada (nunca texto libre que pueda mentir),
+propone un umbral desde el histórico con cuentas comprobables y
+dice, con los datos de hoy, si saltaría o no, sin crear episodio.
+La evaluación pura sin ruido vive aquí; el servicio orquesta
+momentos, frescura y persistencia.
+
+El recorte queda congelado al crear la regla (salida, receta de
+cifra, filtros y ventana declarados en la frase): mirar el panel de
+otra forma no cambia lo vigilado. Cuatro familias de condición:
+umbral absoluto con persistencia, variación frente al periodo
+anterior equivalente, fuente que deja de actualizar con cadencia
+declarada y entidad que deja de aparecer, con la importancia
+declarada por la persona. Las demás condiciones se rechazan en
+llano declarándolo.
+"""
+
+from .avisos_evaluacion import (  # noqa: F401
+    COBERTURA_MINIMA_VARIACION,
+    EMPEORAMIENTO,
+    HISTERESIS,
+    _percentil_ordenado,
+    _racha_final,
+    _variacion_par,
+    cumple_umbral,
+    empeorado_umbral,
+    entidades_ausentes,
+    evaluar_umbral_serie,
+    evaluar_variacion_serie,
+    limite_resolucion,
+    propuesta_desde_serie,
+    propuesta_importancia_desde_serie,
+    resuelve_umbral,
+    vista_previa_ausencia,
+    vista_previa_desde_serie,
+)
+from .avisos_reglas import (  # noqa: F401
+    _CLAVES_CONDICION,
+    _CLAVES_CRUCE,
+    _CLAVES_FILTRO,
+    _CLAVES_REGLA,
+    _PERIODO_ANTERIOR,
+    _SUSTANTIVO_PERSONAL,
+    _ULTIMO_PERIODO,
+    _ULTIMOS_PERIODOS,
+    _VENTANA_CERRADO,
+    _VENTANA_CERRADOS,
+    _VENTANA_INDEFINIDO,
+    _VENTANA_PLURAL,
+    _VENTANA_SEGUIDO,
+    _VENTANA_SEGUIDOS,
+    _VENTANA_SINGULAR,
+    _VENTANA_TEXTO,
+    COMPARADORES,
+    ESTADOS,
+    GRANULARIDADES_VENTANA,
+    MAX_HISTORICO_MOSTRADO,
+    MAX_REGLAS_ACTIVAS_PROYECTO,
+    MIN_VENTANAS_PROPUESTA,
+    PERSISTENCIA_MAXIMA,
+    PERSISTENCIA_MINIMA,
+    RETENCION_HISTORICO_MESES,
+    ROLES_ALERTABLES,
+    SILENCIO_DEFECTO,
+    TIPOS_CONDICION,
+    URGENCIAS,
+    VALOR_PERSONAL_OCULTO,
+    VERSION_REGLA,
+    _clave_valor_recorte,
+    _error,
+    _id_opcional,
+    _minutos_hora,
+    _nombre_llano_columna,
+    _recorte_canonico,
+    _sustantivo_personal,
+    _texto_ventanas_cerradas,
+    _texto_ventanas_seguidas,
+    _validar_ausencia,
+    _validar_condicion,
+    _validar_cruce,
+    _validar_filtro,
+    _validar_hora_silencio,
+    en_silencio,
+    filtros_efectivos_recorte,
+    formatear_cifra,
+    formato_cifra,
+    frase_regla,
+    nombre_cifra,
+    nucleo_regla,
+    texto_recorte,
+    texto_silencio,
+    validar_regla,
+    validar_silencio,
+)
+
+__all__ = [
+    "COBERTURA_MINIMA_VARIACION",
+    "COMPARADORES",
+    "EMPEORAMIENTO",
+    "ESTADOS",
+    "GRANULARIDADES_VENTANA",
+    "HISTERESIS",
+    "MAX_HISTORICO_MOSTRADO",
+    "MAX_REGLAS_ACTIVAS_PROYECTO",
+    "MIN_VENTANAS_PROPUESTA",
+    "PERSISTENCIA_MAXIMA",
+    "PERSISTENCIA_MINIMA",
+    "RETENCION_HISTORICO_MESES",
+    "ROLES_ALERTABLES",
+    "SILENCIO_DEFECTO",
+    "TIPOS_CONDICION",
+    "URGENCIAS",
+    "VALOR_PERSONAL_OCULTO",
+    "VERSION_REGLA",
+    "cumple_umbral",
+    "empeorado_umbral",
+    "en_silencio",
+    "entidades_ausentes",
+    "evaluar_umbral_serie",
+    "evaluar_variacion_serie",
+    "filtros_efectivos_recorte",
+    "formatear_cifra",
+    "formato_cifra",
+    "frase_regla",
+    "limite_resolucion",
+    "nombre_cifra",
+    "nucleo_regla",
+    "propuesta_desde_serie",
+    "propuesta_importancia_desde_serie",
+    "resuelve_umbral",
+    "texto_recorte",
+    "texto_silencio",
+    "validar_regla",
+    "validar_silencio",
+    "vista_previa_ausencia",
+    "vista_previa_desde_serie",
+]

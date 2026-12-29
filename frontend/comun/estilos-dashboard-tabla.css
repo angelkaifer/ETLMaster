@@ -1,0 +1,1243 @@
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) .pieza-cuerpo>.tabla-envoltura{
+  margin-bottom:0}
+/* Nota del gráfico en una línea: el gráfico se queda el alto. */
+.dashboard-lienzo .nota-mapa{white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-size:.78em}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) table.datos{font-size:.78em}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:0 .35rem;line-height:1.2}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) h3{min-height:1.35rem}
+.dashboard-lienzo .resumen-detalle{font-size:.8em}
+/* Sin franja inferior reservada, el gráfico usa el alto. */
+.dashboard-lienzo .pieza-dashboard:has(.pieza-grafico){padding-bottom:.35rem}
+.dashboard-lienzo .pieza-dashboard:has(.pieza-grafico) h3{min-height:0}
+/* La nota no se monta sobre la esquina de la pieza. */
+.dashboard-lienzo .nota-mapa{max-width:calc(100% - 9.5rem)}
+/* Detalle a 9 piezas con aviso en la franja: 3 filas enteras. */
+.dashboard-lienzo .pieza-dashboard:has(.resumen-detalle){padding-bottom:1.25rem}
+.dashboard-lienzo .pieza-dashboard:has(.resumen-detalle) h3{min-height:1.25rem}
+.dashboard-lienzo .pieza-dashboard:has(.resumen-detalle) table.datos{font-size:.75em}
+.dashboard-lienzo .pieza-dashboard:has(.resumen-detalle) th,
+.dashboard-lienzo .pieza-dashboard:has(.resumen-detalle) td{line-height:1.15}
+/* Prueba en Windows Windows: botones parejos, guía
+   superpuesta típica, barra de edición visible, propuestas
+   descubribles, vista ampliada con salida y tarjeta R breve. */
+.boton.parejo{background:var(--superficie);color:var(--tinta);
+  border:1px solid var(--borde-control);border-radius:var(--radio-control);
+  min-height:44px;font-weight:600}
+.boton.parejo:hover{border-color:var(--flujo);color:var(--flujo-oscuro);
+  background:var(--superficie)}
+.camino .fila-botones .boton{flex:1 1 0}
+.tarjeta-proyecto.activa .fila-botones .boton{flex:1 1 0}
+#dashboard-propuestas-boton{border-color:var(--flujo);font-weight:700}
+.dashboard-barra-edicion{position:sticky;top:.5rem;z-index:45;display:flex;
+  flex-wrap:wrap;gap:.45rem .6rem;align-items:center;margin:.45rem 0;
+  padding:.55rem .8rem;border:1px solid var(--flujo);border-radius:var(--radio);
+  background:color-mix(in srgb,var(--superficie) 92%,transparent);
+  backdrop-filter:blur(6px);box-shadow:0 8px 24px -12px var(--sombra)}
+.dashboard-barra-edicion[hidden]{display:none}
+.dashboard-barra-edicion label{display:inline-flex;gap:.35rem;align-items:center;
+  font-weight:600}
+.dashboard-barra-edicion input,.dashboard-barra-edicion select{min-height:44px}
+.dashboard-barra-edicion .boton{min-height:44px;padding:.35rem .8rem}
+#dashboard-estado-sesion{font-weight:700}
+#dashboard-estado-sesion.sin-guardar{color:var(--aviso-texto,var(--tinta))}
+.guia-destacada{outline:4px solid var(--flujo)!important;outline-offset:3px;
+  position:relative;z-index:85}
+/* Compactar refluyendo sin
+   truncar, edición con las cifras visibles, asa de redimensionar
+   visible, procedencia de cabecera entera y flotantes translúcidos. */
+.dashboard-contexto{flex-wrap:wrap;overflow:visible;white-space:normal}
+.dashboard-contexto #dashboard-contexto-texto{flex-wrap:wrap;overflow:visible}
+.dashboard-contexto #dashboard-contexto-texto>span{white-space:normal}
+.dashboard-contexto .procedencia{flex:0 0 auto;margin-left:0}
+.dashboard-contexto .procedencia summary{white-space:nowrap}
+.dashboard-lienzo .indicador-comparacion{white-space:normal;overflow:visible;
+  text-overflow:clip}
+.dashboard-lienzo .nota-mapa{white-space:normal;overflow:visible;
+  text-overflow:clip;max-width:none}
+.dashboard-lienzo .pieza-alerta{overflow:auto;overflow-wrap:anywhere}
+.dashboard-lienzo .resumen-detalle{white-space:normal;overflow:visible;
+  text-overflow:clip;max-width:calc(100% - 8.5rem)}
+.chip-semaforo{border-radius:999px;padding:.08rem .55rem;font-weight:700;
+  font-size:.82em;vertical-align:middle;margin-left:.5rem}
+.chip-semaforo.nivel-verde{background:var(--ok-fondo);color:var(--ok)}
+.chip-semaforo.nivel-ambar{background:var(--aviso-fondo);color:var(--aviso-texto,var(--aviso))}
+.chip-semaforo.nivel-rojo{background:var(--error-fondo);color:var(--error)}
+.indicador-resumen{display:block;font-size:.8em;line-height:1.2;
+  color:var(--tinta-suave);overflow-wrap:anywhere}
+.detalle-herramientas{display:flex;flex-wrap:wrap;gap:.35rem .6rem;
+  align-items:center;margin:.1rem 0 .3rem}
+.buscador-detalle input{min-height:32px;padding:.15rem .55rem;
+  max-width:220px}
+.total-visible{font-weight:700;font-size:.86em;color:var(--titulo)}
+/* En edición el título vive en su campo: sin h3 duplicado y con la
+   barra compacta, la cifra y su comparación se ven sin scroll. */
+.dashboard-lienzo.editando .pieza-dashboard>h3{display:none}
+.dashboard-lienzo.editando .pieza-barra-edicion{gap:.3rem;margin:.1rem 0 .3rem}
+.dashboard-lienzo.editando .pieza-barra-edicion .boton{min-height:38px;
+  padding:.25rem .55rem}
+.dashboard-lienzo.editando .pieza-barra-edicion input{min-height:38px;
+  padding:.25rem .5rem}
+.dashboard-lienzo.editando .pieza-dashboard{overflow:hidden}
+.dashboard-lienzo.editando .pieza-cuerpo{min-height:0}
+.dashboard-lienzo.editando .pieza-dashboard .procedencia{display:none}
+.dashboard-lienzo .detalle-herramientas .resumen-detalle{position:static;
+  max-width:none}
+.dashboard-lienzo .indicador-comparacion{display:inline;margin-left:.55rem}
+.indicador-resumen{display:inline;margin-left:.4rem}
+.dashboard-lienzo .nota-mapa{padding-right:8.5rem}
+.detalle-herramientas{flex-wrap:nowrap}
+.buscador-detalle{flex:0 1 190px;min-width:120px}
+.buscador-detalle input{width:100%}
+.total-visible,.detalle-herramientas .resumen-detalle{min-width:0}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas){
+  padding-bottom:.35rem}
+/* Asa de redimensionar visible y agarrrable editando. El
+   z-index lleva !important porque GridStack crea cada asa con
+   z-index:100 en línea, por encima de desplegables (92) y
+   ventanas (96). A 20 el asa sigue sobre su pieza y bajo
+   desplegables y ventanas. */
+.dashboard-lienzo.editando .grid-stack-item>.ui-resizable-handle{
+  display:block!important;z-index:20!important}
+.dashboard-lienzo.editando .grid-stack-item>.ui-resizable-se{
+  width:26px;height:26px;cursor:nwse-resize;
+  background:color-mix(in srgb,var(--flujo) 55%,transparent);
+  border-radius:6px 0 0 0}
+.dashboard-lienzo.editando .grid-stack-item>.ui-resizable-e{width:14px;
+  cursor:ew-resize}
+.dashboard-lienzo.editando .grid-stack-item>.ui-resizable-s{height:14px;
+  cursor:ns-resize}
+/* Flotantes translúcidos de verdad sobre el mapa. */
+.desplegable-flotante{background:color-mix(in srgb,var(--superficie) 82%,transparent);
+  backdrop-filter:blur(14px) saturate(1.2)}
+.pieza-recien-duplicada{outline:5px solid var(--ok,var(--flujo))!important;
+  outline-offset:3px;box-shadow:0 0 0 8px color-mix(in srgb,var(--ok,var(--flujo)) 25%,transparent)}
+.pieza-ampliada-detalle{display:none}
+.boton-salir-completa{display:none}
+.pieza-dashboard:fullscreen,.pieza-dashboard.vista-ampliada{
+  overflow:auto;padding:1.4rem 1.6rem;font-size:1.12rem;background:var(--superficie)}
+.pieza-dashboard.vista-ampliada{position:fixed;inset:1rem;z-index:95;
+  border:2px solid var(--flujo);border-radius:var(--radio);
+  box-shadow:0 24px 64px -16px rgb(0 0 0/.6)}
+.pieza-dashboard:fullscreen .pieza-ampliada-detalle,
+.pieza-dashboard.vista-ampliada .pieza-ampliada-detalle{display:block;
+  margin-top:1rem;line-height:1.55;max-width:72ch}
+.pieza-dashboard:fullscreen .boton-salir-completa,
+.pieza-dashboard.vista-ampliada .boton-salir-completa{display:inline-flex;
+  position:absolute;top:3.8rem;right:1rem;z-index:6;width:auto}
+.pieza-dashboard:fullscreen .procedencia,
+.pieza-dashboard.vista-ampliada .procedencia{position:static;margin-top:1rem}
+.pieza-dashboard:fullscreen .procedencia p,
+.pieza-dashboard.vista-ampliada .procedencia p{position:static;box-shadow:none}
+.pieza-dashboard:fullscreen .pieza-grafico,
+.pieza-dashboard.vista-ampliada .pieza-grafico{height:52vh;min-height:280px}
+.pieza-dashboard:fullscreen .pieza-detalle,
+.pieza-dashboard.vista-ampliada .pieza-detalle{position:static;margin-top:1rem}
+.pieza-dashboard:fullscreen h3,.pieza-dashboard.vista-ampliada h3{
+  font-size:1.5rem;white-space:normal;padding-right:12rem}
+.tarjeta-r{border-top:6px solid var(--flujo)}
+.tarjeta-r .pasos-guia-r{display:grid;gap:.55rem;list-style:none;padding:0;
+  margin:.7rem 0;counter-reset:paso-r}
+.tarjeta-r .pasos-guia-r li{border:1px solid var(--linea);border-radius:.6rem;
+  padding:.6rem .8rem;background:var(--fila-alt)}
+.tarjeta-r .guia-r h3{margin:.6rem 0 .2rem}
+.descubrimiento-r{border-left:6px solid var(--aviso)}
+#atajos-teclado h3{margin:.8rem 0 .3rem}
+#atajos-teclado table{border-collapse:collapse;width:100%}
+#atajos-teclado th,#atajos-teclado td{border:1px solid var(--linea);
+  padding:.35rem .55rem;text-align:left}
+#atajos-teclado kbd{font-family:ui-monospace,Consolas,monospace;font-weight:700;
+  border:1px solid var(--borde-control);border-bottom-width:3px;
+  border-radius:.35rem;padding:.05rem .4rem;background:var(--fila-alt)}
+/* Guía clara sin
+   atenuar, botones parejos de 44, detalle con las filas que se
+   pintan y notas enteras, visual sin truncar, compactación en
+   pantalla y edición con las cifras a la vista. */
+.barra-dashboard{flex-wrap:wrap}
+#etapa-informes .barra-dashboard .boton{height:44px;min-height:44px;
+  white-space:nowrap;display:inline-flex;align-items:center}
+.pestana-panel{height:44px;min-height:44px}
+#dashboard-una-pantalla{flex:1 1 100%;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.dashboard-lienzo .boton-pieza-completa{top:.3rem;right:.4rem;
+  width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+  display:grid;place-items:center;font-size:1.05rem;z-index:6}
+.dashboard-lienzo .pieza-dashboard .procedencia{right:3.9rem}
+.dashboard-lienzo .pieza-dashboard h3{white-space:normal;
+  overflow:visible;text-overflow:clip;line-height:1.15}
+.dashboard-lienzo .pieza-indicador{display:block;padding-right:3rem}
+.dashboard-lienzo .indicador-comparacion{display:block;margin:.1rem 0 0;
+  white-space:normal;overflow:visible}
+.indicador-resumen{display:block;margin:0}
+.detalle-herramientas{flex-wrap:wrap}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle{position:static;
+  margin:0;background:transparent}
+.dashboard-lienzo .pieza-detalle summary{min-height:32px}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas){
+  padding-bottom:.4rem}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura{overflow-x:auto;
+  overflow-y:hidden}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td{
+  white-space:normal;overflow-wrap:anywhere}
+.dashboard-lienzo .pieza-dashboard:has(.tabla-envoltura) td:last-child{
+  min-width:9rem}
+.dashboard-lienzo.compacto .pieza-dashboard{padding:.3rem .65rem}
+.dashboard-lienzo.compacto .pieza-dashboard h3{font-size:.86rem;margin:0}
+.dashboard-lienzo.compacto .pieza-arranque .indicador-valor{
+  font-size:calc(clamp(1.05rem,1.4vw,1.25rem) * var(--zoom-panel,1));
+  line-height:1.05}
+.dashboard-lienzo.compacto .indicador-comparacion{font-size:.74em;line-height:1.1}
+.dashboard-lienzo.compacto .indicador-resumen{font-size:.72em;line-height:1.1}
+.dashboard-lienzo.compacto .chip-semaforo{font-size:.74em}
+.dashboard-lienzo.compacto .nota-mapa{font-size:.7em}
+.dashboard-lienzo.compacto .pieza-alerta{font-size:.84em;line-height:1.2}
+.dashboard-lienzo.compacto .detalle-herramientas{margin:0}
+.dashboard-lienzo.compacto .pieza-detalle summary{min-height:26px;font-size:.82em}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) table.datos{
+  font-size:.7em}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:0 .3rem;line-height:1.1}
+.dashboard-lienzo.compacto .buscador-detalle input{min-height:26px}
+.dashboard-lienzo.compacto .total-visible{font-size:.78em}
+.dashboard-lienzo.editando .pieza-barra-edicion{gap:.25rem}
+.dashboard-lienzo.editando .pieza-asa{padding:.2rem .1rem}
+.dashboard-lienzo.editando .pieza-barra-edicion input{flex:1 1 80px;
+  min-width:0;min-height:36px}
+.dashboard-lienzo.editando .pieza-barra-edicion .boton{min-height:36px;
+  height:36px;padding:.2rem .45rem;font-size:.88rem;white-space:nowrap}
+/* Botones de edición
+   de 44, selector y títulos sin truncar, modal Modificar con
+   etiquetas en su línea y tabla completa sin solapes ni
+   columnas partidas. */
+#selector-proyecto{width:auto;max-width:min(360px,45vw);
+  field-sizing:content}
+body:has(#etapa-informes.visible) #selector-proyecto{
+  max-width:min(360px,45vw)}
+.selector-tema select{max-width:190px}
+.dashboard-lienzo.editando .pieza-barra-edicion .boton{
+  min-height:44px;height:44px;padding:.35rem .6rem;
+  display:inline-flex;align-items:center}
+.dashboard-lienzo.compacto.editando .pieza-barra-edicion .boton{
+  min-height:44px;height:44px}
+.dashboard-lienzo.editando .pieza-barra-edicion input{
+  flex:1 1 190px;min-width:min(190px,100%);min-height:44px;height:44px}
+.dashboard-lienzo.editando .pieza-asa{min-height:44px;
+  display:inline-flex;align-items:center}
+#modificar-pieza-campos label{display:flex;flex-direction:column;
+  gap:.3rem;margin:.7rem 0;font-weight:600}
+#modificar-pieza-campos input,#modificar-pieza-campos select,
+#modificar-pieza-campos textarea{width:100%;box-sizing:border-box;
+  min-height:44px}
+.dashboard-lienzo .pieza-dashboard .pieza-detalle .tabla-envoltura{
+  width:min(920px,94vw)}
+.dashboard-lienzo .pieza-detalle .tabla-envoltura table.datos,
+.pieza-dashboard:fullscreen .tabla-envoltura table.datos,
+.pieza-dashboard.vista-ampliada .tabla-envoltura table.datos{
+  width:max-content;min-width:100%}
+.dashboard-lienzo .pieza-detalle .tabla-envoltura th,
+.dashboard-lienzo .pieza-detalle .tabla-envoltura td,
+.pieza-dashboard:fullscreen .tabla-envoltura th,
+.pieza-dashboard:fullscreen .tabla-envoltura td,
+.pieza-dashboard.vista-ampliada .tabla-envoltura th,
+.pieza-dashboard.vista-ampliada .tabla-envoltura td{
+  white-space:nowrap;overflow-wrap:normal}
+.pieza-dashboard:fullscreen .pieza-detalle .tabla-envoltura,
+.pieza-dashboard.vista-ampliada .pieza-detalle .tabla-envoltura,
+.pieza-dashboard:fullscreen .procedencia .tabla-envoltura,
+.pieza-dashboard.vista-ampliada .procedencia .tabla-envoltura{
+  position:static;width:auto;max-height:none;box-shadow:none;
+  margin-top:.5rem}
+.pieza-dashboard:fullscreen .tabla-envoltura td:last-child,
+.pieza-dashboard.vista-ampliada .tabla-envoltura td:last-child{
+  min-width:0}
+.pieza-dashboard:fullscreen .detalle-herramientas,
+.pieza-dashboard.vista-ampliada .detalle-herramientas{flex-wrap:wrap}
+.pieza-dashboard:fullscreen .detalle-herramientas .pieza-detalle,
+.pieza-dashboard.vista-ampliada .detalle-herramientas .pieza-detalle{
+  flex:1 1 100%}
+.pieza-dashboard:fullscreen .pieza-cuerpo>.tabla-envoltura,
+.pieza-dashboard.vista-ampliada .pieza-cuerpo>.tabla-envoltura{
+  flex:0 0 auto}
+/* Detalle: cabecera y herramientas justas para que las filas
+   visibles quepan enteras, sin recorte de 3 px. */
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) h3{
+  margin:0;font-size:.92rem;line-height:1.1}
+.dashboard-lienzo .detalle-herramientas{margin:0;gap:.2rem .5rem}
+.dashboard-lienzo .buscador-detalle input{min-height:28px;padding:.1rem .5rem}
+.dashboard-lienzo .detalle-herramientas .pieza-detalle summary{
+  min-height:24px;padding:0}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) th,
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) td{
+  line-height:1.05;padding-top:0;padding-bottom:0}
+/* Detalle legible,
+   objetivos de 44 y guía con resaltado visible. */
+.saltar{min-height:44px;display:inline-flex;align-items:center;
+  box-sizing:border-box}
+.aviso-r-cabecera a,.aviso-r-cabecera button{min-height:44px;
+  display:inline-flex;align-items:center;padding:.35rem .6rem;
+  box-sizing:border-box}
+.dashboard-lienzo .buscador-detalle input,
+.dashboard-lienzo.compacto .buscador-detalle input{
+  min-height:44px;height:44px;padding:.35rem .6rem;box-sizing:border-box}
+.dashboard-lienzo .detalle-herramientas{align-items:center}
+.dashboard-lienzo .total-visible{flex:1 1 240px;min-width:0;
+  overflow-wrap:anywhere}
+.dashboard-lienzo .detalle-herramientas .pieza-detalle summary{
+  min-height:44px;display:inline-flex;align-items:center;padding:0 .2rem}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) table.datos{
+  font-size:.92em}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) th,
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) td{
+  line-height:1.35;padding:.38rem .55rem;vertical-align:top}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.detalle-herramientas) th,
+.dashboard-lienzo.compacto .pieza-dashboard:has(.detalle-herramientas) td{
+  line-height:1.25;padding:.25rem .45rem}
+/* Filas del detalle en una línea legible: sin partir
+   «2026-06-15» ni «pagado» a mitad de palabra; si no cabe, la
+   tabla se desplaza en horizontal y «Ver todas» la da entera.*/
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura table.datos{
+  width:max-content;min-width:100%}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura th,
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura td{
+  white-space:nowrap;overflow-wrap:normal}
+/* El resaltado de la guía va por dentro: el contorno exterior lo
+   recortaba el hueco de la rejilla y no se veía. */
+.guia-destacada{outline:5px solid var(--flujo)!important;
+  outline-offset:-5px;
+  box-shadow:inset 0 0 0 9px color-mix(in srgb,var(--flujo) 22%,transparent)}
+
+/* objetivos de 44 también en menús
+   flotantes, propuestas y summaries de pieza; marca de
+   «Actualizando…» sin tapar el ⛶; enlace de R de 44 en
+   cualquier contexto (cabecera, tarjeta o texto de ayuda). */
+.desplegable-flotante .boton,.propuesta-arranque .boton,
+.salidas-arranque .boton,#menu-dashboard-calcular .boton,
+#menu-dashboard-editar .boton,#menu-dashboard-editar input,
+#menu-dashboard-editar select{min-height:44px;height:auto;
+  display:inline-flex;align-items:center;box-sizing:border-box}
+.dashboard-lienzo .pieza-dashboard summary{min-height:44px;
+  display:inline-flex;align-items:center;box-sizing:border-box}
+.dashboard-lienzo .pieza-dashboard .procedencia{top:0}
+.dashboard-lienzo .pieza-dashboard .procedencia p{top:2.9rem}
+a.boton{min-height:44px;display:inline-flex;align-items:center;
+  box-sizing:border-box}
+#atajos-teclado>summary{min-height:44px;display:flex;
+  align-items:center;cursor:pointer}
+.marca-actualizando{top:3.4rem;right:.6rem;z-index:7;
+  box-shadow:0 6px 18px rgb(0 0 0 / .25)}
+.pieza-dashboard.actualizando{opacity:.75}
+.dashboard-filtros select,.dashboard-filtros input,
+.dashboard-filtros button{min-height:44px;box-sizing:border-box}
+
+/* Una pantalla a 1366×768 también con filtros:
+   cabecera de la app en una fila solo en Dashboard (la franja
+   duplica proyecto/etapa/guardado ya visibles) y filtros en una
+   fila con objetivos de 44, para que el lienzo reciba el alto
+   y los gráficos no queden diminutos. Ningún control se quita. */
+body:has(#etapa-informes.visible) .franja{display:none}
+body:has(#etapa-informes.visible) .barra{flex-wrap:nowrap;gap:.35rem .6rem;
+  padding-top:.25rem;padding-bottom:.25rem;align-items:center}
+body:has(#etapa-informes.visible) .barra .proyecto-actual label,
+body:has(#etapa-informes.visible) .selector-tema label{display:none}
+body:has(#etapa-informes.visible) #selector-proyecto{max-width:230px}
+body:has(#etapa-informes.visible) .selector-tema select{max-width:105px}
+body:has(#etapa-informes.visible) nav.etapas{flex-wrap:nowrap;gap:.15rem}
+body:has(#etapa-informes.visible) nav.etapas button{padding:.35rem .5rem;
+  font-size:.92rem;white-space:nowrap}
+.dashboard-contexto .dashboard-filtros{flex-wrap:nowrap;overflow-x:auto;
+  scrollbar-width:thin;align-items:center;gap:.35rem .7rem}
+.dashboard-filtros label{display:inline-flex;align-items:center;gap:.3rem;
+  min-height:44px;white-space:nowrap}
+.dashboard-filtros input[type=checkbox]{width:24px;height:24px;flex:0 0 auto}
+.dashboard-filtros .filtro-rango input{width:4.6rem}
+.dashboard-filtros select{max-width:11rem}
+.dashboard-contexto{row-gap:.15rem}
+
+
+/* cada grupo no parte por dentro
+   (canal/rango/comparar se partían en dos filas y comían el
+   lienzo); si no cabe, la barra se desplaza en horizontal. */
+.dashboard-contexto .dashboard-filtros>*{flex:0 0 auto;white-space:nowrap}
+.dashboard-filtros .filtro-categoria label{margin-right:.35rem}
+.dashboard-filtros select{max-width:10.5rem}
+.dashboard-filtros [data-comparar-modo]{max-width:9.5rem}
+.dashboard-filtros .boton{padding:.35rem .6rem;white-space:nowrap}
+body:has(#etapa-informes.visible) .barra{font-size:.9rem;overflow:hidden}
+body:has(#etapa-informes.visible) .logo{font-size:1.05rem;flex:0 0 auto}
+body:has(#etapa-informes.visible) #selector-proyecto{max-width:185px}
+body:has(#etapa-informes.visible) .selector-tema select{max-width:92px}
+body:has(#etapa-informes.visible) nav.etapas button{padding:.32rem .42rem;
+  font-size:.86rem}
+body:has(#etapa-informes.visible) .contador-avisos{flex:0 0 auto;
+  padding:.35rem .55rem;font-size:.86rem}
+/* Detalle sin solapes: la celda larga no se monta sobre la
+   siguiente; la tabla se desplaza en horizontal. */
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura td,
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura th{max-width:none}
+
+
+/* Indicador con «Ver los registros detrás» sin recorte:
+   botón de 44 anclado abajo a la derecha y textos con sitio. */
+.dashboard-lienzo .pieza-indicador{position:relative;min-height:100%}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{position:absolute;
+  right:0;bottom:0;min-height:44px;padding:.35rem .7rem;white-space:nowrap}
+.dashboard-lienzo .indicador-resumen{display:block;padding-right:11.5rem}
+.dashboard-lienzo .pieza-alerta strong{display:block;padding-right:8.2rem}
+.dashboard-lienzo .nota-mapa{padding-right:8.2rem}
+.dashboard-lienzo .detalle-herramientas{padding-right:3.4rem}
+.dashboard-contexto .dashboard-filtros select{max-width:9.8rem}
+.dashboard-contexto .dashboard-filtros [data-comparar-modo]{max-width:9rem}
+.dashboard-filtros .filtro-rango input{width:4.2rem;padding:.35rem .4rem}
+body:has(#etapa-informes.visible) nav.etapas button{font-size:.82rem;padding:.32rem .36rem}
+body:has(#etapa-informes.visible) #selector-proyecto{max-width:168px}
+
+
+/* Indicador en dos columnas: cifra/comparación/resumen a la
+   izquierda y «Ver los registros detrás» a la derecha, sin
+   montarse sobre la comparación. */
+.dashboard-lienzo .pieza-indicador{display:grid;
+  grid-template-columns:minmax(0,1fr) auto;column-gap:.6rem;align-items:end}
+.dashboard-lienzo .pieza-indicador .indicador-valor{grid-column:1}
+.dashboard-lienzo .pieza-indicador .indicador-comparacion{grid-column:1}
+.dashboard-lienzo .pieza-indicador .indicador-resumen{grid-column:1;padding-right:0}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{position:static;
+  grid-column:2;grid-row:1 / span 3;align-self:end;max-width:9.5rem;
+  white-space:normal;line-height:1.15;text-align:center}
+.marca-actualizando{top:.35rem;left:50%;right:auto;transform:translateX(-50%)}
+
+
+.dashboard-contexto .dashboard-filtros{gap:.3rem .45rem;font-size:.93rem}
+.dashboard-contexto .dashboard-filtros select{max-width:8.9rem}
+.dashboard-contexto .dashboard-filtros [data-comparar-modo]{max-width:8.4rem}
+.dashboard-filtros .filtro-rango input{width:3.7rem}
+
+
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{max-width:7.6rem;font-size:.86rem}
+
+
+.dashboard-contexto .dashboard-filtros{gap:.3rem .38rem}
+.dashboard-contexto .dashboard-filtros select{max-width:8.3rem}
+.dashboard-contexto .dashboard-filtros [data-comparar-modo]{max-width:7.9rem}
+
+/* Legibilidad de verdad a 1366×768.
+   Desglose en lista, filtros sin scroll horizontal con Comparar
+   visible, guía en el flujo sin tapar alertas, procedencia
+   flotante sin tapar la cifra ni los botones. */
+.dashboard-contexto{flex-wrap:wrap;overflow:visible;white-space:normal;
+  row-gap:.2rem}
+.dashboard-contexto #dashboard-contexto-texto{flex:1 1 360px;flex-wrap:wrap;
+  overflow:visible}
+.dashboard-contexto .dashboard-filtros{flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;
+  overflow:visible;margin-left:0;align-items:center}
+.dashboard-contexto .dashboard-filtros>*{flex:0 1 auto;white-space:normal}
+.dashboard-filtros .comparar-dashboard{display:inline-flex;flex-wrap:nowrap;flex:0 0 auto;
+  gap:.3rem;align-items:center;margin-left:auto}
+.dashboard-filtros select{max-width:14rem;flex:0 0 auto;width:auto}
+.dashboard-filtros [data-filtro-panel]{width:13.4rem;min-width:13.4rem}
+.dashboard-filtros [data-comparar-modo]{width:9.5rem;max-width:9.5rem;min-width:9.5rem}
+.dashboard-filtros [data-comparar-objetivo]{width:7rem}.dashboard-filtros :focus-visible, .desglose-lista:focus-visible, .anillo-leyenda:focus-visible, .pieza-asa:focus-visible {outline:3px solid var(--flujo);outline-offset:2px;
+  scroll-margin:4rem}
+
+.filtro-categoria{position:relative;display:inline-flex}
+.filtro-categoria-boton{min-height:44px;display:inline-flex;align-items:center;
+  gap:.3rem;padding:.35rem .7rem;border:1px solid var(--borde-control);
+  border-radius:var(--radio-control);cursor:pointer;background:var(--superficie);
+  color:inherit;font:inherit;font-weight:600}
+.filtro-categoria-panel[hidden]{display:none}
+.filtro-rango-error{color:var(--peligro,var(--kaifer-danger));font-weight:600;
+  white-space:normal;max-width:26rem}
+.dashboard-filtros input[aria-invalid="true"]{border:2px solid var(--peligro,var(--kaifer-danger))}
+.comparar-ayuda{white-space:normal;max-width:24rem;font-size:.88em}
+.orden-detalle{background:none;border:0;color:inherit;font:inherit;
+  font-weight:inherit;cursor:pointer;padding:.2rem .1rem;text-align:left;
+  min-height:32px}
+.orden-detalle:focus-visible{outline:3px solid var(--flujo);outline-offset:1px}
+.filtro-categoria-panel{position:absolute;z-index:60;top:calc(100% + .25rem);
+  left:0;width:min(92vw,430px);max-height:52vh;overflow:auto;
+  background:var(--superficie);border:1px solid var(--linea);
+  border-radius:var(--radio);box-shadow:0 18px 44px rgb(0 0 0 / .25);
+  padding:.4rem}
+.filtro-categoria-panel label{display:flex;align-items:center;gap:.5rem;
+  min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:.15rem .3rem}
+.dashboard-filtros .filtro-categoria-panel input[type=checkbox]{
+  width:44px;height:44px;flex:0 0 44px;accent-color:var(--flujo-oscuro)}
+.dashboard-lienzo .pieza-dashboard{overflow:hidden}
+.dashboard-lienzo .pieza-dashboard:has(.procedencia[open]){
+  overflow:visible;z-index:40;position:relative}
+.pieza-dashboard .procedencia{position:absolute;right:3.6rem;top:.15rem;
+  z-index:45;margin:0;padding:0}
+.pieza-dashboard .procedencia summary{min-height:44px;font-size:.88rem;display:inline-flex;
+  align-items:center;padding:0 .3rem;background:var(--superficie);
+  border-radius:var(--radio-control)}
+.pieza-dashboard .procedencia>p,.pieza-dashboard .procedencia>.tabla-envoltura{
+  position:absolute;right:-3rem;top:2.85rem;width:min(430px,calc(100vw - 2rem));
+  max-height:58vh;overflow:auto;white-space:normal;
+  background:color-mix(in srgb,var(--superficie) 96%,transparent);
+  backdrop-filter:blur(8px);border:1px solid var(--linea);
+  border-radius:var(--radio);padding:.65rem .8rem;
+  box-shadow:0 18px 44px rgb(0 0 0 / .28);color:var(--tinta);z-index:46}
+.pieza-dashboard .procedencia>.tabla-envoltura{top:auto}
+.dashboard-contexto .procedencia{position:relative;margin-left:0}
+.dashboard-contexto .procedencia>p{right:0;top:2.85rem}
+.dashboard-lienzo .pieza-dashboard h3{padding-right:11rem}
+.dashboard-lienzo .nota-mapa{padding-right:0;margin:.05rem 0 .2rem;
+  font-size:.82em;line-height:1.25;max-height:2.5em;overflow:hidden}
+.dashboard-lienzo .pieza-alerta strong{padding-right:0}
+.desglose-lista{overflow:auto;min-height:0;flex:1 1 auto;
+  display:flex;flex-direction:column;gap:.18rem;padding-right:.2rem}
+.desglose-fila{display:grid;grid-template-columns:minmax(10rem,52%) 1fr auto;font-size:.88rem;
+  gap:.55rem;align-items:center;width:100%;min-height:28px;
+  padding:.16rem .35rem;border:0;border-radius:.35rem;background:transparent;
+  color:inherit;font:inherit;text-align:left;box-sizing:border-box}
+button.desglose-fila,button.anillo-fila{cursor:pointer}
+button.desglose-fila:hover,button.anillo-fila:hover{
+  background:color-mix(in srgb,var(--flujo) 12%,transparent)}
+.desglose-nombre{overflow-wrap:anywhere;line-height:1.25}
+.desglose-pista{display:block;height:14px;border-radius:999px;
+  background:color-mix(in srgb,var(--flujo) 16%,transparent);overflow:hidden}
+.desglose-barra{display:block;height:100%;border-radius:999px;
+  background:var(--flujo)}
+.desglose-barra.negativa{background:var(--kaifer-accent)}
+.desglose-valor{font-weight:700;white-space:nowrap}
+.desglose-ayuda{margin:.15rem 0 0;font-size:.82em}
+.anillo-envoltura{display:grid;grid-template-columns:minmax(110px,36%) 1fr;
+  gap:.6rem;min-height:0;flex:1 1 auto;align-items:stretch}
+.anillo-grafico{min-height:88px}
+.anillo-leyenda{overflow:auto;min-height:0;display:flex;
+  flex-direction:column;gap:.15rem;padding-right:.2rem}
+.anillo-fila{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem;font-size:.88rem;
+  align-items:center;width:100%;min-height:30px;padding:.22rem .35rem;
+  border:0;border-radius:.35rem;background:transparent;color:inherit;
+  font:inherit;text-align:left;box-sizing:border-box}
+.anillo-punto{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+.anillo-punto.serie-0{background:#5470c6}.anillo-punto.serie-1{background:#91cc75}
+.anillo-punto.serie-2{background:#fac858}.anillo-punto.serie-3{background:#ee6666}
+.anillo-punto.serie-4{background:#73c0de}.anillo-punto.serie-5{background:#3ba272}
+.pieza-asa{min-height:44px;display:inline-flex;align-items:center;
+  padding:.35rem .6rem;border:1px solid var(--borde-control);
+  border-radius:var(--radio-control);background:var(--superficie);
+  color:inherit;font:inherit;cursor:grab}
+.dashboard-lienzo .detalle-herramientas{padding-right:0;flex-wrap:wrap}
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) th,
+.dashboard-lienzo .pieza-dashboard:has(.detalle-herramientas) td{
+  line-height:1.25;padding:.22rem .5rem;font-size:.92em}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{max-width:none;font-size:.84rem;line-height:1.2;white-space:nowrap;padding:.35rem .55rem}
+.dashboard-lienzo .indicador-resumen{font-size:.86em;line-height:1.25}
+.dashboard-contexto{padding:.25rem .7rem;margin:.15rem 0;align-content:start;row-gap:.2rem}
+.dashboard-contexto .procedencia summary{min-height:32px}
+.dashboard-contexto #dashboard-contexto-texto{min-height:0}
+.dashboard-filtros{gap:.25rem .3rem}
+#etapa-informes .dashboard-contexto .dashboard-filtros{margin:0;padding:0}
+.dashboard-contexto #dashboard-contexto-texto{align-items:center;line-height:1.25}
+.grid-stack-item:has(.procedencia[open]),.grid-stack-item:has(.procedencia[open]) .grid-stack-item-content{overflow:visible!important;z-index:50}
+.dashboard-filtros .filtro-rango input{width:3.4rem;padding:.35rem .3rem}
+.dashboard-lienzo .indicador-valor{font-size:calc(clamp(1.35rem,2vw,1.8rem) * var(--zoom-panel,1))}
+.dashboard-lienzo .pieza-cuerpo{display:flex;flex-direction:column;min-height:0;flex:1}
+.dashboard-lienzo .pieza-cuerpo>.tabla-envoltura{overflow:auto;min-height:0}
+
+/* Nada tapa el texto de la pieza. Procedencia
+   arriba a la derecha con su sitio reservado en nota, alerta,
+   detalle indicador; «Ver filas detrás» abajo a la derecha sin
+   montarse sobre la comparación; desglose compacto de una línea
+   por nombre (completo en title y aria-label) para ver más de 2
+   categorías; pantalla completa limpia y detallada. */
+.dashboard-lienzo .pieza-dashboard .procedencia{top:.15rem;right:4.7rem;
+  bottom:auto;left:auto;z-index:6}
+.dashboard-lienzo .pieza-dashboard .procedencia summary{min-height:44px;
+  display:inline-flex;align-items:center;padding:0 .45rem;
+  background:var(--superficie);border-radius:var(--radio-control)}
+.dashboard-lienzo .pieza-indicador{display:block;position:relative;
+  min-height:100%;padding-right:0}
+.dashboard-lienzo .pieza-dashboard .indicador-valor{font-size:1.4rem;line-height:1.1;
+  max-width:calc(100% - 9.8rem)}
+.dashboard-lienzo .pieza-dashboard .indicador-comparacion,
+.dashboard-lienzo .pieza-dashboard .indicador-resumen{max-width:calc(100% - 9.8rem);
+  display:block;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-size:.8rem;line-height:1.25}
+.dashboard-lienzo .detalle-herramientas{flex-wrap:wrap}
+.dashboard-lienzo .detalle-herramientas>*{min-width:0}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{position:absolute;
+  right:0;bottom:0;min-height:44px;max-width:9.2rem;white-space:normal;
+  line-height:1.15;text-align:center;padding:.3rem .55rem}
+.dashboard-lienzo .pieza-dashboard .nota-mapa{padding-right:9.5rem;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-height:none}
+.dashboard-lienzo .pieza-dashboard .pieza-alerta strong,
+.dashboard-lienzo .pieza-dashboard .pieza-alerta p{padding-right:9rem}
+.dashboard-lienzo .pieza-dashboard .detalle-herramientas{padding-right:9.5rem}
+.dashboard-lienzo .desglose-fila{grid-template-columns:minmax(0,1fr) 110px auto;
+  min-height:26px;padding:.12rem .35rem;font-size:.85rem;gap:.5rem}
+.dashboard-lienzo .desglose-nombre{white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;line-height:1.2}
+.dashboard-lienzo .desglose-pista{height:10px}
+.dashboard-lienzo .anillo-fila{min-height:26px;padding:.12rem .35rem;
+  font-size:.85rem}
+.pieza-dashboard.vista-ampliada{position:fixed;inset:1rem;z-index:120;
+  overflow:auto;padding:1.4rem 1.6rem;background:var(--superficie);
+  border:2px solid var(--flujo);border-radius:var(--radio);
+  box-shadow:0 24px 64px -16px rgb(0 0 0/.6);height:auto}
+.dashboard-lienzo .pieza-dashboard:fullscreen{overflow:auto;
+  padding:1.4rem 1.6rem;background:var(--superficie);
+  width:100%;height:100%;box-sizing:border-box}
+.pieza-dashboard:fullscreen h3,.pieza-dashboard.vista-ampliada h3{
+  font-size:1.5rem;white-space:normal;padding-right:15rem;line-height:1.2}
+.pieza-dashboard:fullscreen .procedencia,
+.pieza-dashboard.vista-ampliada .procedencia{position:static!important;
+  margin-top:1rem}
+.pieza-dashboard:fullscreen .procedencia>p,
+.pieza-dashboard.vista-ampliada .procedencia>p{position:static!important;
+  width:auto;max-height:none;box-shadow:none;border:0;padding:.3rem 0;
+  background:transparent}
+.pieza-dashboard:fullscreen .pieza-indicador,
+.pieza-dashboard.vista-ampliada .pieza-indicador{display:block;padding-right:0}
+.pieza-dashboard:fullscreen .indicador-valor,
+.pieza-dashboard.vista-ampliada .indicador-valor{font-size:2.6rem;
+  max-width:none}
+.pieza-dashboard:fullscreen .indicador-comparacion,
+.pieza-dashboard.vista-ampliada .indicador-comparacion,
+.pieza-dashboard:fullscreen .indicador-resumen,
+.pieza-dashboard.vista-ampliada .indicador-resumen{max-width:none;
+  font-size:1.05rem}
+.pieza-dashboard:fullscreen .pieza-indicador [data-detalle-cifra],
+.pieza-dashboard.vista-ampliada .pieza-indicador [data-detalle-cifra]{
+  position:static;margin-top:.7rem;max-width:none;min-height:44px}
+.pieza-dashboard:fullscreen .nota-mapa,
+.pieza-dashboard.vista-ampliada .nota-mapa{white-space:normal;
+  padding-right:0;overflow:visible}
+.pieza-dashboard:fullscreen .pieza-alerta strong,
+.pieza-dashboard.vista-ampliada .pieza-alerta strong,
+.pieza-dashboard:fullscreen .pieza-alerta p,
+.pieza-dashboard.vista-ampliada .pieza-alerta p{padding-right:0}
+.pieza-dashboard:fullscreen .detalle-herramientas,
+.pieza-dashboard.vista-ampliada .detalle-herramientas{padding-right:0;
+  flex-wrap:wrap}
+.pieza-dashboard:fullscreen .boton-salir-completa,
+.pieza-dashboard.vista-ampliada .boton-salir-completa{display:inline-flex;
+  position:absolute;top:1rem;right:5.2rem;z-index:7;min-height:44px;
+  align-items:center}
+.pieza-dashboard:fullscreen .boton-pieza-completa,
+.pieza-dashboard.vista-ampliada .boton-pieza-completa{top:1rem;right:1rem}
+.pieza-dashboard:fullscreen .pieza-ampliada-detalle,
+.pieza-dashboard.vista-ampliada .pieza-ampliada-detalle{display:block;
+  margin-top:1rem;line-height:1.55;max-width:78ch}
+.pieza-dashboard:fullscreen .pieza-grafico,
+.pieza-dashboard.vista-ampliada .pieza-grafico{height:52vh;min-height:280px}
+.pieza-dashboard:fullscreen .desglose-lista,
+.pieza-dashboard.vista-ampliada .desglose-lista{max-height:56vh}
+.pieza-dashboard:fullscreen .desglose-nombre,
+.pieza-dashboard.vista-ampliada .desglose-nombre{white-space:normal;
+  overflow:visible}
+.pieza-dashboard:fullscreen .tabla-envoltura,
+.pieza-dashboard.vista-ampliada .tabla-envoltura{overflow:auto;
+  max-height:62vh}
+.pieza-dashboard:fullscreen .pieza-detalle,
+.pieza-dashboard.vista-ampliada .pieza-detalle{position:static;margin-top:1rem}
+.pieza-dashboard:fullscreen .pieza-detalle .tabla-envoltura,
+.pieza-dashboard.vista-ampliada .pieza-detalle .tabla-envoltura{
+  position:static;width:auto;max-height:56vh;box-shadow:none}
+
+
+@media print{.barra-dashboard, .dashboard-filtros, .dashboard-contexto, .dashboard-barra-edicion, .pieza-barra-edicion, .boton-pieza-completa, .boton-salir-completa, .pieza-acciones-ver, #dashboard-inspector {display:none!important}
+
+}
+/* Mapa y avisos legibles en tarjeta. */
+.dashboard-lienzo .nota-mapa{padding-right:0;white-space:normal;
+  overflow:visible;text-overflow:clip;max-width:none;line-height:1.25}
+.dashboard-lienzo .indicador-resumen{display:block;margin-left:0;
+  white-space:normal;overflow:visible;text-overflow:clip}
+.dashboard-lienzo .pieza-alerta{overflow:auto;font-size:.92em;
+  line-height:1.3}
+.dashboard-lienzo .pieza-dashboard>h3{padding-right:9.5rem}
+.dashboard-lienzo .mapa-migas{margin:0;gap:.25rem}
+.dashboard-lienzo .mapa-migas .boton{min-height:30px;padding:.1rem .5rem}
+.dashboard-lienzo .pieza-cuerpo>.mapa-geo{flex:0 0 138px;
+  min-height:138px;height:138px}
+.dashboard-lienzo .mapa-tabla{flex:0 0 74px;max-height:74px;
+  overflow:auto;position:relative;z-index:2}
+.dashboard-lienzo .mapa-fila{min-height:34px}
+.dashboard-lienzo .mapa-fila .boton{min-height:30px;padding:.1rem .45rem}
+.dashboard-lienzo .pieza-cuerpo>p.suave:last-child{font-size:.72em;
+  margin:0;line-height:1.15}
+/* Sin elipsis ni solapes. */
+.dashboard-lienzo .indicador-resumen,.dashboard-lienzo .nota-mapa{
+  white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;max-width:none!important}
+.dashboard-lienzo .pieza-dashboard .procedencia{position:static!important;
+  margin-top:auto;align-self:flex-end}
+.dashboard-lienzo .pieza-dashboard>h3{padding-right:2.2rem}
+.dashboard-lienzo .mapa-envoltura{display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.5rem;
+  flex:1 1 auto;min-height:0}
+.dashboard-lienzo .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  height:100%;min-height:150px}
+.dashboard-lienzo .mapa-envoltura>.mapa-tabla{max-height:none;height:100%}
+.dashboard-lienzo .mapa-fuente{font-size:.7em;margin:0}
+
+.dashboard-lienzo .indicador-resumen{padding-right:8.2rem}
+.dashboard-lienzo .pieza-alerta{font-size:.86em;line-height:1.25}
+.dashboard-lienzo .mapa-envoltura{height:128px;flex:0 0 128px}
+.dashboard-lienzo .mapa-envoltura>.mapa-geo{min-height:128px}
+.dashboard-lienzo .mapa-tabla{display:block}
+.dashboard-lienzo .mapa-fila{height:42px;min-height:42px;overflow:hidden}
+/* Especificidad ganadora. */
+.dashboard-lienzo .pieza-dashboard .indicador-resumen{
+  white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;max-width:none!important;
+  padding-right:9.8rem}
+.dashboard-lienzo .pieza-dashboard .pieza-alerta strong,
+.dashboard-lienzo .pieza-dashboard .pieza-alerta p{padding-right:0}
+.dashboard-lienzo .pieza-alerta{font-size:.82em}
+.dashboard-lienzo .desglose-fila.mapa-fila{
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+  font-size:.78rem;gap:.3rem;height:42px}
+.dashboard-lienzo .mapa-fila .boton{font-size:.78rem;padding:.1rem .35rem}
+.dashboard-lienzo .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:128px;height:128px}
+
+.dashboard-lienzo .desglose-fila.mapa-fila{flex:0 0 42px}
+.dashboard-lienzo .pieza-alerta strong{padding-right:2.6rem;
+  white-space:normal;overflow:visible}
+.dashboard-lienzo .pieza-alerta{font-size:.8em}
+/* Contenido cabe en tarjeta. */
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{
+  position:static;float:right;min-height:32px;margin-top:.15rem}
+.dashboard-lienzo .pieza-alerta p{margin:.15rem 0}
+.dashboard-lienzo .mapa-envoltura{height:96px;flex:0 0 96px}
+.dashboard-lienzo .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:96px;height:96px}
+.dashboard-lienzo .desglose-fila.mapa-fila{flex:0 0 46px;height:46px;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"nombre valor" "ver filtrar"}
+.dashboard-lienzo .mapa-fila .desglose-nombre{grid-area:nombre}
+.dashboard-lienzo .mapa-fila .desglose-valor{grid-area:valor}
+.dashboard-lienzo .mapa-fila [data-geo-drill]{grid-area:ver}
+.dashboard-lienzo .mapa-fila [data-geo-filtrar]{grid-area:filtrar}
+.dashboard-lienzo .mapa-fila .boton{min-height:24px;font-size:.72rem}
+/* Tarjetas con alto real. */
+.dashboard-lienzo .mapa-envoltura{height:150px;flex:0 0 150px}
+.dashboard-lienzo .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:150px;height:150px}
+.dashboard-lienzo .pieza-dashboard .pieza-alerta strong{
+  padding-right:2.6rem}
+/*.11.87 compacto. */
+.dashboard-lienzo .mapa-envoltura{height:104px;flex:0 0 104px}
+.dashboard-lienzo .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:104px;height:104px}
+.dashboard-lienzo .desglose-fila.mapa-fila{flex:0 0 34px;height:34px;
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+  grid-template-areas:none;font-size:.76rem}
+.dashboard-lienzo .mapa-fila .desglose-nombre,
+.dashboard-lienzo .mapa-fila .desglose-valor,
+.dashboard-lienzo .mapa-fila [data-geo-drill],
+.dashboard-lienzo .mapa-fila [data-geo-filtrar]{grid-area:auto}
+
+.dashboard-lienzo .mapa-fila .desglose-nombre{white-space:normal;
+  overflow:visible;text-overflow:clip;overflow-wrap:anywhere}/* Visual · ventanas flotantes: ventanas flotantes
+   opacas {position:fixed;z-index:90;margin:0;
+  background:var(--superficie);color:var(--tinta);
+  backdrop-filter:none;border:2px solid var(--flujo);
+  border-radius:var(--radio);box-shadow:0 18px 48px -12px rgb(0 0 0/.55);
+  padding:.85rem 1rem;max-height:calc(100dvh - 1rem);overflow:auto}
+
+.desplegable-flotante{background:var(--superficie);backdrop-filter:none;
+  max-width:min(92vw,360px);max-height:calc(100dvh - 10rem)}
+#menu-dashboard-calcular{max-width:min(94vw,520px)}
+.filtro-categoria-panel{background:var(--superficie);backdrop-filter:none}
+.pieza-dashboard .procedencia>p,.pieza-dashboard .procedencia>.tabla-envoltura{
+  background:var(--superficie);backdrop-filter:none}
+/* Sin truncados importantes: título, comparación, resumen, nota,
+   contexto y aviso de panel largo enteros o envolviendo. */
+.dashboard-lienzo .pieza-dashboard>h3,
+.dashboard-lienzo .pieza-dashboard .indicador-comparacion,
+.dashboard-lienzo .pieza-dashboard .indicador-resumen,
+.dashboard-lienzo .desglose-nombre,
+#dashboard-una-pantalla,.pestana-panel,#dashboard-guardado,
+.dashboard-contexto #dashboard-contexto-texto>span{
+  white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;overflow-wrap:anywhere;
+  max-width:none!important}
+.pestana-panel{max-width:260px;height:auto;min-height:44px}
+#dashboard-una-pantalla{flex:1 1 100%}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{
+  position:static!important;float:right;margin-top:-1.55rem;
+  display:inline-block;min-height:28px;padding:.12rem .55rem;
+  font-size:.82rem}
+.dashboard-lienzo .pieza-dashboard .indicador-valor{font-size:1.3rem}
+.dashboard-lienzo .pieza-dashboard .indicador-comparacion{font-size:.78rem}
+/* Ayuda pedida: ventana flotante opaca sobre la pestaña actual. */
+#dialogo-ayuda{background:var(--superficie);color:var(--tinta);
+  max-width:min(92vw,640px);max-height:calc(100dvh - 2rem);overflow:auto}
+
+/* Edición/procedencia · inspector flotante opaco
+   adaptativo,  ventana
+   opaca pedida por la persona, al lado contrario de la pieza, sin
+   reflujo del lienzo ni mover piezas guardadas.*/
+#dialogo-modificar-pieza.inspector-flotante{position:fixed;z-index:96;
+  width:min(92vw,380px);max-height:calc(100dvh - 1rem);overflow:auto;
+  margin:0;padding:1rem 1.1rem;background:var(--superficie);
+  color:var(--tinta);border:2px solid var(--flujo);
+  border-radius:var(--radio);box-shadow:0 18px 48px -12px rgb(0 0 0/.55)}
+#dialogo-modificar-pieza .inspector-cabecera{display:flex;gap:.6rem;
+  align-items:flex-start;justify-content:space-between}
+#dialogo-modificar-pieza .inspector-cabecera h2{margin:.1rem 0 .3rem;
+  font-size:1.15rem}
+#dialogo-modificar-pieza .inspector-nota{margin:.2rem 0 .4rem}
+#modificar-pieza-campos label{display:flex;flex-direction:column;
+  gap:.3rem;margin:.65rem 0;font-weight:600}
+#modificar-pieza-campos label.casilla{flex-direction:row;align-items:center;
+  gap:.5rem;min-height:44px}
+#modificar-pieza-campos label.casilla input{width:24px;height:24px;
+  min-height:22px;flex:0 0 auto}
+#modificar-pieza-campos input,#modificar-pieza-campos select,
+#modificar-pieza-campos textarea{width:100%;box-sizing:border-box;
+  min-height:44px}
+#modificar-pieza-procedencia{border-top:1px solid var(--linea);
+  margin-top:.8rem;padding-top:.6rem}
+#modificar-pieza-procedencia h3{margin:.1rem 0 .35rem;font-size:1rem}
+#modificar-pieza-procedencia .tabla-envoltura{max-height:220px;overflow:auto}
+#dialogo-modificar-pieza .inspector-acciones{display:flex;flex-wrap:wrap;
+  gap:.45rem;margin-top:.8rem}
+#dialogo-modificar-pieza .inspector-panel{border-top:1px solid var(--linea);
+  margin-top:.8rem;padding-top:.7rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.dashboard-procedencia-flotante{position:fixed;z-index:96;
+  width:min(92vw,400px);max-height:calc(100dvh - 1rem);overflow:auto;
+  padding:1rem 1.1rem;background:var(--superficie);color:var(--tinta);
+  border:2px solid var(--flujo);border-radius:var(--radio);
+  box-shadow:0 18px 48px -12px rgb(0 0 0/.55)}
+.dashboard-procedencia-flotante[hidden]{display:none}
+.dashboard-procedencia-flotante h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.dashboard-procedencia-flotante .tabla-envoltura{max-height:300px;overflow:auto}
+.dashboard-lienzo .pieza-dashboard .boton-procedencia{position:absolute;
+  top:.15rem;right:3.9rem;z-index:6;min-height:44px;padding:.2rem .55rem;
+  font-size:.88rem;font-weight:600}
+.dashboard-lienzo.editando .pieza-dashboard .boton-procedencia{display:none}
+.pieza-dashboard:fullscreen .boton-procedencia,
+.pieza-dashboard.vista-ampliada .boton-procedencia{position:static;
+  margin-top:1rem;align-self:flex-start;width:auto}
+.dashboard-lienzo:not(.editando) .pieza-cuerpo>.pieza-alerta{
+  padding-right:10.8rem}
+.pieza-dashboard.seleccionada{outline:3px solid var(--flujo);
+  outline-offset:-3px}
+@media (max-width:720px){
+  #dialogo-modificar-pieza.inspector-flotante,
+  .dashboard-procedencia-flotante{left:.5rem!important;right:.5rem!important;
+    width:auto}
+}
+/* Foco grueso ámbar nunca tapado y resumen
+   textual visible por gráfico. --aviso es var(--kaifer-warning) en claro
+   (6,30:1 sobre crema) y var(--kaifer-warning) en oscuro. */
+#etapa-informes :focus-visible{outline:4px solid var(--aviso);
+  outline-offset:2px;scroll-margin:5rem;position:relative;z-index:8}
+#etapa-informes .pieza-dashboard:focus-visible,
+#etapa-informes .tabla-envoltura:focus-visible,
+#etapa-informes .desglose-lista:focus-visible,
+#etapa-informes .anillo-leyenda:focus-visible{outline-offset:-4px}
+.dashboard-lienzo .resumen-grafico{margin:.05rem 0 .25rem;
+  font-size:.84em;line-height:1.3;white-space:normal;
+  overflow:visible;text-overflow:clip;max-width:none;
+  overflow-wrap:anywhere;color:var(--tinta)}
+.boton-cifras-exactas{background:none;border:0;padding:.15rem .25rem;
+  min-height:32px;color:var(--flujo-oscuro);font:inherit;
+  font-weight:600;text-decoration:underline;cursor:pointer}
+#dashboard-propuestas h2{margin:.2rem 0 .05rem;font-size:.94rem}
+.desplegable-flotante h2{margin:.2rem 0 0;font-size:1rem}
+@media (forced-colors:active){
+  #etapa-informes :focus-visible{outline:4px solid Highlight}
+}
+/* Cabecera de pieza en flujo. «De dónde
+   sale» y pantalla completa reservan su sitio y ya no tapan la
+   leyenda del anillo, la primera barra del top 10 ni la alerta.
+   La guía flotante y los desplegables opacos no se tocan. */
+.pieza-cabecera{display:flex;align-items:flex-start;flex-wrap:wrap;
+  gap:.3rem;flex:0 0 auto;min-width:0}
+.dashboard-lienzo .pieza-dashboard .pieza-cabecera h3,
+.capitulo-historia .pieza-dashboard .pieza-cabecera h3{
+  flex:1 1 7rem;min-width:0;margin:0;padding-right:0!important}
+.dashboard-lienzo .pieza-dashboard .pieza-cabecera .boton-procedencia,
+.capitulo-historia .pieza-dashboard .pieza-cabecera .boton-procedencia{
+  position:static;flex:0 0 auto;min-height:36px;
+  padding:.2rem .5rem;font-size:.84rem}
+.dashboard-lienzo .pieza-dashboard .pieza-cabecera .boton-pieza-completa,
+.capitulo-historia .pieza-dashboard .pieza-cabecera .boton-pieza-completa{
+  position:static;flex:0 0 auto;width:36px;height:36px;
+  min-width:36px;min-height:36px;padding:0}
+.dashboard-lienzo.editando .pieza-cabecera h3{display:none}
+.dashboard-lienzo.editando .pieza-cabecera .pieza-barra-edicion{
+  flex:1 1 100%;order:3;margin:.1rem 0 .3rem}
+.dashboard-lienzo:not(.editando) .pieza-cuerpo>.pieza-alerta{
+  padding-right:.8rem}
+.dashboard-lienzo .pieza-dashboard .pieza-alerta strong,
+.dashboard-lienzo .pieza-dashboard .pieza-alerta p{padding-right:0}
+.dashboard-lienzo .pieza-dashboard .indicador-valor,
+.dashboard-lienzo .pieza-dashboard .indicador-comparacion,
+.dashboard-lienzo .pieza-dashboard .indicador-resumen{
+  max-width:none;padding-right:0}
+.dashboard-lienzo .pieza-indicador [data-detalle-cifra]{
+  float:none;margin-top:.15rem}
+.dashboard-lienzo .desglose-lista{gap:.08rem}
+.dashboard-lienzo .desglose-fila{min-height:22px;
+  padding:.08rem .3rem;font-size:.82rem;line-height:1.15}
+.dashboard-lienzo .anillo-leyenda{gap:.08rem}
+.dashboard-lienzo .anillo-fila{min-height:22px;
+  padding:.08rem .3rem;font-size:.82rem;line-height:1.15}
+.dashboard-lienzo.compacto .pieza-dashboard{padding:.28rem .55rem}
+.dashboard-lienzo.compacto .pieza-cabecera{gap:.22rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera h3{
+  font-size:.84rem;line-height:1.12}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-procedencia{
+  min-height:30px;padding:.1rem .38rem;font-size:.76rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-pieza-completa{
+  width:30px;height:30px;min-width:30px;min-height:30px;font-size:.9rem}
+.dashboard-lienzo.compacto .pieza-dashboard .indicador-valor{
+  font-size:1.12rem;line-height:1.05}
+.dashboard-lienzo.compacto .indicador-comparacion,
+.dashboard-lienzo.compacto .indicador-resumen{
+  font-size:.72em;line-height:1.12}
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  min-height:26px;padding:.08rem .42rem;font-size:.76rem}
+.dashboard-lienzo.compacto .desglose-fila,
+.dashboard-lienzo.compacto .anillo-fila{
+  min-height:20px;padding:.05rem .28rem;font-size:.78rem}
+.dashboard-lienzo.compacto .resumen-grafico{
+  font-size:.76em;line-height:1.18;margin:.02rem 0 .12rem}
+.dashboard-lienzo.compacto .pieza-alerta{
+  font-size:.8em;line-height:1.18;padding:.45rem .55rem}
+.dashboard-lienzo.compacto .pieza-cuerpo>.pieza-grafico{min-height:24px}
+.dashboard-lienzo.compacto .detalle-herramientas{gap:.15rem .35rem}
+.dashboard-lienzo.compacto .buscador-detalle input{min-height:24px}
+.dashboard-lienzo.compacto .pieza-detalle summary{min-height:24px}
+.pieza-dashboard:fullscreen .pieza-cabecera,
+.pieza-dashboard.vista-ampliada .pieza-cabecera{align-items:center}
+.pieza-dashboard:fullscreen .pieza-cabecera h3,
+.pieza-dashboard.vista-ampliada .pieza-cabecera h3{
+  padding-right:0!important}
+.pieza-dashboard:fullscreen .pieza-cabecera .boton-procedencia,
+.pieza-dashboard.vista-ampliada .pieza-cabecera .boton-procedencia{
+  position:static;margin:0;min-height:44px;width:auto}
+.pieza-dashboard:fullscreen .pieza-cabecera .boton-pieza-completa,
+.pieza-dashboard.vista-ampliada .pieza-cabecera .boton-pieza-completa{
+  position:static;width:44px;height:44px;min-width:44px;min-height:44px}
+.pieza-dashboard:fullscreen .pieza-cabecera .boton-salir-completa,
+.pieza-dashboard.vista-ampliada .pieza-cabecera .boton-salir-completa{
+  position:static;display:inline-flex;min-height:44px;align-items:center}
+/*Segunda pasada visual elegida 1366×768: el
+   compacto entra también con celda 52 y el contenido cabe sin
+   tapar comparación, leyenda, mapa ni detalle. */
+@media (max-height:820px){
+  #etapa-informes .barra-dashboard{gap:.35rem;margin:.25rem 0}
+  #etapa-informes .barra-dashboard .boton,
+  #etapa-informes .pestana-panel{height:36px;min-height:36px;
+    padding:.25rem .6rem}
+  .dashboard-contexto{padding:.25rem .6rem;row-gap:.25rem}
+  .dashboard-contexto #dashboard-contexto-texto{
+    font-size:.88rem;line-height:1.2}
+  .dashboard-filtros{gap:.25rem .4rem}
+  .dashboard-filtros select,.dashboard-filtros input,
+  .dashboard-filtros button{min-height:36px}
+}
+.dashboard-lienzo.compacto .pieza-dashboard{padding:.25rem .5rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera h3{
+  font-size:.82rem;line-height:1.1}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-procedencia{
+  min-height:26px;padding:.05rem .38rem;font-size:.74rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-pieza-completa{
+  width:26px;height:26px;min-width:26px;min-height:26px;font-size:.85rem}
+.dashboard-lienzo.compacto .pieza-indicador{
+  position:relative;padding-right:7.1rem;min-height:0}
+.dashboard-lienzo.compacto .pieza-dashboard .indicador-valor{
+  font-size:1.05rem;line-height:1.05}
+.dashboard-lienzo.compacto .indicador-comparacion,
+.dashboard-lienzo.compacto .indicador-resumen{
+  font-size:.7em;line-height:1.08}
+.dashboard-lienzo.compacto .indicador-resumen{
+  max-height:3.3em;overflow:auto;scrollbar-width:thin}
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  position:absolute;right:0;bottom:0;min-height:24px;
+  max-width:6.9rem;padding:.05rem .4rem;font-size:.74rem}
+.dashboard-lienzo.compacto .resumen-grafico{
+  font-size:.74em;line-height:1.15;max-height:3.5em;
+  overflow:auto;scrollbar-width:thin}
+.dashboard-lienzo.compacto .desglose-lista,
+.dashboard-lienzo.compacto .anillo-leyenda{gap:.04rem}
+.dashboard-lienzo.compacto .desglose-fila,
+.dashboard-lienzo.compacto .anillo-fila{
+  min-height:18px;padding:.03rem .28rem;font-size:.76rem;line-height:1.1}
+.dashboard-lienzo.compacto .desglose-ayuda{display:none}
+.dashboard-lienzo.compacto .mapa-migas .boton{
+  min-height:24px;padding:.05rem .42rem;font-size:.78rem}
+.dashboard-lienzo.compacto .mapa-envoltura{
+  height:82px;flex:0 0 82px}
+.dashboard-lienzo.compacto .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:82px;height:82px}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  flex:0 0 30px;height:30px;min-height:30px}
+.dashboard-lienzo.compacto .mapa-fila .boton{
+  min-height:24px;padding:.05rem .32rem;font-size:.74rem}
+.dashboard-lienzo.compacto .detalle-herramientas{
+  gap:.15rem .35rem;flex-wrap:nowrap;align-items:center}
+.dashboard-lienzo.compacto .buscador-detalle{flex:0 1 150px}
+.dashboard-lienzo.compacto .total-visible{
+  font-size:.74em;line-height:1.1}
+.dashboard-lienzo.compacto .pieza-detalle summary{
+  min-height:24px;font-size:.78em}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:.08rem .35rem;line-height:1.08}
+.dashboard-lienzo.compacto .pieza-alerta{
+  font-size:.78em;line-height:1.15;padding:.42rem .52rem}
+/* Ajuste tras mirar capturas: botón de filas junto a la cifra,
+   anillo sin etiquetas recortadas y top 10 entero en su pieza. */
+.dashboard-lienzo.compacto .pieza-indicador{padding-right:0}
+.dashboard-lienzo.compacto .indicador-valor,
+.dashboard-lienzo.compacto .indicador-comparacion{
+  max-width:calc(100% - 7.1rem)}
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  top:0;bottom:auto}
+.dashboard-lienzo.compacto .indicador-resumen{max-height:2.25em}
+.dashboard-lienzo.compacto .anillo-envoltura{
+  grid-template-columns:minmax(92px,30%) 1fr;gap:.35rem}
+.dashboard-lienzo.compacto .anillo-grafico{min-height:72px}
+.dashboard-lienzo.compacto .mapa-envoltura{
+  height:72px;flex-basis:72px}
+.dashboard-lienzo.compacto .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:72px;height:72px}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  flex-basis:26px;height:26px;min-height:26px}
+.dashboard-lienzo.compacto .resumen-grafico{max-height:2.45em}
+/* La regla antigua con !important dejaba «Ver filas detrás»
+   fuera del alto útil; en compacto va junto a la cifra. */
+.dashboard-lienzo.compacto .pieza-indicador [data-detalle-cifra]{
+  position:absolute!important;float:none;margin:0;z-index:1}
+.dashboard-lienzo.compacto .mapa-envoltura{height:64px;flex-basis:64px}
+.dashboard-lienzo.compacto .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:64px;height:64px}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  flex-basis:24px;height:24px;min-height:24px}
+.dashboard-lienzo.compacto .mapa-migas .boton{min-height:22px}
+/* Mapa compacto: nombre, cifra y acciones en una fila legible;
+   buscador del detalle sin recortar su texto. */
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;
+  grid-template-areas:"nombre valor ver filtrar";gap:.25rem;
+  align-items:center}
+.dashboard-lienzo.compacto .mapa-fila .desglose-nombre{grid-area:nombre}
+.dashboard-lienzo.compacto .mapa-fila .desglose-valor{grid-area:valor}
+.dashboard-lienzo.compacto .mapa-fila [data-geo-drill]{grid-area:ver}
+.dashboard-lienzo.compacto .mapa-fila [data-geo-filtrar]{grid-area:filtrar}
+.dashboard-lienzo.compacto .buscador-detalle{
+  flex:0 0 132px;min-width:132px}
+.dashboard-lienzo.compacto .resumen-detalle{
+  flex:1 1 220px;min-width:0;white-space:normal}
+.dashboard-lienzo.compacto .total-visible{flex:0 1 auto;min-width:0}
+/* Recortes internos fuera. El resumen
+   visible nace corto del productor (resumen_corto) y la frase
+   entera vive en title/aria/procedencia/ampliada; ningún
+   max-height con scroll esconde texto en la tarjeta compacta.
+   El gráfico cede alto, el texto no se corta. */
+.dashboard-contexto{padding:.18rem .6rem;row-gap:.18rem}
+.dashboard-contexto #dashboard-contexto-texto{
+  font-size:.86rem;line-height:1.18;gap:.15rem .6rem}
+.dashboard-contexto #dashboard-contexto-texto .boton{
+  min-height:28px;padding:.08rem .5rem;font-size:.8rem}
+.dashboard-filtros{gap:.18rem .38rem;font-size:.88rem}
+.dashboard-filtros select,.dashboard-filtros input,
+.dashboard-filtros button{min-height:30px;font-size:.88rem}
+.dashboard-filtros select{max-width:12.5rem}
+.dashboard-filtros .filtro-rango input{width:5.4rem}
+.dashboard-filtros [data-comparar-objetivo]{width:5.8rem}
+.dashboard-filtros .comparar-ayuda{font-size:.8rem}
+.aviso-filtros-persistidos{display:inline-flex;flex-wrap:wrap;
+  align-items:center;gap:.25rem .45rem;background:var(--aviso-fondo);
+  color:var(--aviso-texto);border:1px solid var(--aviso-borde);
+  border-radius:999px;padding:.12rem .55rem;font-size:.84rem;
+  font-weight:600}
+.aviso-filtros-persistidos .boton{min-height:26px;
+  padding:.05rem .5rem;font-size:.8rem}
+.dashboard-lienzo.compacto .indicador-resumen,
+.dashboard-lienzo.compacto .resumen-grafico{
+  max-height:none;overflow:visible}
+.dashboard-lienzo.compacto .pieza-cuerpo{
+  display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.dashboard-lienzo.compacto .pieza-cuerpo>.pieza-grafico{
+  flex:1 1 auto;min-height:28px}
+.dashboard-lienzo.compacto .anillo-envoltura{
+  flex:1 1 auto;min-height:0}
+.dashboard-lienzo.compacto .anillo-grafico{min-height:56px}
+.dashboard-lienzo.compacto .desglose-lista{
+  flex:1 1 auto;min-height:0;overflow:auto}
+.dashboard-lienzo.compacto .desglose-fila,
+.dashboard-lienzo.compacto .anillo-fila{
+  min-height:17px;padding:.02rem .28rem;line-height:1.08}
+.dashboard-lienzo.compacto .mapa-migas{flex:0 0 auto}
+.dashboard-lienzo.compacto .mapa-envoltura{
+  flex:1 1 auto;min-height:0;height:auto;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.4rem}
+.dashboard-lienzo.compacto .pieza-cuerpo>.mapa-envoltura>.mapa-geo{
+  min-height:84px;height:auto}
+.dashboard-lienzo.compacto .mapa-tabla{
+  min-height:0;overflow:auto;display:flex;flex-direction:column;
+  gap:.04rem}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  flex:0 0 auto;height:auto;min-height:23px;
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+  grid-template-areas:"nombre valor ver filtrar"}
+.dashboard-lienzo.compacto .mapa-fila [data-geo-ver]{grid-area:ver}
+.dashboard-lienzo.compacto .mapa-fila [data-geo-filtrar]{
+  grid-area:filtrar}
+.dashboard-lienzo.compacto .mapa-fuente{
+  flex:0 0 auto;margin:.05rem 0 0;font-size:.72em;line-height:1.1}
+.dashboard-lienzo.compacto .detalle-herramientas{
+  flex:0 0 auto;flex-wrap:nowrap}
+.dashboard-lienzo.compacto .buscador-detalle input{
+  min-height:26px;font-size:.84rem}
+.dashboard-lienzo.compacto .tabla-envoltura{
+  flex:1 1 auto;min-height:0;overflow:auto}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:.06rem .32rem;line-height:1.06;font-size:.84rem}
+.dashboard-lienzo.compacto .pieza-alerta{overflow:visible}
+/* marca y leyenda con variables del tema. */
+.marca-actualizando{background:var(--boton-fondo);
+  color:var(--boton-texto)}
+.anillo-punto.serie-0{background:var(--serie-0)}
+.anillo-punto.serie-1{background:var(--serie-1)}
+.anillo-punto.serie-2{background:var(--serie-2)}
+.anillo-punto.serie-3{background:var(--serie-3)}
+.anillo-punto.serie-4{background:var(--serie-4)}
+.anillo-punto.serie-5{background:var(--serie-5)}
+#dialogo-salir-sin-guardar,#dialogo-confirmar-dashboard{background:var(--superficie);
+  color:var(--tinta);max-width:min(92vw,440px)}
+#dialogo-salir-sin-guardar h2,#dialogo-confirmar-dashboard h2{margin:.1rem 0 .35rem;font-size:1.1rem}
+/* Segunda pasada visual tras mirar capturas: banda R
+   fina, buscador bajo, top 10 en dos columnas, mapa sin fuente
+   repetida en compacto e indicador en dos líneas. */
+.dashboard-banda-r{display:flex;flex-wrap:wrap;align-items:center;
+  gap:.25rem .6rem;padding:.3rem .6rem;font-size:.86rem;
+  line-height:1.2;margin:.25rem 0}
+.dashboard-banda-r .fila-botones{display:inline-flex;flex-wrap:wrap;
+  gap:.35rem}
+.dashboard-banda-r .boton{min-height:30px;padding:.15rem .55rem;
+  font-size:.84rem}
+.dashboard-filtros select{max-width:11rem}
+.dashboard-filtros .filtro-rango input{width:4.6rem}
+.dashboard-filtros [data-comparar-objetivo]{width:5rem}
+.dashboard-lienzo.compacto .indicador-resumen{flex:1 1 100%}
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas{
+  display:grid;grid-template-columns:1fr 1fr;gap:.04rem .7rem;
+  align-content:start}
+.dashboard-lienzo.compacto .mapa-fuente{display:none}
+.dashboard-lienzo.compacto .mapa-migas .boton{
+  min-height:22px;padding:.02rem .4rem;font-size:.76rem}
+.dashboard-lienzo.compacto .mapa-fila .boton{
+  min-height:21px;padding:.02rem .3rem;font-size:.72rem}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{min-height:22px}
+.dashboard-lienzo.compacto .buscador-detalle input{
+  height:30px;min-height:30px}
+.dashboard-lienzo.compacto .detalle-herramientas{align-items:center}
+.dashboard-lienzo.compacto .pieza-detalle summary{
+  min-height:24px;display:inline-flex;align-items:center}
+/* Tercera pasada visual: indicador sin etiqueta
+   repetida en compacto y tabla densa para pocas filas. */
+.dashboard-lienzo.compacto .pieza-indicador>.suave{display:none}
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) th,
+.dashboard-lienzo.compacto .pieza-dashboard:has(.tabla-envoltura) td{
+  padding:.03rem .3rem;line-height:1.05;font-size:.8rem}
+@media (max-height:820px){
+  #etapa-informes{padding-bottom:.25rem}
+  .dashboard-banda-r{flex-wrap:nowrap}
+  .dashboard-banda-r>span:first-child{min-width:0}
+}
+/* Cuarta pasada visual: migas sobre el mapa, lista
+   geo entera e indicador legible en su alto compacto. */
+.dashboard-lienzo.compacto .pieza-dashboard{padding:.2rem .5rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera h3{
+  font-size:.8rem;line-height:1.08}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-procedencia{
+  min-height:24px;padding:.02rem .35rem;font-size:.72rem}
+.dashboard-lienzo.compacto .pieza-dashboard .pieza-cabecera .boton-pieza-completa{
+  width:24px;height:24px;min-width:24px;min-height:24px}
+.dashboard-lienzo.compacto .pieza-dashboard .indicador-valor{
+  font-size:1rem;line-height:1.02}
+.dashboard-lienzo.compacto .indicador-comparacion,
+.dashboard-lienzo.compacto .indicador-resumen{
+  font-size:.68em;line-height:1.06}
+.dashboard-lienzo.compacto .mapa-migas{
+  position:absolute;top:2.15rem;left:.5rem;z-index:3;margin:0}
+.dashboard-lienzo.compacto .mapa-envoltura{min-height:0}
+.dashboard-lienzo.compacto .mapa-envoltura>*{min-height:0}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{
+  min-height:20px;padding:.01rem .28rem}
+.dashboard-lienzo.compacto .mapa-fila .boton{
+  min-height:19px;padding:.01rem .28rem;font-size:.7rem}
+@media (max-height:820px){
+  #etapa-informes{padding-bottom:.25rem!important;margin-bottom:0}
+}
+.dashboard-lienzo.compacto .boton-cifras-exactas{
+  min-height:18px;padding:.02rem .2rem}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{min-height:19px}
+.dashboard-lienzo.compacto .mapa-fila .boton{min-height:18px}
+/* Objetivos táctiles ≥24 px (WCAG 2.2
+   AA) también en compacto —la leyenda medía 22— y desglose de
+   más de 6 filas en dos columnas fuera de compacto. La ayuda
+   del Dashboard se ve en su barra, con su tema. */
+.dashboard-lienzo .desglose-lista.dos-columnas{
+  display:grid;grid-template-columns:1fr 1fr;gap:.04rem .7rem;
+  align-content:start}
+.dashboard-lienzo .desglose-fila,
+.dashboard-lienzo .anillo-fila,
+.dashboard-lienzo.compacto .desglose-fila,
+.dashboard-lienzo.compacto .anillo-fila{min-height:24px}
+.dashboard-lienzo.compacto .desglose-fila.mapa-fila{min-height:24px}
+.dashboard-lienzo.compacto .mapa-fila .boton,
+.dashboard-lienzo.compacto .mapa-migas .boton{min-height:24px}
+.dashboard-lienzo.compacto .boton-cifras-exactas{min-height:24px}
+.barra-dashboard .ayuda-dashboard{flex:0 0 auto;width:44px;height:44px}
+@media (max-height:820px){
+  .barra-dashboard .ayuda-dashboard{width:36px;height:36px;min-height:36px}
+}
+#dashboard-guardado{flex:0 1 300px}
+/* Filas de 24 sin empujar la última fuera: sin huecos entre
+   filas ni márgenes de resumen en compacto, y el botón de
+   cifras exactas (24) no infla su línea de texto. */
+.dashboard-lienzo.compacto .pieza-dashboard{padding:0 .5rem}
+.dashboard-lienzo.compacto .desglose-lista.dos-columnas{gap:0 .7rem}
+.dashboard-lienzo.compacto .mapa-tabla{gap:0}
+.dashboard-lienzo.compacto .resumen-grafico{
+  margin:0;font-size:.68em;line-height:1.08}
+.dashboard-lienzo.compacto .boton-cifras-exactas{
+  vertical-align:middle;line-height:1.1}
+/* Celda completa (pantalla alta): el indicador con resumen de
+   dos líneas no se corta por 3 px. */
+.dashboard-lienzo:not(.compacto) .pieza-dashboard{
+  padding-top:.25rem;padding-bottom:.25rem}
+/* Con la banda de persistencia
+   y comparación contra otra categoría la tarjeta bajaba a 76 px
+   y la nota del indicador se cortaba a mitad (76 < 84).
+   Comparación y nota fluyen como un solo párrafo en compacto
+   (indicador-nota) en vez de comparación de 2 líneas + nota en
+   tercera, y la línea de la cifra no hereda el interlineado del
+   cuerpo. Sin bajar controles de 24 px ni esconder texto. */
+.dashboard-lienzo.compacto .pieza-indicador{line-height:1.05}
+.dashboard-lienzo.compacto .indicador-nota{display:block;
+  line-height:1.06;margin-top:.08rem}
+.dashboard-lienzo.compacto .indicador-comparacion,
+.dashboard-lienzo.compacto .indicador-resumen{display:inline;
+  margin:0;padding-right:0!important}
+/* La banda de persistencia, última fila de filtros a todo
+   ancho: delante envolvía a dos filas con sus botones y robaba
+   alto al lienzo hasta cortar la nota del indicador.
+   Controles de filtro a 26 px en pantalla baja, sobre el
+   mínimo de 24. */
+.dashboard-contexto .dashboard-filtros .aviso-filtros-persistidos{
+  flex:1 1 100%;min-width:0;font-size:.8rem}
+.aviso-filtros-persistidos .boton{flex:0 0 auto;min-height:24px}
+@media (max-height:820px){
+  .dashboard-filtros select,.dashboard-filtros input,
+  .dashboard-filtros button{min-height:26px}
+}
+.pieza-dashboard:fullscreen .indicador-nota,
+.pieza-dashboard.vista-ampliada .indicador-nota{display:block}
+.pieza-dashboard:fullscreen .indicador-comparacion,

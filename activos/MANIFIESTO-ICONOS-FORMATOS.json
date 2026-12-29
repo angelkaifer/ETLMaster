@@ -1,0 +1,117 @@
+{
+  "conjunto": "vscode-icons",
+  "version": "13.0.0",
+  "commit": "6c69689fd18494c9a4e8003534e7855ec3c83929",
+  "origen": "https://github.com/vscode-icons/vscode-icons",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_archivo": "LICENCIA-ICONOS-FORMATOS.txt",
+  "nota": "Iconos reales de tipo de archivo, sin modificar. Los iconos de marca se usan solo para identificar el formato que el usuario carga o descarga.",
+  "iconos": [
+    {
+      "archivo": "excel.svg",
+      "origen": "icons/file_type_excel.svg",
+      "sha256": "eb813b25b79444c6af9f77048129bf21705df600d5fe56ea932712de277e1955",
+      "bytes": 1644
+    },
+    {
+      "archivo": "csv.svg",
+      "origen": "icons/file_type_csv.svg",
+      "sha256": "d9ae79508947257e90fa245ecffb550bab7837a6561da27841a701514003dd2c",
+      "bytes": 421
+    },
+    {
+      "archivo": "json.svg",
+      "origen": "icons/file_type_json_official.svg",
+      "sha256": "8ac70c2cb5df7b319a278667836bd91e48c92d39ea59b50ee90257bb6cfdb22c",
+      "bytes": 996
+    },
+    {
+      "archivo": "ods.svg",
+      "origen": "icons/file_type_libreoffice_calc.svg",
+      "sha256": "bd5dc3119a982c46cd47424d5e5e1b17e8962931e14312ecbe52fa36d90042ed",
+      "bytes": 1298
+    },
+    {
+      "archivo": "texto.svg",
+      "origen": "icons/file_type_text.svg",
+      "sha256": "b8f380ee5bf76befed8c6fdae524f0c6a99a8370a14effb566dedebc878f4cbc",
+      "bytes": 421
+    },
+    {
+      "archivo": "xml.svg",
+      "origen": "icons/file_type_xml.svg",
+      "sha256": "ab4c79c7d2bd3227b215a3acfec80eb9da589da26e21a5d3f592aa163a0eaa3b",
+      "bytes": 265
+    },
+    {
+      "archivo": "yaml.svg",
+      "origen": "icons/file_type_yaml_official.svg",
+      "sha256": "a2cca93f074cdd9d036b8a5146287c4779e1d66711881e58df506b78e95fbd1d",
+      "bytes": 395
+    },
+    {
+      "archivo": "html.svg",
+      "origen": "icons/file_type_html.svg",
+      "sha256": "6a5cfad64d74cee26abfb808dc62c17d0e4644412e63e44f4743833164b8e6e4",
+      "bytes": 544
+    },
+    {
+      "archivo": "zip.svg",
+      "origen": "icons/file_type_zip.svg",
+      "sha256": "ea438e9b68b0bc0f8a5582c17d070eec96c9d8eb11a660161facc5acb4bf7ac4",
+      "bytes": 1458
+    },
+    {
+      "archivo": "avro.svg",
+      "origen": "icons/file_type_avro.svg",
+      "sha256": "d52cd78bd7c64e6d2218c5da2d1da7db3398762aff10939d9fd05c83be25c2f3",
+      "bytes": 1019
+    },
+    {
+      "archivo": "sqlite.svg",
+      "origen": "icons/file_type_sqlite.svg",
+      "sha256": "ca0c664ac96d6da52d31e7e4ae2316b44962cb2693a8593d10d1eb104ba70cbe",
+      "bytes": 1446
+    },
+    {
+      "archivo": "parquet.svg",
+      "origen": "icons/file_type_parquet.svg",
+      "sha256": "91c28395c92164900e99add8334264e6f6c2c9ba876d8345212ee56fa5c19eaa",
+      "bytes": 1155
+    },
+    {
+      "archivo": "pdf.svg",
+      "origen": "icons/file_type_pdf.svg",
+      "sha256": "68366db5f49d7238ae479e2e4ad66aabee861a24ceb3e1113f20635820ee8be3",
+      "bytes": 3361
+    },
+    {
+      "archivo": "generico.svg",
+      "origen": "icons/default_file.svg",
+      "sha256": "3b146b45270fdb8b2c45c54c4229248ea1db84577577017171f32588b9a28591",
+      "bytes": 136
+    }
+  ],
+  "formatos_sin_icono_propio": [
+    {
+      "formatos": [
+        "BC3 (.bc3)",
+        "EIAC (.eiac)",
+        "SEPA (.sepa)",
+        "Feather (.feather/.arrow)",
+        "ORC (.orc)",
+        "PNG (.png, foto del panel)"
+      ],
+      "motivo": "Sin icono real con licencia usable en el conjunto; se enseña el documento genérico del mismo conjunto, sin inventar uno.",
+      "icono_mostrado": "generico.svg"
+    },
+    {
+      "formatos": [
+        "TSV (.tsv)",
+        "Ancho fijo (.dat)"
+      ],
+      "motivo": "Sin icono propio con licencia usable; son texto y se enseña el icono real de texto del conjunto.",
+      "icono_mostrado": "texto.svg"
+    }
+  ]
+}

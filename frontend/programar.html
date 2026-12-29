@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-densidad="comoda" data-pantalla="programar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/activos/gridstack.min.css?v=0.11.57">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro.svg">
+<link rel="icon" type="image/svg+xml" sizes="any"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro.svg">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: light)"
+  href="/activos/etlmaster-favicon-claro-16.png">
+<link rel="icon" type="image/png" sizes="48x48"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-48.png">
+<link rel="icon" type="image/png" sizes="32x32"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-32.png">
+<link rel="icon" type="image/png" sizes="16x16"
+  media="(prefers-color-scheme: dark)"
+  href="/activos/etlmaster-favicon-oscuro-16.png">
+<title>ETLMaster</title>
+<script src="/frontend/comun/tema.js"></script>
+<link rel="stylesheet" href="/frontend/comun/estilos-base.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-plantillas.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-movil-pasos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-tabla.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-dashboard-ampliada.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-series.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-anchos.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-previa-letra.css">
+<link rel="stylesheet" href="/frontend/comun/estilos-visita-guiada.css">
+</head>
+<body>
+<div id="cabecera"></div>
+<main id="contenido" tabindex="-1" aria-label="Contenido principal">
+  <section class="etapa" id="etapa-programar">
+    <p class="pastilla-etapa">6 · Programar</p>
+    <div class="titulo-con-ayuda"><h1 id="titulo-programar">Programaciones de este proyecto</h1><button type="button" class="ayuda-info" data-ayuda-titulo="Programar" data-ayuda-texto="A su hora trae las fuentes del proyecto y lo ejecuta entero, como pulsar «▶ Ejecutar» en Trabajo. Si una fuente no llega, no se importa ninguna y las últimas cifras quedan como estaban. Pausada no se ejecuta; «Ejecutar ahora» prueba sin mover la próxima vez. Solo deja un archivo fuera si declaras una carpeta destino; nunca envía correo." aria-label="Ayuda: Programar">ⓘ Ayuda</button></div>
+    <p class="suave" id="programar-proyecto-actual"></p>
+    <div class="fila-crear-programar">
+      <button type="button" class="boton" id="crear-programacion">+ Programar desde este proyecto</button>
+      
+    </div>
+    <div class="mensaje" id="mensaje-programar" role="status" tabindex="-1"></div>
+    <div class="aviso-deshacer" id="deshacer-programacion" hidden>
+      <span id="deshacer-programacion-texto"></span>
+      <span class="fila-botones">
+        <button type="button" class="boton" id="boton-deshacer-programacion">Deshacer borrado</button>
+        <button type="button" class="boton secundario" id="descartar-deshacer-programacion">Descartar</button>
+      </span>
+    </div>
+    <div class="filtro-programar" role="group" aria-label="Filtrar programaciones por estado">
+      <button type="button" class="chip-filtro-programar" data-filtro-programar="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="chip-filtro-programar" data-filtro-programar="activas" aria-pressed="false">Activas</button>
+      <button type="button" class="chip-filtro-programar" data-filtro-programar="pausadas" aria-pressed="false">Pausadas</button>
+    </div>
+    <div id="aviso-ultima-pasada"></div>
+    <div id="lista-programaciones" aria-label="Programaciones de este proyecto"></div>
+    <div class="tarjeta" id="tarjeta-formulario-programacion" hidden>
+      <h2 id="titulo-formulario-programacion">Nueva programación</h2>
+      <form id="formulario-programacion" novalidate>
+        <div class="campo">
+          <label for="programacion-nombre">Nombre</label>
+          <input id="programacion-nombre" name="nombre" type="text" maxlength="200"
+            placeholder="Por ejemplo: Ventas de cada mañana" required>
+        </div>
+        <div class="campo">
+          <label for="programacion-frecuencia">Cada cuánto</label>
+          <select id="programacion-frecuencia">
+            <option value="diaria">Cada día</option>
+            <option value="laborables">De lunes a viernes</option>
+            <option value="semanal">Cada semana, un día concreto</option>
+            <option value="mensual">Cada mes, un día concreto</option>
+          </select>
+        </div>
+        <div class="campo" id="campo-dia-semana" hidden>
+          <label for="programacion-dia-semana">Día de la semana</label>
+          <select id="programacion-dia-semana">
+            <option value="0">Lunes</option>
+            <option value="1">Martes</option>
+            <option value="2">Miércoles</option>
+            <option value="3">Jueves</option>
+            <option value="4">Viernes</option>
+            <option value="5">Sábado</option>
+            <option value="6">Domingo</option>
+          </select>
+        </div>
+        <div class="campo" id="campo-dia-mes" hidden>
+          <label for="programacion-dia-mes">Día del mes</label>
+          <input id="programacion-dia-mes" type="number" min="1" max="31"
+            step="1" value="1">
+          <p class="ayuda">Con 29, 30 o 31, en los meses cortos toca el último día.</p>
+        </div>
+        <div class="campo">
+          <label for="programacion-hora" id="etiqueta-hora-programacion">Hora</label>
+          <input id="programacion-hora" name="hora" type="time" value="07:30" required>
+          <p class="ayuda" id="ayuda-hora-programacion">Hora de este equipo.</p>
+          <div id="horas-extra-programacion"></div>
+          <div class="fila-botones">
+            <button type="button" class="boton secundario"
+              id="anadir-hora-programacion"
+              aria-describedby="ayuda-varias-horas-programacion">Añadir
+              otra hora el mismo día</button>
+          </div>
+          <p class="ayuda" id="ayuda-varias-horas-programacion">Varias horas el mismo día valen: cada una es una vez. Máximo 48.</p>
+        </div>
+        <div class="campo">
+          <label><input id="programacion-destino-activo"
+            type="checkbox"> Dejar el resultado en una carpeta tras
+            cada pasada buena</label>
+          <p class="ayuda">Sin marcar no sale archivo. Marcado deja uno fechado tras la pasada buena; nunca por correo.</p>
+        </div>
+        <div id="campos-destino-programacion" hidden>
+          <div class="campo">
+            <label for="programacion-destino-carpeta">Carpeta
+              destino</label>
+            <input id="programacion-destino-carpeta" type="text"
+              maxlength="1000"
+              placeholder="Ruta completa de la carpeta destino">
+            <p class="ayuda" id="ayuda-destino-carpeta">Carpeta que ya exista en este equipo.</p>
+          </div>
+          <div class="campo">
+            <label for="programacion-destino-salida">Salida que se
+              deja en la carpeta</label>
+            <select id="programacion-destino-salida"></select>
+          </div>
+          <div class="campo">
+            <label for="programacion-destino-formato">Formato del
+              archivo</label>
+            <select id="programacion-destino-formato">
+              <option value="csv">CSV</option>
+              <option value="xlsx">Excel</option>
+              <option value="html">HTML congelado</option>
+            </select>
+          </div>
+          <div class="campo" id="campo-decimal-destino-programacion">
+            <label for="programacion-destino-decimal">Decimales
+              del CSV</label>
+            <select id="programacion-destino-decimal">
+              <option value="coma">Con coma (1234,56)</option>
+              <option value="punto">Con punto (1234.56)</option>
+            </select>
+            <p class="ayuda">Con coma, como Excel en español: las
+              columnas se separan con punto y coma. Con punto, para
+              programas que lo esperan: las columnas se separan con
+              coma. La elección queda guardada en esta
+              programación.</p>
+          </div>
+          <div class="campo">
+            <label><input id="programacion-destino-personales"
+              type="checkbox"> Incluir los datos personales en el
+              archivo</label>
+            <p class="ayuda">Sin marcar van ocultos. Márcalo solo si quien abra la carpeta debe verlos.</p>
+          </div>
+        </div>
+        <p class="resumen-programacion" id="resumen-programacion"
+          role="status"></p>
+        <div class="fila-botones">
+          <button type="submit" class="boton" id="guardar-programacion">
+            Crear programación</button>
+          <button type="button" class="boton secundario"
+            id="cancelar-edicion-programacion">Cancelar</button>
+        </div>
+      </form>
+    </div>
+    <div class="tarjeta">
+      <h2>Fuentes que traerá la pasada</h2>
+      <details class="detalle-estado" id="detalle-fuentes-pasada">
+        <summary id="resumen-corto-fuentes-pasada">Comprobando las fuentes…</summary>
+      <p class="suave">Completa o nada: si una fuente no llega, no se importa ninguna. Cada archivo vive en su mesa: suéltalo o elígelo y el programa guarda solo dónde vive.</p>
+      <div id="fuentes-pasada"></div>
+      </details>
+    </div>
+    <div class="tarjeta limite-programar" role="note">
+      <h2>Cuándo se ejecuta</h2>
+      <details class="detalle-estado" id="detalle-cuando-programar">
+        <summary id="resumen-corto-cuando-programar">A su hora, con la app abierta o en segundo plano.</summary>
+    <p class="suave" id="programar-que-hace">Trae las fuentes del proyecto y lo ejecuta entero. Si una no llega, no se importa ninguna y las cifras quedan como estaban.</p>
+      <p id="programar-limite">Con la aplicación abierta o el programador en segundo plano («etlmaster programador»). Con el equipo apagado no corre: la vez queda apuntada como no ejecutada.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Ajustes y ayuda: una sola pantalla. Buscador protagonista
+        arriba, banda de capitulos de apartados reales y todas las
+        tarjetas acordeon a ancho completo en lista de una columna,
+        como Tema y Letra y densidad: Dependencias externas (R
+        primero, Parquet segunda bajo R, un solo nodo desde Ajustes
+        y desde Ayuda), Extras, Copia, Version, Tema, Letra y
+        densidad y Restablecer (una abierta cada vez, previa
+        dentro, Guardar junto al titulo) y el resto de tarjetas
+        reales enteras detras, ninguna desaparece ni queda en
+        columnas con huecos.-->
+</main>
+<div id="dialogos"></div>
+<script src="/frontend/comun/carga.js"></script>
+</body>
+</html>

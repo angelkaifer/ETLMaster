@@ -1,0 +1,32 @@
+# Secretos y configuración de cada equipo
+.env
+
+# Base de datos interna y cerrojos del programador
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.lock
+
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Compilaciones y paquetes
+build/
+dist/
+*.egg-info/
+
+# Salidas de prueba y exportaciones generadas
+salidas/
+exportaciones/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Los activos y los ejemplos son contenido del producto: van versionados.
